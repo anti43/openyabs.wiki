@@ -1,5 +1,5 @@
 Anleitung zum Plugin: Script ausführen beim Speichern, z.b. zum automatischen Zuweisen einer Gruppe 'Bezahlt'
-====
+===
 
 Plugin entpacken.
 
