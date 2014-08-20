@@ -12,7 +12,9 @@ Oben im Menu rechts müsste ein Icon stehen.
 Dann Control Panel-&gt; Scriptmanager-&gt;
 
 Context "Invoice"
+
 Gruppe "Alle"
+
 Schlüssel(Key): **modifyOnSave**
 
 Script:
