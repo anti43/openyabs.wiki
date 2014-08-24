@@ -18,6 +18,14 @@ Alt:
 ```
 <strong>Neu:</strong> <em>product.</em>
 
+
+damit die neuen Spalten funktionieren, muss man die Funktion erstmal einschalten:
+
+Control Panel->Globale Einstellungen
+
+bestehenden key "org.openyabs.exportproperty.productsresolved" auf true setzen oder falls er nicht existiert, neuen key anlegen. Vom format her ändert sich nichts, man muss nur im Templatemanager die zusätzliche Spalten angeben:</ span>
+
+
 ```
 13: CName
 14: Cnumber
