@@ -12,7 +12,10 @@ Die Multi-User, Multi-Sprach-, Plattform-übergreifende, skalierbare und erweite
 
 Um über Neuerungen informiert zu werden, treten Sie der Mailingliste bei:  <a href="https://groups.google.com/forum/?fromgroups#!forum/openyabs" target="_blank">Yabs auf Google Groups</a>
 
+Template Doku
+===
 
+[Spaltendefinition](Spaltendefinition)
 
 Plugin Doku
 ===
