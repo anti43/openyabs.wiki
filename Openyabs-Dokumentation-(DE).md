@@ -1,7 +1,7 @@
 Deutsche Openyabs Doku
 ==
 
-Die Multi-User, Multi-Sprach-, Plattform-übergreifende, skalierbare und erweiterbare Rechnungs-und Kundenverwaltungs-Lösung, angepasst an die Bedürfnisse kleiner Unternehmen.
+Die Multi-User, Multi-Sprach-, Plattform-übergreifende, skalierbare und erweiterbare Rechnungs-und Kundenverwaltungs-Lösung, angepasst an die Bedürfnisse kleiner Unternehmen.
 
 	Kontakte, Produkte, Rechnungen, Angebote und Aufträge verwalten
 	exportieren von Daten in das PDF oder ODF-Dokumenten Format (OpenOffice-Format)
@@ -10,14 +10,36 @@ Die Multi-User, Multi-Sprach-, Plattform-übergreifende, skalierbare und erweite
 	definieren von Benutzer und Benutzerrollen
 	hinzufügen von eigenen Funktionalitäten in Yabs über Plugins
 
-Um über Neuerungen informiert zu werden, treten Sie der Mailingliste bei:  <a href="https://groups.google.com/forum/?fromgroups#!forum/openyabs" target="_blank">Yabs auf Google Groups</a>
+Um über Neuerungen informiert zu werden, treten Sie der Mailingliste bei:  <a href="https://groups.google.com/forum/?fromgroups#!forum/openyabs" target="_blank">Yabs auf Google Groups</a>
+
+English: [Openyabs documentation (EN)](Openyabs-documentation-(EN))
+
+Überblick
+===
+
+- [Ausführliche Beschreibung](YaBS-Beschreibung) – alle Funktionen, Installation, Aktualisierung
+- [Hinweise und Neuerungen](Hinweise-und-Neuerungen)
+
+Themen
+===
+
+- [Datenbank: H2, Derby, Verbindungen und Sicherung](Datenbank)
+- [E-Rechnung: XRechnung und ZUGFeRD](E-Rechnung)
+- [SEPA-Lastschrift](SEPA-Lastschrift)
+- [EPC-QR-Code (GiroCode) auf Rechnungen](QR-Code)
+- [Dateinamengrundeinstellung](Dateinamengrundeinstellung)
+- [Shopify: Bestellungen übernehmen](Shopify)
+- [Kasse und TSE (KassenSichV)](Kasse-und-TSE)
 
 Template Doku
 ===
 
-[Spaltendefinition](Spaltendefinition)
+- [Vorlagen: Demo-Vorlagen und alle Felder](Vorlagen)
+- [Spaltendefinition](Spaltendefinition)
 
-Plugin Doku
+Skripte und Plugins
 ===
 
-[ScriptOnSavePlugin](ScriptOnSavePlugin)
+- [Skripte (Skriptmanager)](Skripte)
+- [ScriptOnSavePlugin](ScriptOnSavePlugin)
+- [Plugins schreiben (Groovy und Java, englisch)](Writing-plugins-(EN))

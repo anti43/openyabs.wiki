@@ -1,1 +1,32 @@
 **[Download installation packages here!](https://github.com/anti43/openyabs/releases)**
+
+**[Home](Home)**
+
+**Deutsch**
+- [Dokumentation (DE)](Openyabs-Dokumentation-(DE))
+- [Beschreibung](YaBS-Beschreibung)
+- [Hinweise und Neuerungen](Hinweise-und-Neuerungen)
+- [Datenbank](Datenbank)
+- [E-Rechnung](E-Rechnung)
+- [SEPA-Lastschrift](SEPA-Lastschrift)
+- [QR-Code](QR-Code)
+- [Dateinamen](Dateinamengrundeinstellung)
+- [Shopify](Shopify)
+- [Kasse und TSE](Kasse-und-TSE)
+- [Vorlagen](Vorlagen)
+- [Spaltendefinition](Spaltendefinition)
+- [Skripte](Skripte)
+- [ScriptOnSavePlugin](ScriptOnSavePlugin)
+
+**English**
+- [Documentation (EN)](Openyabs-documentation-(EN))
+- [Notes and changes](Notes-and-changes-(EN))
+- [Database](Database-(EN))
+- [SEPA direct debit](SEPA-direct-debit-(EN))
+- [QR code](QR-code-(EN))
+- [File name defaults](File-name-defaults-(EN))
+- [Shopify](Shopify-(EN))
+- [Cash register and TSE](Cash-register-and-TSE-(EN))
+- [Templates](Templates-(EN))
+- [Scripts](Scripts-(EN))
+- [Writing plugins](Writing-plugins-(EN))
