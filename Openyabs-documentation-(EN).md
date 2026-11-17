@@ -16,6 +16,7 @@ Topics
 - [Database: H2, Derby, connections and backup](Database-(EN))
 - E-invoicing (XRechnung / ZUGFeRD): German only – [E-Rechnung](E-Rechnung)
 - [SEPA direct debit](SEPA-direct-debit-(EN))
+- [Contact list: edit mode and e-invoice check](Contact-list-(EN))
 - [EPC QR code (GiroCode) on invoices](QR-code-(EN))
 - [File name defaults](File-name-defaults-(EN))
 - [Shopify: import orders](Shopify-(EN))

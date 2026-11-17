@@ -26,6 +26,7 @@ Themen
 - [Datenbank: H2, Derby, Verbindungen und Sicherung](Datenbank)
 - [E-Rechnung: XRechnung und ZUGFeRD](E-Rechnung)
 - [SEPA-Lastschrift](SEPA-Lastschrift)
+- [Kontaktliste: Bearbeitungsmodus und Prüfung für E-Rechnungen](Kontaktliste)
 - [EPC-QR-Code (GiroCode) auf Rechnungen](QR-Code)
 - [Dateinamengrundeinstellung](Dateinamengrundeinstellung)
 - [Shopify: Bestellungen übernehmen](Shopify)
