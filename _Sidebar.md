@@ -8,6 +8,7 @@
 - [Hinweise und Neuerungen](Hinweise-und-Neuerungen)
 - [Datenbank](Datenbank)
 - [E-Rechnung](E-Rechnung)
+- [GoBD](Ist-Yabs-GoBD-konforme-Software%3F)
 - [SEPA-Lastschrift](SEPA-Lastschrift)
 - [Kontaktliste](Kontaktliste)
 - [QR-Code](QR-Code)
