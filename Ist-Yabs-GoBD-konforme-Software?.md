@@ -6,50 +6,12 @@ Out of the box, Yabs ist *nicht* GoBD konform. Diese Anforderung gibt es so nur 
 
 _Ein erstes Plugin zur Umsetzung steht hier zum Test bereit: https://github.com/anti43/openyabs/blob/master/plugins/groovy/GoBD.md_
 
-Hier sind die konkreten technischen Anforderungen:
-
-1. Unveränderbarkeit & Historisierung (§ 146 Abs. 4 AO)
-Das Herzstück der GoBD: Sobald ein steuerrelevanter Beleg (Rechnung, Gutschrift, Zahlungseingang) abgeschlossen ist, darf er weder unprotokolliert geändert noch gelöscht werden können.
-
-Entwurfs- und Festschreibungs-Workflow: Führe einen klaren Status ein (Entwurf → Festgeschrieben). Nur Entwürfe dürfen bearbeitet oder gelöscht werden. Sobald eine Rechnung versendet, gedruckt oder als PDF/E-Rechnung exportiert wird, muss sie automatisch festgeschrieben (gesperrt) werden.
-
-Storno statt Bearbeitung: Wenn eine festgeschriebene Rechnung fehlerhaft ist, muss OpenYABS eine Stornorechnung (mit eigener Belegnummer und Bezug auf die Originalrechnung) erzeugen und anschließend eine neue Rechnung erstellen. Ein nachträgliches Überschreiben der Datenbankzeile muss auf Applikationsebene strikt blockiert sein.
-
-Stammdaten-Snapshots: Wenn sich später die Adresse, Steuernummer oder der Name eines Kunden ändert, darf sich eine alte Rechnung beim erneuten Anzeigen nicht mitändern. Die Stammdaten des Empfängers sowie die Positionsdaten müssen zum Zeitpunkt der Festschreibung als statische Kopie (Snapshot) direkt am Beleg gespeichert werden.
-
-Änderungsprotokoll (Audit-Log): Jede relevante Änderung (z. B. an Steuersätzen, Nummernkreisen, Kontenrahmen oder Stammdaten) muss in einer nicht-editierbaren Historientabelle protokolliert werden (Zeitstempel, Benutzer-ID, alter Wert, neuer Wert).
-
-2. Vollständigkeit & Lückenlose Nummernkreise
-Lückenlose Rechnungsnummern: Rechnungs- und Stornonummern müssen fortlaufend und lückenlos vergeben werden. Entwürfe dürfen noch keine endgültige Rechnungsnummer verbrauchen (nutze stattdessen z. B. ENTWURF-001) – die echte Rechnungsnummer wird erst bei der Festschreibung vergeben.
-
-Pflichtangaben prüfen (§ 14 Abs. 4 UStG): Vor der Festschreibung sollte OpenYABS validieren, ob alle gesetzlichen Pflichtfelder gefüllt sind (vollständige Anschriften, Steuernummer oder USt-IdNr., Ausstellungsdatum, Leistungs-/Lieferdatum, fortlaufende Nummer, Aufschlüsselung nach Steuersätzen bzw. Hinweis auf Kleinunternehmerregelung nach § 19 UStG).
-
-3. Maschinell auswertbarer Betriebsprüfer-Export (Z3-Datenzugriff)
-Bei einer Betriebsprüfung hat das Finanzamt das Recht auf den sogenannten Z3-Zugriff (Datenträgerüberlassung). Der Prüfer liest die Daten in seine Prüfsoftware (IDEA) ein. Ein reiner PDF-Export reicht dafür nicht aus.
-
-GoBD- / GDPdU-Exportpaket: Implementiere eine Export-Funktion (für einen wählbaren Zeitraum / ein Geschäftsjahr), die ein ZIP-Archiv nach dem offiziellen Beschreibungsstandard erzeugt:
-
-Strukturierte CSV-Tabellen: Flache Tabellen für alle relevanten Daten (z. B. rechnungen.csv, rechnungspositionen.csv, zahlungen.csv, kunden.csv, buchungsjournal.csv) mit einheitlichem Zeichensatz (UTF-8 oder ISO-8859-15), festem Trennzeichen sowie konsistentem Datums- und Zahlenformat.
-
-index.xml: Eine XML-Beschreibungsdatei, die exakt definiert, welche CSV-Dateien enthalten sind, wie die Spalten heißen, welche Datentypen sie haben (AlphaNumeric, Numeric, Date) und wie die Tabellen über Primär-/Fremdschlüssel verknüpft sind.
-
-gdpdu-01-09-2004.dtd: Die offizielle DTD-Datei muss dem ZIP-Archiv beiliegen, damit IDEA den Import automatisch validieren kann.
-
-Nur-Lese-Zugriff (Z1-Zugriff): Optional ist eine eigene Benutzerrolle „Betriebsprüfer“ sinnvoll, die ausschließlich Leserechte auf Belege, Auswertungen und Stammdaten besitzt.
-
-4. Revisionssichere Archivierung & E-Rechnung (XRechnung / ZUGFeRD)
-Seit dem 1. Januar 2025 gilt in Deutschland die E-Rechnungspflicht im B2B-Bereich, und das aktuelle GoBD-Schreiben des BMF (Stand Juli 2025) stellt klare Anforderungen an elektronische Formate:
-
-Aufbewahrung im Ursprungsformat: Digitale Belege müssen über die gesetzliche Aufbewahrungsfrist (8 Jahre für Rechnungen/Buchungsbelege nach § 147 Abs. 3 AO, 10 Jahre für Bücher/Abschlüsse) im maschinell auswertbaren Originalformat gespeichert werden:
-
-Bei XRechnung muss die originale XML-Datei archiviert werden (eine bloße PDF-Visualisierung genügt nicht).
-
-Bei ZUGFeRD / Factur-X wird die PDF/A-3-Datei inklusive der eingebetteten XML-Struktur archiviert.
-
-Integritätsnachweis (Hash-Werte): Sobald ein Beleg festgeschrieben oder ein Eingangsbeleg hochgeladen wird, sollte OpenYABS einen SHA-256-Hash der Datei berechnen und in der Datenbank speichern (idealerweise verkettet). Damit lässt sich jederzeit nachweisen, dass die Datei auf dem Speichermedium nachträglich nicht manipuliert wurde.
-
-Belegzwang (Keine Buchung ohne Beleg): Falls OpenYABS auch Eingangsrechnungen/Ausgaben erfasst, muss jeder Buchungssatz fest mit dem hochgeladenen Originalbeleg verknüpft sein, und der Beleg darf nach der Verbuchung nicht mehr ausgetauscht oder gelöscht werden können.
-
-5. Zugriffsschutz & Systemdokumentation
-Rechte- und Rollenkonzept: Normale Benutzer dürfen keine Möglichkeit haben, die Sperrmechanismen in der Anwendung zu umgehen. Zudem sollte dokumentiert sein, dass direkte Schreibzugriffe auf die Datenbank (UPDATE/DELETE auf festgeschriebene Tabellen) organisatorisch und technisch unterbunden werden müssen.
-
+| GoBD-Grundsatz (lt. sevdesk) | Typische Verstöße in der Praxis | Status in OpenYaBS + `gobd_compliance.groovy` |
+| --- | --- | --- |
+| 1. Unveränderbarkeit (§ 146 Abs. 4 AO, Rz. 107–112) | Rechnungen in Word/Excel überschreibbar; nachträgliches Ändern von Beträgen/Steuersätzen ohne Historie; Löschen von Buchungen. | • `checkWriteAllowed` hängt direkt in `DatabaseObject.save()` / `delete()` und blockiert Änderungen an Finanzfeldern sowie das Löschen (`BLOCKED_EDIT`, `BLOCKED_DELETE`).<br>• Offene-Posten-Workflow (Status „bezahlt“, Mahnstufe) bleibt erlaubt, wird aber revisionssicher in `gobd_audit_log` protokolliert.<br>• Korrekturen an Ausgangsrechnungen erzwingen eine echte Stornorechnung (`ST-…`) mit Gegenbuchung statt Überschreiben.<br>• Archivdateien werden auf Dateisystemebene Read-Only gesetzt und per SHA-256-Hash-Kette (`SHA256(file_bytes \|\| prev_hash)`) verkettet. |
+| 2. Stammdaten-Historisierung | „Stammdatenänderungen überschreiben Daten in alten Rechnungen“ (klassischer Fehler, wenn der Kundenname/Adresse später im Kontakt geändert wird). | • Beim Festschreiben speichert `lockDocument` einen JSON-Snapshot (`customer_snapshot` mit Name, Straße, PLZ, Ort, Land, USt-IdNr.) in `gobd_document_lock` und archiviert das erzeugte PDF/XML unveränderbar.<br>• `masterDataBeforeSave` erkennt nachträgliche Änderungen an `Contact`, die bereits festgeschriebene Rechnungen betreffen, und protokolliert den Vorher-/Nachher-Zustand als `MASTER_DATA_CHANGED`. |
+| 3. Aufbewahrung im Originalformat (E-Rechnungen) | ZUGFeRD- oder XRechnung-Dateien werden nur ausgedruckt oder als flaches Bild-PDF abgelegt; XML geht verloren. | • Sowohl bei Ausgaben (`ExpenseReceipts` & `ZugpferdExpenseImport`) als auch bei Einnahmen (`importZugferdIncomeFile`) wird die Originaldatei (PDF/A-3 mit eingebettetem XML bzw. XRechnung-XML) byte-identisch ohne Konvertierung im GoBD-Archiv abgelegt und per SHA-256 gehasht. |
+| 4. Nachvollziehbarkeit & „Keine Buchung ohne Beleg“ (Rz. 61–64) | Fehlende Verknüpfung zwischen Buchung und Beleg; Prüfer kann nicht vom Beleg zur Buchung (progressiv) und zurück (retrograd) springen. | • Jede Buchung speichert die direkte Referenz auf den Originalbeleg + SHA-256.<br>• Fehlt ein Beleg bei Ausgaben oder Einnahmen, zeigen `ModernExpensePanel`, `RevenuePanel` und die Prüfer-Ansicht sofort die Warnung `⚠️ GoBD: OHNE BELEG (Rz. 61)`. |
+| 5. Vollständigkeit & Richtigkeit | Lückenhafte Rechnungsnummern, doppelte Eingangsrechnungen, fehlende Pflichtangaben nach § 14 Abs. 4 UStG. | • Eigener, lückenloser GoBD-Nummernkreis (`RE-<Jahr>-00001`, `ST-<Jahr>-00001`).<br>• Pflichtfeldprüfung nach § 14 Abs. 4 UStG vor dem Festschreiben (`validateMandatoryFields`) und EN 16931 (`BT-1`, `BT-2`, `BT-109`, `BT-112`) beim ZUGFeRD-Import.<br>• Automatische SHA-256-Dublettenprüfung für Eingangsbelege und ZUGFeRD-Einnahmen. |
+| 6. Zeitgerechte Erfassung & Ordnung | Nicht-überschreibbares Erfassungsdatum fehlt; Belege bleiben monatelang im Entwurfsstatus veränderbar. | • Automatische Festschreibung beim PDF-/E-Rechnungs-Export (`gobd.autoLockOnExport = true`).<br>• Unveränderliche Zeitstempel (`locked_at` in ISO-8601 UTC) in den Sperrtabellen und im Audit-Log. |
+| 7. Datenzugriff der Finanzbehörden (Z1, Z2, Z3 nach § 147 Abs. 6 AO) | Kein Nur-Lese-Zugriff für den Betriebsprüfer (Prüfer könnte versehentlich Daten ändern); kein maschinell auswertbarer Export. | • Z1 (Unmittelbarer Nur-Lese-Zugriff): Die neue 4-Tab-Prüfer-Workbench (`Ausgangsrechnungen & Stornos`, `Importierte Einnahmen / ZUGFeRD`, `Ausgaben & Eingangsbelege`, `GoBD Audit-Protokoll`) mit Jahresfilter und direktem Öffnen der Originalbelege.<br>• Z3 (Datenträgerüberlassung): Kompletter GDPdU/GoBD-ZIP-Export inkl. `index.xml`, `gdpdu-01-09-2004.dtd`, allen CSV-Tabellen (`rechnungen.csv`, `rechnungspositionen.csv`, `kunden.csv`, `ausgaben.csv`, `eingangsbelege.csv`, `einnahmen.csv`, `audit_log.csv`), `SHA256SUMS`, `VERFAHRENSDOKUMENTATION_TECHNIK.txt` und sämtlichen Originalbelegen unter `belege/`. |
