@@ -4,9 +4,9 @@ Wichtig vorab: Es gibt in Deutschland keine staatliche Zertifizierung für GoBD-
 
 Out of the box, Yabs ist *nicht* GoBD konform. Diese Anforderung gibt es so nur in Deutschland. Um Yabs GoBD konform zu betreiben, müssen einige Dinge umgesetzt sein. 
 
-_Ein erstes Plugin zur Umsetzung steht hier zum Test bereit: https://github.com/anti43/openyabs/blob/master/plugins/groovy/GoBD.md_
+_Ein Plugin zur Umsetzung liegt YaBS bei: [GoBD-Plugin](GoBD-Plugin) (`plugins/gobd-compliance.jar`)._
 
-| GoBD-Grundsatz (lt. sevdesk) | Typische Verstöße in der Praxis | Status in OpenYaBS + `gobd_compliance.groovy` |
+| GoBD-Grundsatz (lt. sevdesk) | Typische Verstöße in der Praxis | Status in OpenYaBS + [GoBD-Plugin](GoBD-Plugin) |
 | --- | --- | --- |
 | 1. Unveränderbarkeit (§ 146 Abs. 4 AO, Rz. 107–112) | Rechnungen in Word/Excel überschreibbar; nachträgliches Ändern von Beträgen/Steuersätzen ohne Historie; Löschen von Buchungen. | • `checkWriteAllowed` hängt direkt in `DatabaseObject.save()` / `delete()` und blockiert Änderungen an Finanzfeldern sowie das Löschen (`BLOCKED_EDIT`, `BLOCKED_DELETE`).<br>• Offene-Posten-Workflow (Status „bezahlt“, Mahnstufe) bleibt erlaubt, wird aber revisionssicher in `gobd_audit_log` protokolliert.<br>• Korrekturen an Ausgangsrechnungen erzwingen eine echte Stornorechnung (`ST-…`) mit Gegenbuchung statt Überschreiben.<br>• Archivdateien werden auf Dateisystemebene Read-Only gesetzt und per SHA-256-Hash-Kette (`SHA256(file_bytes \|\| prev_hash)`) verkettet. |
 | 2. Stammdaten-Historisierung | „Stammdatenänderungen überschreiben Daten in alten Rechnungen“ (klassischer Fehler, wenn der Kundenname/Adresse später im Kontakt geändert wird). | • Beim Festschreiben speichert `lockDocument` einen JSON-Snapshot (`customer_snapshot` mit Name, Straße, PLZ, Ort, Land, USt-IdNr.) in `gobd_document_lock` und archiviert das erzeugte PDF/XML unveränderbar.<br>• `masterDataBeforeSave` erkennt nachträgliche Änderungen an `Contact`, die bereits festgeschriebene Rechnungen betreffen, und protokolliert den Vorher-/Nachher-Zustand als `MASTER_DATA_CHANGED`. |

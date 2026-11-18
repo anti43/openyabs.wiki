@@ -1,0 +1,118 @@
+*Deutsch: [GoBD-Plugin](GoBD-Plugin)*
+
+# GoBD compliance plugin
+
+The GoBD plugin (id `groovy.gobd-compliance`, version 2.0) adds technical safeguards for the German **GoBD** (*principles for the proper keeping and storage of books, records and documents in electronic form and for data access*). It is a Java plugin and comes with YaBS as **`plugins/gobd-compliance.jar`** ([source](https://github.com/anti43/openyabs/tree/master/plugins/gobd)). Its messages and labels are in German.
+
+> A plugin alone does not make bookkeeping GoBD compliant: backups, access control and the company's procedure documentation are needed too (see [Organisational notes](#organisational-notes)). This page is no tax or legal advice.
+
+## Features
+
+* **Finalizing on export:** when an invoice, credit note, deposit or part payment invoice is created as **PDF**, **ZUGFeRD** or **XRechnung**, the plugin finalizes it (*festschreiben*, can be switched off). Orders, offers and confirmations are never affected.
+* **Immutability:** finalized documents and their positions are protected against changes of tax relevant fields and against deleting and the trash – in the user interface and when saving.
+* **Open items workflow:** payment status, part payments and dunning levels stay changeable and are logged.
+* **No new print of finalized documents:** print, PDF, preview and e-invoice open the archived file of a finalized invoice instead of creating a new one.
+* **Snapshots** of master data and positions at the time of finalizing.
+* **SHA-256 hash chain** over all archived documents: `SHA256(file bytes ‖ previous hash)`, starting with 64 zeros.
+* **Cancellation invoices instead of editing** (`ST-YYYY-NNNNN`).
+* **Receipts of expenses** and **e-invoices as income** (ZUGFeRD / XRechnung), archived byte-identical with `SHA256SUMS`.
+* **Auditor access:** the Z1 auditor view in YaBS (read only) and the Z3 export for IDEA (GDPdU).
+
+## Installation
+
+1. Get **`gobd-compliance.jar`**: it is in the YaBS zip in the folder `openyabs/plugins/`, and a download of its own in every [release](https://github.com/anti43/openyabs/releases) (for the installers .deb, .rpm, .msi, .dmg).
+2. *Settings › Plugin Manager › Install plugin...* and choose the file – or drop it onto the Plugin Manager.
+3. After the start the status bar says: `GoBD-Konformitaets-Plugin (v2.0.0) vollstaendig geladen.`
+
+The plugin creates or extends its database tables (`gobd_document_lock`, `gobd_audit_log`, `gobd_receipt`, `gobd_income_lock`) when it starts.
+
+**Moving from the Groovy script `gobd_compliance.groovy`:** the jar has the same id. Settings, archive folder and database tables stay. Installing the jar replaces the running script and keeps it as `gobd_compliance.groovy.replaced`; it is not loaded any more.
+
+Needs YaBS **2.0.10** or newer.
+
+## Settings
+
+*Settings › Plugins › GoBD-Konformitaet*:
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| Finalize invoices on export | on | finalizes invoices when PDF / ZUGFeRD / XRechnung are created. Off: only with the command or the button in the banner. |
+| GoBD archive folder | `<plugin data folder>/gobd-archive` | where all archived originals (per year) and the Z3 exports go |
+| Import e-invoices from the watch folder | off | checks the watch folder every 15 seconds and imports new ZUGFeRD PDFs / XRechnung XMLs as finalized income |
+| Watch folder | empty | the folder of the automatic income import |
+
+## Life cycle of an invoice
+
+### 1. Draft
+As long as an invoice is not finalized it can be edited or deleted. The view shows the badge `GoBD: Entwurf (offen)` and a banner with **"Jetzt GoBD-festschreiben"** (finalize now). New drafts are logged as `DRAFT_CREATED`.
+
+### 2. Finalizing
+On export, with *Plugins › GoBD: 1. Beleg festschreiben* or with the button in the banner:
+
+1. **Number:** without a final number (empty, `ENTWURF…`, `DRAFT…`) the plugin assigns the next number (`RE-YYYY-NNNNN`, credit notes `ST-YYYY-NNNNN`).
+2. **Status** finished; the end date is set if empty.
+3. **Mandatory data (§ 14 (4) UStG):** number, issue date, delivery date, contact with street and city, amounts, at least one position. If something is missing, nothing is finalized.
+4. **Archive:** the file just created (ZUGFeRD PDF or XRechnung XML) is copied read only to `<archive folder>/<year>/`; without a file the plugin writes an XML with the data of the document.
+5. **Hash chain** and snapshots are stored in `gobd_document_lock`, the action is logged as `FINALIZED`, and the open document is shown locked at once.
+
+### 3. After finalizing
+The view shows `🔒 GoBD FESTGESCHRIEBEN` (or `🔒 GoBD STORNIERT`), a banner with **"Originalbeleg oeffnen"** (open the original) and **"Stornorechnung erstellen"** (create a cancellation invoice), and locks customer, address, number, dates, description and positions.
+
+| Area | Behaviour | Audit log |
+| :--- | :--- | :--- |
+| Tax relevant data (amounts, taxes, discounts, dates, number, description, customer, positions) | locked | `BLOCKED_EDIT` |
+| Deleting / trash (document or position) | locked | `BLOCKED_DELETE` |
+| Setting "cancelled" by hand | locked (use a cancellation invoice) | `BLOCKED_MANUAL_CANCEL` |
+| Payment status, part payments | allowed | `PAYMENT_STATUS_CHANGED` |
+| Dunning level | allowed | `DUNNING_CHANGED` |
+| Customer master data | allowed, with old and new values | `MASTERDATA_CHANGED` |
+| Print, PDF, preview, e-invoice | open the archived file | – |
+
+## Expenses and receipts (GoBD Rz. 61–64)
+
+* Receipts are linked in the expense view (button, drag and drop or the e-invoice import) and stored byte-identical with `SHA256SUMS` in the receipts folder – not as BLOB in the database. Check them outside YaBS too: `sha256sum -c SHA256SUMS`.
+* Expenses with a receipt: badge `🔒 GoBD BELEGABLAGE (n)`; amounts, tax, account and removing the receipt are locked, payment status and date stay changeable. Without a receipt: `⚠️ GoBD: OHNE BELEG` with **"Beleg verknuepfen & festschreiben"** (link receipt and finalize).
+* Expenses with archived receipts can not be deleted.
+
+## Income from e-invoices
+
+* *Plugins › GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren* (or the watch folder) reads invoice number (BT-1), issue date (BT-2), due date (BT-9), partner, net (BT-109), gross (BT-112) and tax rate (BT-119) and creates finalized income. Without the mandatory fields the file is refused.
+* The original goes to `<archive folder>/einnahmen/<year>/` with `SHA256SUMS` and a hash chain of its own (`gobd_income_lock`).
+* Duplicates (same file or same number) are refused.
+* In the income view without a receipt, **"ZUGFeRD / Beleg verknuepfen"** links a file to the existing income.
+
+## Commands and search
+
+In the menu **Plugins** and in **Search anything** (`Shift Shift`):
+
+1. **GoBD: 1. Beleg festschreiben** – choose an invoice that is not finalized yet.
+2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – creates a finalized cancellation invoice with negated amounts and quantities, sets the original to `CANCELLED` and links it via `cancels_document_id`.
+3. **GoBD: 3. Archiv-Integritaet pruefen** – checks all archived files and both hash chains in the background.
+4. **GoBD: 4. Betriebspruefer-Export (Z3 / IDEA ZIP)** – see below.
+5. **GoBD: 5. Pruefer-Ansicht oeffnen (Z1 Read-Only Tab)** – four tabs (invoices and cancellations, imported income, expenses and receipts, audit log) with a year filter; a double click opens the original.
+6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – checks receipts and income originals against the database and `SHA256SUMS`.
+7. **GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren**.
+
+The search finds finalized documents and income by number; a click opens the original.
+
+## Z3 export (IDEA / GDPdU)
+
+`YaBS_GoBD_Z3_Export_<year>_<timestamp>.zip` in the archive folder, for a year of your choice:
+
+* `index.xml` and `gdpdu-01-09-2004.dtd` – the description for the import into IDEA,
+* `rechnungen.csv`, `rechnungspositionen.csv`, `kunden.csv`, `audit_log.csv`,
+* `ausgaben.csv`, `eingangsbelege.csv`, `einnahmen.csv`,
+* `belege/`, `belege/eingangsbelege/`, `belege/einnahmen/` – the originals,
+* `VERFAHRENSDOKUMENTATION_TECHNIK.txt` – the technical locking, snapshot and hash mechanisms.
+
+## Database tables
+
+* **`gobd_document_lock`** – per finalized document: `document_id`, `chain_seq`, `document_number`, `status` (`FINALIZED` / `CANCELLED`), `finalized_at`, `finalized_by`, `customer_snapshot`, `positions_snapshot`, `archive_path`, `artifact_format`, `sha256_hash`, `prev_sha256_hash`, `cancels_document_id`.
+* **`gobd_income_lock`** – per imported income: original file, archive path, file SHA-256, chain hash, financial snapshot.
+* **`gobd_audit_log`** – the running log with time, user, object, action, old and new value, file hash.
+
+## Organisational notes
+
+1. **Backups:** back up the archive folder, the receipts folder and the database regularly and keep them for the retention periods (§ 147 (3) AO, § 14b UStG).
+2. **Access control:** block or monitor direct write access to the database outside YaBS (especially to the `gobd_*` tables and `items`).
+3. **Procedure documentation:** `VERFAHRENSDOKUMENTATION_TECHNIK.txt` only covers the technical part; add your own procedures, responsibilities and approvals.

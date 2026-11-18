@@ -43,4 +43,5 @@ Skripte und Plugins
 
 - [Skripte (Skriptmanager)](Skripte)
 - [ScriptOnSavePlugin](ScriptOnSavePlugin)
-- [Plugins schreiben (Groovy und Java, englisch)](Writing-plugins-(EN))
+- [Plugins schreiben (Groovy und Java)](Plugins-schreiben)
+- [GoBD-Plugin](GoBD-Plugin)

@@ -9,6 +9,7 @@
 - [Datenbank](Datenbank)
 - [E-Rechnung](E-Rechnung)
 - [GoBD](Ist-Yabs-GoBD-konforme-Software%3F)
+- [GoBD-Plugin](GoBD-Plugin)
 - [SEPA-Lastschrift](SEPA-Lastschrift)
 - [Kontaktliste](Kontaktliste)
 - [QR-Code](QR-Code)
@@ -19,6 +20,7 @@
 - [Spaltendefinition](Spaltendefinition)
 - [Skripte](Skripte)
 - [ScriptOnSavePlugin](ScriptOnSavePlugin)
+- [Plugins schreiben](Plugins-schreiben)
 
 **English**
 - [Documentation (EN)](Openyabs-documentation-(EN))
@@ -33,3 +35,4 @@
 - [Templates](Templates-(EN))
 - [Scripts](Scripts-(EN))
 - [Writing plugins](Writing-plugins-(EN))
+- [GoBD plugin](GoBD-plugin-(EN))

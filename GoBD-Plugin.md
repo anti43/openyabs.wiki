@@ -1,0 +1,118 @@
+*English: [GoBD plugin](GoBD-plugin-(EN))* · Hintergrund: [Ist YaBS GoBD-konforme Software?](Ist-Yabs-GoBD-konforme-Software%3F)
+
+# GoBD-Konformitäts-Plugin
+
+Das GoBD-Plugin (ID `groovy.gobd-compliance`, Version 2.0) ergänzt YaBS um technische Schutzmechanismen für die **GoBD** (*Grundsätze zur ordnungsmäßigen Führung und Aufbewahrung von Büchern, Aufzeichnungen und Unterlagen in elektronischer Form sowie zum Datenzugriff*). Es ist ein Java-Plugin und liegt YaBS als **`plugins/gobd-compliance.jar`** bei ([Quelltext](https://github.com/anti43/openyabs/tree/master/plugins/gobd)).
+
+> Ein Plugin allein macht die Buchführung nicht GoBD-konform: Dazu gehören auch Datensicherung, Zugriffsschutz und die betriebliche Verfahrensdokumentation (siehe [Organisatorische Hinweise](#organisatorische-hinweise)). Diese Seite ersetzt keine steuerliche oder rechtliche Beratung.
+
+## Funktionen im Überblick
+
+* **Festschreibung beim Export:** Wird eine Rechnung, Gutschrift, Anzahlungs- oder Abschlagsrechnung als **PDF**, **ZUGFeRD** oder **XRechnung** erzeugt, schreibt das Plugin sie automatisch fest (abschaltbar). Aufträge, Angebote und Bestätigungen sind nie betroffen.
+* **Unveränderbarkeit:** Festgeschriebene Belege und ihre Positionen sind gegen Änderungen steuerrelevanter Felder sowie gegen Löschen und Papierkorb gesperrt – in der Oberfläche und beim Speichern.
+* **Offene-Posten-Workflow:** Zahlungsstatus, Teilzahlungen und Mahnstufen bleiben änderbar und werden protokolliert.
+* **Kein neuer Ausdruck festgeschriebener Belege:** Drucken, PDF, Vorschau und E-Rechnung öffnen bei festgeschriebenen Rechnungen die archivierte Datei, statt eine neue zu erzeugen.
+* **Stammdaten- und Positions-Snapshots** zum Zeitpunkt der Festschreibung.
+* **SHA-256-Hash-Kette** über alle archivierten Belege: `SHA256(Datei-Bytes ‖ vorheriger Hash)`, Startwert 64 Nullen.
+* **Stornorechnungen statt Bearbeitung** (`ST-JJJJ-NNNNN`).
+* **Eingangsbelege zu Ausgaben** und **E-Rechnungen als Einnahmen** (ZUGFeRD / XRechnung), byte-identisch archiviert mit `SHA256SUMS`.
+* **Prüferzugriff:** Z1-Prüferansicht in YaBS (nur lesend) und Z3-Export für IDEA (GDPdU).
+
+## Installation
+
+1. **`gobd-compliance.jar`** besorgen: Es liegt im Zip von YaBS im Ordner `openyabs/plugins/` und ist ein eigener Download jedes [Releases](https://github.com/anti43/openyabs/releases) (für die Installationspakete .deb, .rpm, .msi, .dmg).
+2. *Einstellungen › Plugin-Manager › Plugin installieren...* und die Datei wählen – oder sie auf den Plugin-Manager ziehen.
+3. Nach dem Start meldet die Statuszeile: `GoBD-Konformitaets-Plugin (v2.0.0) vollstaendig geladen.`
+
+Die Datenbanktabellen (`gobd_document_lock`, `gobd_audit_log`, `gobd_receipt`, `gobd_income_lock`) legt das Plugin beim Start an bzw. erweitert sie.
+
+**Umstieg vom Groovy-Skript `gobd_compliance.groovy`:** Das Jar hat dieselbe ID. Einstellungen, Archivordner und Datenbanktabellen bleiben erhalten. Beim Installieren des Jars wird das laufende Skript ersetzt und als `gobd_compliance.groovy.replaced` aufbewahrt; es wird nicht mehr geladen.
+
+Benötigt YaBS **2.0.10** oder neuer.
+
+## Einstellungen
+
+*Einstellungen › Plugins › GoBD-Konformitaet*:
+
+| Einstellung | Standard | Beschreibung |
+| :--- | :--- | :--- |
+| Rechnungen beim Export automatisch festschreiben | an | Schreibt Rechnungen beim Erzeugen von PDF / ZUGFeRD / XRechnung fest. Aus: Festschreiben nur über den Befehl oder die Schaltfläche im Banner. |
+| Revisionssicherer GoBD-Archivordner | `<Plugin-Datenordner>/gobd-archive` | Ziel aller archivierten Originalbelege (nach Jahren) und der Z3-Exporte. |
+| E-Rechnungen aus Überwachungsordner automatisch importieren | aus | Prüft alle 15 Sekunden den Überwachungsordner und importiert neue ZUGFeRD-PDFs / XRechnung-XMLs als festgeschriebene Einnahmen. |
+| Überwachungsordner | leer | Ordner für den automatischen Einnahmen-Import. |
+
+## Lebenszyklus einer Rechnung
+
+### 1. Entwurf
+Solange eine Rechnung nicht festgeschrieben ist, kann sie beliebig bearbeitet oder gelöscht werden. Die Ansicht zeigt das Badge `GoBD: Entwurf (offen)` und ein Banner mit **„Jetzt GoBD-festschreiben“**. Neue Entwürfe werden als `DRAFT_CREATED` protokolliert.
+
+### 2. Festschreibung
+Automatisch beim Export, über *Plugins › GoBD: 1. Beleg festschreiben* oder die Schaltfläche im Banner:
+
+1. **Nummer:** Ohne endgültige Nummer (leer, `ENTWURF…`, `DRAFT…`) vergibt das Plugin die nächste fortlaufende Nummer (`RE-JJJJ-NNNNN`, Gutschriften `ST-JJJJ-NNNNN`).
+2. **Status** wird auf *erledigt* gesetzt, das Enddatum gesetzt, falls leer.
+3. **Pflichtangaben (§ 14 Abs. 4 UStG):** Nummer, Ausstellungsdatum, Leistungsdatum, Kontakt mit Straße und Ort, Beträge, mindestens eine Position. Fehlt etwas, wird nicht festgeschrieben.
+4. **Archiv:** Die zuletzt erzeugte Datei (ZUGFeRD-PDF oder XRechnung-XML) wird schreibgeschützt nach `<Archivordner>/<Jahr>/` kopiert; ohne Datei schreibt das Plugin ein XML mit den Belegdaten.
+5. **Hash-Kette** und Snapshots werden in `gobd_document_lock` gespeichert, der Vorgang als `FINALIZED` protokolliert, der geöffnete Beleg sofort gesperrt angezeigt.
+
+### 3. Nach der Festschreibung
+Die Ansicht zeigt `🔒 GoBD FESTGESCHRIEBEN` (bzw. `🔒 GoBD STORNIERT`), ein Banner mit **„Originalbeleg öffnen“** und **„Stornorechnung erstellen“**, und sperrt Kunde, Anschrift, Nummer, Datum, Beschreibung und Positionen.
+
+| Bereich | Verhalten | Audit-Log |
+| :--- | :--- | :--- |
+| Steuerrelevante Daten (Beträge, Steuern, Rabatte, Datum, Nummer, Beschreibung, Kunde, Positionen) | gesperrt | `BLOCKED_EDIT` |
+| Löschen / Papierkorb (Beleg oder Position) | gesperrt | `BLOCKED_DELETE` |
+| Manuell auf „Storniert“ setzen | gesperrt (Hinweis auf Stornorechnung) | `BLOCKED_MANUAL_CANCEL` |
+| Zahlungsstatus, Teilzahlungen | erlaubt | `PAYMENT_STATUS_CHANGED` |
+| Mahnstufe | erlaubt | `DUNNING_CHANGED` |
+| Kundenstammdaten | erlaubt, mit Alt-/Neu-Werten | `MASTERDATA_CHANGED` |
+| Drucken, PDF, Vorschau, E-Rechnung | öffnen die archivierte Datei | – |
+
+## Ausgaben und Eingangsbelege (GoBD Rz. 61–64)
+
+* Eingangsbelege werden in der Ausgaben-Ansicht verknüpft (Schaltfläche, Drag & Drop oder E-Rechnungs-Import) und byte-identisch mit `SHA256SUMS` im Belegordner abgelegt – nicht als BLOB in der Datenbank. Prüfen auch außerhalb von YaBS: `sha256sum -c SHA256SUMS`.
+* Ausgaben mit Beleg: Badge `🔒 GoBD BELEGABLAGE (n)`; Beträge, Steuer, Konto und Belegentfernung sind gesperrt, Zahlungsstatus und Zahlungsdatum bleiben buchbar. Ohne Beleg: `⚠️ GoBD: OHNE BELEG` mit **„Beleg verknüpfen & festschreiben“**.
+* Ausgaben mit archivierten Belegen dürfen nicht gelöscht werden.
+
+## Einnahmen aus E-Rechnungen
+
+* *Plugins › GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren* (oder der Überwachungsordner) liest Rechnungsnummer (BT-1), Ausstellungsdatum (BT-2), Fälligkeit (BT-9), Partner, Netto (BT-109), Brutto (BT-112) und Steuersatz (BT-119) und legt eine festgeschriebene Einnahme an. Fehlen Pflichtfelder, wird abgelehnt.
+* Die Originaldatei wird nach `<Archivordner>/einnahmen/<Jahr>/` mit `SHA256SUMS` und eigener Hash-Kette (`gobd_income_lock`) archiviert.
+* Dubletten (gleiche Datei oder gleiche Belegnummer) werden abgelehnt.
+* In der Einnahmen-Ansicht ohne Beleg verknüpft **„ZUGFeRD / Beleg verknüpfen“** eine Datei mit der vorhandenen Einnahme.
+
+## Befehle und Suche
+
+Im Menü **Plugins** und in **Alles durchsuchen** (`Umschalt Umschalt`):
+
+1. **GoBD: 1. Beleg festschreiben** – wählt eine noch nicht festgeschriebene Rechnung.
+2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – erzeugt eine festgeschriebene Stornorechnung mit negierten Beträgen und Mengen, setzt den Originalbeleg auf `CANCELLED` und verweist über `cancels_document_id` darauf.
+3. **GoBD: 3. Archiv-Integritaet pruefen** – prüft im Hintergrund alle Archivdateien und beide Hash-Ketten.
+4. **GoBD: 4. Betriebspruefer-Export (Z3 / IDEA ZIP)** – siehe unten.
+5. **GoBD: 5. Pruefer-Ansicht oeffnen (Z1 Read-Only Tab)** – vier Tabs (Ausgangsrechnungen & Stornos, importierte Einnahmen, Ausgaben & Eingangsbelege, Audit-Protokoll) mit Jahresfilter; ein Doppelklick öffnet den Originalbeleg.
+6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – prüft Eingangs- und Einnahmenbelege gegen Datenbank und `SHA256SUMS`.
+7. **GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren**.
+
+Die Suche findet festgeschriebene Belege und Einnahmen über ihre Nummer; ein Klick öffnet den Originalbeleg.
+
+## Z3-Export (IDEA / GDPdU)
+
+`YaBS_GoBD_Z3_Export_<Jahr>_<Zeitstempel>.zip` im Archivordner, für ein wählbares Prüfungsjahr:
+
+* `index.xml` und `gdpdu-01-09-2004.dtd` – Beschreibung für den Import in IDEA,
+* `rechnungen.csv`, `rechnungspositionen.csv`, `kunden.csv`, `audit_log.csv`,
+* `ausgaben.csv`, `eingangsbelege.csv`, `einnahmen.csv`,
+* `belege/`, `belege/eingangsbelege/`, `belege/einnahmen/` – die Originalbelege,
+* `VERFAHRENSDOKUMENTATION_TECHNIK.txt` – die technischen Sperr-, Snapshot- und Hash-Mechanismen.
+
+## Datenbanktabellen
+
+* **`gobd_document_lock`** – je festgeschriebenem Beleg: `document_id`, `chain_seq`, `document_number`, `status` (`FINALIZED` / `CANCELLED`), `finalized_at`, `finalized_by`, `customer_snapshot`, `positions_snapshot`, `archive_path`, `artifact_format`, `sha256_hash`, `prev_sha256_hash`, `cancels_document_id`.
+* **`gobd_income_lock`** – je importierter Einnahme: Originaldatei, Archivpfad, Datei-SHA-256, Ketten-Hash, Finanz-Snapshot.
+* **`gobd_audit_log`** – fortlaufendes Protokoll mit Zeit, Benutzer, Objekt, Aktion, Alt-/Neuwert, Datei-Hash.
+
+## Organisatorische Hinweise
+
+1. **Datensicherung:** Archivordner, Belegordner und Datenbank regelmäßig sichern und über die Aufbewahrungsfristen (§ 147 Abs. 3 AO, § 14b UStG) aufbewahren.
+2. **Zugriffsschutz:** Direkte Schreibrechte auf die Datenbank außerhalb von YaBS (besonders auf die `gobd_*`-Tabellen und `items`) sperren oder überwachen.
+3. **Verfahrensdokumentation:** `VERFAHRENSDOKUMENTATION_TECHNIK.txt` beschreibt nur den technischen Teil; sie muss um die eigenen Abläufe, Verantwortlichkeiten und Freigaben ergänzt werden.
