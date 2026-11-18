@@ -20,7 +20,33 @@ Neue Installationen bringen **18 Demo-Vorlagen** mit – eine je Vorlagenart, mi
 - Die **Demo-Rechnung** wird importiert, aber nicht zugewiesen – die normale Rechnungsvorlage bleibt die aktive.
 - Jede Demo-Vorlage hat am Ende eine Seite **„Verfügbare Felder – <Art>“**: links der Feldname, rechts der fertige Platzhalter zum Kopieren in eigene Vorlagen (in LibreOffice: Platzhalter kopieren und einfügen). Die Seite in der eigenen Vorlage einfach löschen.
 - Das Logo ist ein Bild in der Kopfzeile: in LibreOffice anklicken, *Bild ersetzen*.
-- Positionstabellen sind Tabellen mit dem Namen `xtable1` (Spalten nach dem Format der Vorlage, z. B. `1,2,4,5,7,9`).
+- Positionstabellen sind Tabellen mit dem Namen `xtable1` (Spalten nach dem Format der Vorlage, z. B. `1,2,4,5,7,6`).
+- Spalten des Formats: 1 Pos., 2 Menge, 3 Einheit, 4 Text, 5 Einzelpreis netto, 6 Gesamt netto, 7 Steuersatz, 8 Steuerbetrag, 9 Gesamt brutto, 10 Link, 11 Kurzname, 12 Rabatt %, 13 Gesamt netto nach Rabatt.
+- Die Beleg-Vorlagen (Rechnung, Angebot, Auftrag, Lieferschein, Auftragsbestätigung, Vertrag, Gutschrift, Abschlags- und Anzahlungsrechnung) zeigen den **Steuersatz jeder Position** (Format `1,2,4,5,7,6`) und unter den Summen die **MwSt. je Steuersatz**.
+
+## MwSt. je Steuersatz (§ 14 Abs. 4 Nr. 8 UStG)
+
+Enthält eine Rechnung Positionen mit verschiedenen Steuersätzen (z. B. 19 % und 7 %), müssen Nettobetrag und Steuerbetrag **je Steuersatz** ausgewiesen werden. Die Steuer wird je Satz auf die Summe der Nettobeträge gerechnet und einmal gerundet – genau wie in der E-Rechnung (ZUGFeRD / XRechnung, `ApplicableTradeTax`), so stimmen PDF und XML auf den Cent überein.
+
+**Tabelle mit einer Zeile je Steuersatz:** eine Tabellenzeile mit Platzhaltern `vatgroups.*` wird für jeden Steuersatz wiederholt (höchster Satz zuerst):
+
+| Steuersatz | Netto | MwSt. | Brutto |
+|---|---|---|---|
+| `<vatgroups.name>` | `<vatgroups.netf>` | `<vatgroups.vatf>` | `<vatgroups.grossf>` |
+| Gesamt | `<item.netvaluef>` | `<item.taxvaluef>` | `<item.grosvaluef>` |
+
+| Feld | Inhalt |
+|---|---|
+| `vatgroups.rate` | Steuersatz, z. B. `19,00 %` |
+| `vatgroups.ratevalue` | Steuersatz als Zahl, z. B. `19` oder `7.7` |
+| `vatgroups.name` | Name des Steuersatzes aus *Einstellungen › Steuersätze*, sonst `MwSt. 19,00 %` bzw. `Steuerfrei` |
+| `vatgroups.net` / `vatgroups.netf` | Summe netto des Satzes (Zahl / mit Währung) |
+| `vatgroups.vat` / `vatgroups.vatf` | Steuerbetrag des Satzes |
+| `vatgroups.gross` / `vatgroups.grossf` | Summe brutto des Satzes |
+
+**Feste Felder** (z. B. für Vorlagen mit festem Layout): `item.vatgroup1.rate`, `item.vatgroup1.netf`, `item.vatgroup1.vatf`, `item.vatgroup1.grossf` … und ebenso `item.vatgroup2.*`, `item.vatgroup3.*` (dieselben Namen wie oben). Dazu `item.vatgroupcount` (Anzahl der Steuersätze) und `item.hasmultipletaxrates` (`true` / `false`).
+
+**Ältere Vorlagen** funktionieren unverändert: `item.tax` (Steuersatz, bei mehreren Sätzen der niedrigste), `item.taxgroup1`, `item.taxgroupvalue1` … und `item.taxgroups` (Text mit allen Sätzen) bleiben, wie sie waren. Bereits importierte Vorlagen und ihr Spaltenformat werden nicht geändert; die neuen Demo-Vorlagen lassen sich im Vorlagen-Manager importieren.
 
 ## Bilder in Vorlagen
 
