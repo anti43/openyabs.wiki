@@ -24,6 +24,34 @@ Neue Installationen bringen **18 Demo-Vorlagen** mit – eine je Vorlagenart, mi
 - Spalten des Formats: 1 Pos., 2 Menge, 3 Einheit, 4 Text, 5 Einzelpreis netto, 6 Gesamt netto, 7 Steuersatz, 8 Steuerbetrag, 9 Gesamt brutto, 10 Link, 11 Kurzname, 12 Rabatt %, 13 Gesamt netto nach Rabatt.
 - Die Beleg-Vorlagen (Rechnung, Angebot, Auftrag, Lieferschein, Auftragsbestätigung, Vertrag, Gutschrift, Abschlags- und Anzahlungsrechnung) zeigen den **Steuersatz jeder Position** (Format `1,2,4,5,7,6`) und unter den Summen die **MwSt. je Steuersatz**.
 
+## Vorlagen herunterladen
+
+Die aktuellen Demo-Vorlagen zum Herunterladen – z. B. für bestehende Installationen (sie werden dort nicht automatisch ersetzt) oder als Ausgangspunkt für eigene Vorlagen. Es sind dieselben Dateien, die neue Installationen mitbringen.
+
+| Vorlage | Typ-Nr. | Spaltenformat | MwSt. je Satz | QR-Code | Download |
+|---|---|---|---|---|---|
+| Rechnung | 0 | `1,2,4,5,7,6` | ja | ja | [Demo-00-Rechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-00-Rechnung.odt) |
+| Auftrag | 1 | `1,2,4,5,7,6` | ja | – | [Demo-01-Auftrag.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-01-Auftrag.odt) |
+| Angebot | 2 | `1,2,4,5,7,6` | ja | – | [Demo-02-Angebot.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-02-Angebot.odt) |
+| Lieferschein | 3 | `1,2,4,5,7,6` | ja | – | [Demo-03-Lieferschein.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-03-Lieferschein.odt) |
+| Auftragsbestätigung | 4 | `1,2,4,5,7,6` | ja | – | [Demo-04-Auftragsbestaetigung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-04-Auftragsbestaetigung.odt) |
+| Artikeldatenblatt | 5 | – | – | – | [Demo-05-Artikeldatenblatt.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-05-Artikeldatenblatt.odt) |
+| Leistungsbeschreibung | 6 | – | – | – | [Demo-06-Leistungsbeschreibung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-06-Leistungsbeschreibung.odt) |
+| Mahnung | 7 | – | – | – | [Demo-07-Mahnung-zu-Rechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-07-Mahnung-zu-Rechnung.odt) |
+| Kontaktdatenblatt | 8 | – | – | – | [Demo-08-Kontaktdatenblatt.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-08-Kontaktdatenblatt.odt) |
+| Journal | 9 | `6,9,10,1,8,11,12,13,14,15` | – | – | [Demo-09-Journal.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-09-Journal.odt) |
+| Bestellung | 10 | `1,2,4,5,6` | – | – | [Demo-10-Bestellung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-10-Bestellung.odt) |
+| Vertrag | 11 | `1,2,4,5,7,6` | ja | – | [Demo-11-Vertrag.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-11-Vertrag.odt) |
+| Gesprächsnotiz | 12 | – | – | – | [Demo-12-Gespraechsnotiz.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-12-Gespraechsnotiz.odt) |
+| Serienbrief | 13 | – | – | – | [Demo-13-Serienbrief.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-13-Serienbrief.odt) |
+| Tätigkeitsliste | 14 | `1,2,4,5,9` | – | – | [Demo-14-Taetigkeitsliste.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-14-Taetigkeitsliste.odt) |
+| Gutschrift | 20 | `1,2,4,5,7,6` | ja | – | [Demo-20-Gutschrift.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-20-Gutschrift.odt) |
+| Abschlagsrechnung | 21 | `1,2,4,5,7,6` | ja | ja | [Demo-21-Abschlagsrechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-21-Abschlagsrechnung.odt) |
+| Anzahlungsrechnung | 22 | `1,2,4,5,7,6` | ja | ja | [Demo-22-Anzahlungsrechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-22-Anzahlungsrechnung.odt) |
+| Kassenbon (Kasse) | 0 | `2,4,7,9` | – | TSE | [Kassenbon.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Kassenbon.odt) |
+
+**Einbinden:** *Vorlagen-Manager › Importieren*, die Datei wählen, als **Art** den Typ und als **Format** das Spaltenformat aus der Tabelle eintragen, dann dem Benutzer (und der Gruppe) zuweisen. „MwSt. je Satz“: Tabelle mit einer Zeile je Steuersatz unter den Summen (siehe unten). QR-Code: [EPC-QR-Code](QR-Code) bei Rechnungen; beim Kassenbon der QR-Code der TSE (siehe [Kasse und TSE](Kasse-und-TSE)).
+
 ## MwSt. je Steuersatz (§ 14 Abs. 4 Nr. 8 UStG)
 
 Enthält eine Rechnung Positionen mit verschiedenen Steuersätzen (z. B. 19 % und 7 %), müssen Nettobetrag und Steuerbetrag **je Steuersatz** ausgewiesen werden. Die Steuer wird je Satz auf die Summe der Nettobeträge gerechnet und einmal gerundet – genau wie in der E-Rechnung (ZUGFeRD / XRechnung, `ApplicableTradeTax`), so stimmen PDF und XML auf den Cent überein.
@@ -122,4 +150,4 @@ Die Vorlagen werden aus der deutschen Standardvorlage `src/main/resources/extra/
 python3 tools/templates/gen.py .
 ```
 
-Ergebnis: `src/main/resources/extra/templates/demo-XX.odt` (XX = Typ-Nr.). Logo: `tools/templates/logo.png`. Danach neu bauen; bestehende Installationen importieren die Vorlagen nicht automatisch (Vorlagen-Manager › Importieren).
+Ergebnis: `src/main/resources/extra/templates/demo-XX.odt` (XX = Typ-Nr.) und die Kopien zum Herunterladen in `tools/templates/` (siehe oben). Logo: `tools/templates/logo.png`. Danach neu bauen; bestehende Installationen importieren die Vorlagen nicht automatisch (Vorlagen-Manager › Importieren).

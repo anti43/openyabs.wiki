@@ -3,7 +3,7 @@
 - New installations import **18 demo templates** (one per template type, named "Demo - <type>") with a dummy logo, assigned to the administrator for all groups. The demo invoice ("Demo - Rechnung", with logo placeholder and the [QR code](QR-code-(EN)) `QRCode.img`) is the administrator's invoice template; users without an invoice template get it at their first login.
 - Each demo template ends with a page **"Verfügbare Felder"** listing every field of its type with a ready-to-copy placeholder; delete the page in your own template.
 - Image fields: `QRCode.img` (GiroCode on invoices), `TSEQRCode.img` (TSE QR code on receipts).
-- Regenerate with `python3 tools/templates/gen.py .` (output `src/main/resources/extra/templates/demo-XX.odt`).
+- Regenerate with `python3 tools/templates/gen.py .` (output `src/main/resources/extra/templates/demo-XX.odt` and the download copies in `tools/templates/`).
 - Position tables are tables named `xtable1`; their columns follow the format of the template: 1 pos., 2 quantity, 3 unit, 4 text, 5 unit price net, 6 total net, 7 tax rate, 8 tax amount, 9 total gross, 10 link, 11 short name, 12 discount %, 13 total net after discount. The document templates use `1,2,4,5,7,6`: the **tax rate of each position** before the total.
 
 ## Custom template fields (properties)
@@ -62,6 +62,34 @@ contact.ismale ? "Dear Mr " + contact.cname + "," : "Dear Mrs " + contact.cname 
 In the template: `<item.property.greeting>`.
 
 **Product field** – script manager, kind *Product*, name `note`: `"Item " + product.cnumber + " – plus shipping"`; in the product data sheet `<product.property.note>`.
+
+## Download templates
+
+The current demo templates for download – e.g. for existing installations (they are not replaced there automatically) or as a starting point for your own. These are the same files new installations get.
+
+| Template | Type no. | Column format | VAT per rate | QR code | Download |
+|---|---|---|---|---|---|
+| Invoice | 0 | `1,2,4,5,7,6` | yes | yes | [Demo-00-Rechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-00-Rechnung.odt) |
+| Order | 1 | `1,2,4,5,7,6` | yes | – | [Demo-01-Auftrag.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-01-Auftrag.odt) |
+| Offer | 2 | `1,2,4,5,7,6` | yes | – | [Demo-02-Angebot.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-02-Angebot.odt) |
+| Delivery note | 3 | `1,2,4,5,7,6` | yes | – | [Demo-03-Lieferschein.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-03-Lieferschein.odt) |
+| Order confirmation | 4 | `1,2,4,5,7,6` | yes | – | [Demo-04-Auftragsbestaetigung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-04-Auftragsbestaetigung.odt) |
+| Product sheet | 5 | – | – | – | [Demo-05-Artikeldatenblatt.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-05-Artikeldatenblatt.odt) |
+| Service description | 6 | – | – | – | [Demo-06-Leistungsbeschreibung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-06-Leistungsbeschreibung.odt) |
+| Reminder | 7 | – | – | – | [Demo-07-Mahnung-zu-Rechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-07-Mahnung-zu-Rechnung.odt) |
+| Contact sheet | 8 | – | – | – | [Demo-08-Kontaktdatenblatt.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-08-Kontaktdatenblatt.odt) |
+| Journal | 9 | `6,9,10,1,8,11,12,13,14,15` | – | – | [Demo-09-Journal.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-09-Journal.odt) |
+| Purchase order | 10 | `1,2,4,5,6` | – | – | [Demo-10-Bestellung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-10-Bestellung.odt) |
+| Contract | 11 | `1,2,4,5,7,6` | yes | – | [Demo-11-Vertrag.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-11-Vertrag.odt) |
+| Conversation note | 12 | – | – | – | [Demo-12-Gespraechsnotiz.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-12-Gespraechsnotiz.odt) |
+| Mass letter | 13 | – | – | – | [Demo-13-Serienbrief.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-13-Serienbrief.odt) |
+| Activity list | 14 | `1,2,4,5,9` | – | – | [Demo-14-Taetigkeitsliste.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-14-Taetigkeitsliste.odt) |
+| Credit note | 20 | `1,2,4,5,7,6` | yes | – | [Demo-20-Gutschrift.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-20-Gutschrift.odt) |
+| Part payment invoice | 21 | `1,2,4,5,7,6` | yes | yes | [Demo-21-Abschlagsrechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-21-Abschlagsrechnung.odt) |
+| Deposit invoice | 22 | `1,2,4,5,7,6` | yes | yes | [Demo-22-Anzahlungsrechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-22-Anzahlungsrechnung.odt) |
+| Receipt (cash register) | 0 | `2,4,7,9` | – | TSE | [Kassenbon.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Kassenbon.odt) |
+
+**To use one:** *Template manager › Import*, choose the file, enter the type as **kind** and the column format from the table as **format**, then assign it to the user (and group). "VAT per rate": a table with one row per tax rate below the totals. QR code: [EPC QR code](QR-code-(EN)) on invoices; on the receipt the TSE QR code (see [Cash register and TSE](Cash-register-and-TSE-(EN))).
 
 ## VAT per tax rate (§ 14 Abs. 4 Nr. 8 UStG)
 
