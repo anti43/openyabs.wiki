@@ -13,7 +13,7 @@ Das GoBD-Plugin (ID `groovy.gobd-compliance`, Version 2.0) ergänzt YaBS um tech
 * **Offene-Posten-Workflow:** Zahlungsstatus, Teilzahlungen und Mahnstufen bleiben änderbar und werden protokolliert.
 * **Kein neuer Ausdruck festgeschriebener Belege:** Drucken, PDF, Vorschau und E-Rechnung öffnen bei festgeschriebenen Rechnungen die archivierte Datei, statt eine neue zu erzeugen.
 * **Stammdaten- und Positions-Snapshots** zum Zeitpunkt der Festschreibung.
-* **SHA-256-Hash-Kette** über alle archivierten Belege: `SHA256(Datei-Bytes ‖ vorheriger Hash)`, Startwert 64 Nullen.
+* **SHA-256-Hash-Ketten** über Festschreibungen, Einnahmen, Eingangsbelege und das Audit-Log: `SHA256(Datensatz ‖ "\n" ‖ vorheriger Hash)`, Startwert 64 Nullen. Der Datensatz enthält den SHA-256 der Archivdatei **und** die steuerrelevanten Daten (Nummer, Datum, Kontakt, Beträge, Steuer, Positionen); die Prüfung findet so auch Änderungen direkt in der Datenbank. Ältere Festschreibungen (vor Version 2 der Kette) bleiben mit `SHA256(Datei-Bytes ‖ vorheriger Hash)` prüfbar.
 * **Stornorechnungen statt Bearbeitung** (`ST-JJJJ-NNNNN`).
 * **Eingangsbelege zu Ausgaben** und **E-Rechnungen als Einnahmen** (ZUGFeRD / XRechnung), byte-identisch archiviert mit `SHA256SUMS`.
 * **Prüferzugriff:** Z1-Prüferansicht in YaBS (nur lesend) und Z3-Export für IDEA (GDPdU).
@@ -87,11 +87,12 @@ Im Menü **Plugins** und in **Alles durchsuchen** (`Umschalt Umschalt`):
 
 1. **GoBD: 1. Beleg festschreiben** – wählt eine noch nicht festgeschriebene Rechnung.
 2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – erzeugt eine festgeschriebene Stornorechnung mit negierten Beträgen und Mengen, setzt den Originalbeleg auf `CANCELLED` und verweist über `cancels_document_id` darauf.
-3. **GoBD: 3. Archiv-Integritaet pruefen** – prüft im Hintergrund alle Archivdateien und beide Hash-Ketten.
+3. **GoBD: 3. Archiv-Integritaet pruefen** – prüft im Hintergrund alle Archivdateien, die Hash-Ketten der Rechnungen und Einnahmen gegen Archiv **und** Datenbank sowie die Kette des Audit-Logs; gemeldet werden alle Probleme, nicht nur das erste.
 4. **GoBD: 4. Betriebspruefer-Export (Z3 / IDEA ZIP)** – siehe unten.
 5. **GoBD: 5. Pruefer-Ansicht oeffnen (Z1 Read-Only Tab)** – vier Tabs (Ausgangsrechnungen & Stornos, importierte Einnahmen, Ausgaben & Eingangsbelege, Audit-Protokoll) mit Jahresfilter; ein Doppelklick öffnet den Originalbeleg.
-6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – prüft Eingangs- und Einnahmenbelege gegen Datenbank und `SHA256SUMS`.
+6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – nimmt noch nicht verkettete Belege zu Ausgaben und Einnahmen in die Ketten `gobd_receipt` / `gobd_revenue_receipt` auf und prüft Eingangs- und Einnahmenbelege gegen Datenbank, Hash-Kette und `SHA256SUMS`.
 7. **GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren**.
+8. **GoBD: 8. Audit-Log als Textdatei oeffnen** – schreibt das vollständige Audit-Log (alle Jahre) als UTF-8-Textdatei nach `<Archivordner>/audit-log/` und öffnet sie im Texteditor des Systems (auch über die Schaltfläche „Audit-Log als Textdatei“ in der Prüfer-Ansicht). Eine Zeile je Eintrag (`;`-getrennt) mit `prev_hash` / `row_hash`; Kopfzeilen erklären die Berechnung, am Ende stehen Kettenende und Prüfergebnis. So lässt sich die Kette auch außerhalb von YaBS nachrechnen.
 
 Die Suche findet festgeschriebene Belege und Einnahmen über ihre Nummer; ein Klick öffnet den Originalbeleg.
 
@@ -107,9 +108,13 @@ Die Suche findet festgeschriebene Belege und Einnahmen über ihre Nummer; ein Kl
 
 ## Datenbanktabellen
 
-* **`gobd_document_lock`** – je festgeschriebenem Beleg: `document_id`, `chain_seq`, `document_number`, `status` (`FINALIZED` / `CANCELLED`), `finalized_at`, `finalized_by`, `customer_snapshot`, `positions_snapshot`, `archive_path`, `artifact_format`, `sha256_hash`, `prev_sha256_hash`, `cancels_document_id`.
-* **`gobd_income_lock`** – je importierter Einnahme: Originaldatei, Archivpfad, Datei-SHA-256, Ketten-Hash, Finanz-Snapshot.
-* **`gobd_audit_log`** – fortlaufendes Protokoll mit Zeit, Benutzer, Objekt, Aktion, Alt-/Neuwert, Datei-Hash.
+* **`gobd_document_lock`** – je festgeschriebenem Beleg: `document_id`, `chain_seq`, `document_number`, `status` (`FINALIZED` / `CANCELLED`), `finalized_at`, `finalized_by`, `customer_snapshot`, `positions_snapshot`, `archive_path`, `artifact_format`, `sha256_hash`, `prev_sha256_hash`, `cancels_document_id`, `hash_version`, `file_sha256`, `record_data` (der gehashte Datensatz). `chain_seq` ist eindeutig: zwei Arbeitsplätze können die Kette nicht verzweigen.
+* **`gobd_income_lock`** – je importierter Einnahme: Originaldatei, Archivpfad, Datei-SHA-256, Ketten-Hash, Finanz-Snapshot, `hash_version`, `record_data`.
+* **`gobd_receipt`** – Hash-Kette der Eingangsbelege zu Ausgaben (aus `expense_receipts`), mit dem gehashten Datensatz in `record_data`.
+* **`gobd_revenue_receipt`** – ebenso die Hash-Kette der Belege, die in YaBS mit Einnahmen verknüpft sind (aus `revenue_receipts`); sie stehen im Z3-Export unter `belege/einnahmen/`.
+* **`gobd_audit_log`** – fortlaufendes Protokoll mit Zeit, Benutzer, Objekt, Aktion, Alt-/Neuwert, Datei-Hash; jeder Eintrag ist über `prev_hash` / `row_hash` verkettet (gelöschte oder geänderte Einträge fallen bei der Prüfung auf).
+
+Grenze der Hash-Ketten: Wer Datenbank **und** Archiv kontrolliert, kann eine Kette vollständig neu berechnen. Dagegen hilft nur, den letzten Hash außerhalb festzuhalten (z. B. im Z3-Export an den Steuerberater oder per qualifiziertem Zeitstempel).
 
 ## Organisatorische Hinweise
 

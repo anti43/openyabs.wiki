@@ -13,7 +13,7 @@ The GoBD plugin (id `groovy.gobd-compliance`, version 2.0) adds technical safegu
 * **Open items workflow:** payment status, part payments and dunning levels stay changeable and are logged.
 * **No new print of finalized documents:** print, PDF, preview and e-invoice open the archived file of a finalized invoice instead of creating a new one.
 * **Snapshots** of master data and positions at the time of finalizing.
-* **SHA-256 hash chain** over all archived documents: `SHA256(file bytes ‖ previous hash)`, starting with 64 zeros.
+* **SHA-256 hash chains** over finalized documents, income, receipts and the audit log: `SHA256(record ‖ "\n" ‖ previous hash)`, starting with 64 zeros. The record holds the SHA-256 of the archived file **and** the tax relevant data (number, dates, contact, amounts, tax, positions), so the check also finds changes made directly in the database. Older locks (before version 2 of the chain) are still checked with `SHA256(file bytes ‖ previous hash)`.
 * **Cancellation invoices instead of editing** (`ST-YYYY-NNNNN`).
 * **Receipts of expenses** and **e-invoices as income** (ZUGFeRD / XRechnung), archived byte-identical with `SHA256SUMS`.
 * **Auditor access:** the Z1 auditor view in YaBS (read only) and the Z3 export for IDEA (GDPdU).
@@ -87,11 +87,12 @@ In the menu **Plugins** and in **Search anything** (`Shift Shift`):
 
 1. **GoBD: 1. Beleg festschreiben** – choose an invoice that is not finalized yet.
 2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – creates a finalized cancellation invoice with negated amounts and quantities, sets the original to `CANCELLED` and links it via `cancels_document_id`.
-3. **GoBD: 3. Archiv-Integritaet pruefen** – checks all archived files and both hash chains in the background.
+3. **GoBD: 3. Archiv-Integritaet pruefen** – checks in the background all archived files, the hash chains of invoices and income against the archive **and** the database, and the chain of the audit log; it reports all problems, not only the first.
 4. **GoBD: 4. Betriebspruefer-Export (Z3 / IDEA ZIP)** – see below.
 5. **GoBD: 5. Pruefer-Ansicht oeffnen (Z1 Read-Only Tab)** – four tabs (invoices and cancellations, imported income, expenses and receipts, audit log) with a year filter; a double click opens the original.
-6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – checks receipts and income originals against the database and `SHA256SUMS`.
+6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – adds receipts of expenses and income not chained yet to the chains `gobd_receipt` / `gobd_revenue_receipt` and checks receipts and income originals against the database, the hash chain and `SHA256SUMS`.
 7. **GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren**.
+8. **GoBD: 8. Audit-Log als Textdatei oeffnen** – writes the complete audit log (all years) as a UTF-8 text file to `<archive folder>/audit-log/` and opens it in the system's text editor (also the button "Audit-Log als Textdatei" in the auditor view). One line per entry (separated by `;`) with `prev_hash` / `row_hash`; the header lines explain the computation, the end shows the end of the chain and the result of the check. So the chain can be recomputed outside YaBS too.
 
 The search finds finalized documents and income by number; a click opens the original.
 
@@ -107,9 +108,13 @@ The search finds finalized documents and income by number; a click opens the ori
 
 ## Database tables
 
-* **`gobd_document_lock`** – per finalized document: `document_id`, `chain_seq`, `document_number`, `status` (`FINALIZED` / `CANCELLED`), `finalized_at`, `finalized_by`, `customer_snapshot`, `positions_snapshot`, `archive_path`, `artifact_format`, `sha256_hash`, `prev_sha256_hash`, `cancels_document_id`.
-* **`gobd_income_lock`** – per imported income: original file, archive path, file SHA-256, chain hash, financial snapshot.
-* **`gobd_audit_log`** – the running log with time, user, object, action, old and new value, file hash.
+* **`gobd_document_lock`** – per finalized document: `document_id`, `chain_seq`, `document_number`, `status` (`FINALIZED` / `CANCELLED`), `finalized_at`, `finalized_by`, `customer_snapshot`, `positions_snapshot`, `archive_path`, `artifact_format`, `sha256_hash`, `prev_sha256_hash`, `cancels_document_id`, `hash_version`, `file_sha256`, `record_data` (the hashed record). `chain_seq` is unique: two workstations cannot fork the chain.
+* **`gobd_income_lock`** – per imported income: original file, archive path, file SHA-256, chain hash, financial snapshot, `hash_version`, `record_data`.
+* **`gobd_receipt`** – the hash chain of the receipts of expenses (from `expense_receipts`), with the hashed record in `record_data`.
+* **`gobd_revenue_receipt`** – the same for the receipts linked to income in YaBS (from `revenue_receipts`); the Z3 export has them under `belege/einnahmen/`.
+* **`gobd_audit_log`** – the running log with time, user, object, action, old and new value, file hash; every entry is chained by `prev_hash` / `row_hash` (deleted or changed entries are found by the check).
+
+Limit of hash chains: whoever controls the database **and** the archive can recompute a whole chain. Only keeping the latest hash outside helps against that (e.g. in the Z3 export sent to the tax advisor, or with a qualified time stamp).
 
 ## Organisational notes
 
