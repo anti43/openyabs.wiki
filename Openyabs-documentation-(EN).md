@@ -27,8 +27,10 @@ Topics
 Scripts and plugins
 ===
 
-- [Scripts (Script manager)](Scripts-(EN))
+- [Plugins (Overview)](Plugins-(EN))
+  - [Car repair shop plugin (vehicles, labor units, tire storage)](Car-repair-shop-plugin-(EN))
+  - [DATEV export (Buchungsstapel, EXTF)](DATEV-export-(EN))
+  - [GoBD plugin](GoBD-plugin-(EN))
+  - [Heilpraktiker plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-plugin-(EN))
 - [Writing plugins (Groovy and Java)](Writing-plugins-(EN))
-- [GoBD plugin](GoBD-plugin-(EN))
-- [DATEV export (Buchungsstapel, EXTF)](DATEV-export-(EN))
-- [Heilpraktiker plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-plugin-(EN))
+- [Scripts (Script manager)](Scripts-(EN))

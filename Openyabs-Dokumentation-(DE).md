@@ -42,9 +42,11 @@ Template Doku
 Skripte und Plugins
 ===
 
-- [Skripte (Skriptmanager)](Skripte)
-- [ScriptOnSavePlugin](ScriptOnSavePlugin)
+- [Plugins (Übersicht)](Plugins)
+  - [DATEV-Export (Buchungsstapel, EXTF)](DATEV-Export)
+  - [GoBD-Plugin](GoBD-Plugin)
+  - [Heilpraktiker-Plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-Plugin)
+  - [Kfz-Werkstatt-Plugin (Fahrzeuge, AW, Reifeneinlagerung)](Kfz-Werkstatt-Plugin)
+  - [ScriptOnSavePlugin](ScriptOnSavePlugin)
 - [Plugins schreiben (Groovy und Java)](Plugins-schreiben)
-- [GoBD-Plugin](GoBD-Plugin)
-- [DATEV-Export (Buchungsstapel, EXTF)](DATEV-Export)
-- [Heilpraktiker-Plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-Plugin)
+- [Skripte (Skriptmanager)](Skripte)

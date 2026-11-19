@@ -9,10 +9,7 @@
 - [Datenbank](Datenbank)
 - [E-Rechnung](E-Rechnung)
 - [Journal](Journal)
-- [DATEV-Export](DATEV-Export)
 - [GoBD](Ist-Yabs-GoBD-konforme-Software%3F)
-- [GoBD-Plugin](GoBD-Plugin)
-- [Heilpraktiker-Plugin](Heilpraktiker-Plugin)
 - [SEPA-Lastschrift](SEPA-Lastschrift)
 - [Kontaktliste](Kontaktliste)
 - [QR-Code](QR-Code)
@@ -22,6 +19,13 @@
 - [Vorlagen](Vorlagen)
 - [Spaltendefinition](Spaltendefinition)
 - [Skripte](Skripte)
+
+**Plugins (DE)**
+- [Plugins (Übersicht)](Plugins)
+- [DATEV-Export](DATEV-Export)
+- [GoBD-Plugin](GoBD-Plugin)
+- [Heilpraktiker-Plugin](Heilpraktiker-Plugin)
+- [Kfz-Werkstatt-Plugin](Kfz-Werkstatt-Plugin)
 - [ScriptOnSavePlugin](ScriptOnSavePlugin)
 - [Plugins schreiben](Plugins-schreiben)
 
@@ -30,7 +34,6 @@
 - [Notes and changes](Notes-and-changes-(EN))
 - [Database](Database-(EN))
 - [Journal](Journal-(EN))
-- [DATEV export](DATEV-export-(EN))
 - [SEPA direct debit](SEPA-direct-debit-(EN))
 - [Contact list](Contact-list-(EN))
 - [QR code](QR-code-(EN))
@@ -39,6 +42,11 @@
 - [Cash register and TSE](Cash-register-and-TSE-(EN))
 - [Templates](Templates-(EN))
 - [Scripts](Scripts-(EN))
-- [Writing plugins](Writing-plugins-(EN))
+
+**Plugins (EN)**
+- [Plugins (Overview)](Plugins-(EN))
+- [Car repair shop plugin](Car-repair-shop-plugin-(EN))
+- [DATEV export](DATEV-export-(EN))
 - [GoBD plugin](GoBD-plugin-(EN))
 - [Heilpraktiker plugin](Heilpraktiker-plugin-(EN))
+- [Writing plugins](Writing-plugins-(EN))

@@ -1,0 +1,25 @@
+# Plugins (Overview)
+
+Deutsch: [Plugins (DE)](Plugins)
+
+OpenYaBS keeps country-specific and industry-specific requirements strictly outside the core application and ships them as self-contained **plugins**. All official Java plugins are included in the `plugins/` folder of the distribution and bundled in the `openyabs-plugins-<version>.zip` release asset.
+
+## Official Plugins
+
+| Plugin | JAR | Description |
+| --- | --- | --- |
+| [Car repair shop plugin](Car-repair-shop-plugin-(EN)) | `workshop.jar` | Vehicle management, repair orders, labor units (AW), tire storage, inspection reminders, and DE/EN `.fodt` templates |
+| [DATEV export](DATEV-export-(EN)) | `datev.jar` | German DATEV Buchungsstapel (EXTF 700, v13, CSV) for SKR03/SKR04 and tax-adviser ZIP integration |
+| [GoBD plugin](GoBD-plugin-(EN)) | `gobd-compliance.jar` | German GoBD immutability, audit trail, and compliance checks |
+| [Heilpraktiker plugin](Heilpraktiker-plugin-(EN)) | `heilpraktiker.jar` | German GebüH 85/2002 catalog (144 codes), ICD-10-GM, PKV/Beihilfe validation, § 4 Nr. 14 UStG, and `.fodt` template |
+
+## Installing a Plugin
+
+1. Open OpenYaBS and go to **Settings › Plugins**.
+2. Click **Import plugin** and choose the `.jar` or `.groovy` file.
+3. The plugin starts immediately and registers its commands under the **Plugins** menu and any settings page under **Settings › Plugins**.
+
+## Building Your Own Plugins & Scripts
+
+- [Writing plugins (Java and Groovy)](Writing-plugins-(EN)) – `ExtensionContext` hooks including `addTemplateFields` and the plugin i18n API (`addTranslationBundle` / `tr`)
+- [Scripts (Script manager)](Scripts-(EN))
