@@ -47,3 +47,4 @@ Skripte und Plugins
 - [Plugins schreiben (Groovy und Java)](Plugins-schreiben)
 - [GoBD-Plugin](GoBD-Plugin)
 - [DATEV-Export (Buchungsstapel, EXTF)](DATEV-Export)
+- [Heilpraktiker-Plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-Plugin)

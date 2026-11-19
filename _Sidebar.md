@@ -12,6 +12,7 @@
 - [DATEV-Export](DATEV-Export)
 - [GoBD](Ist-Yabs-GoBD-konforme-Software%3F)
 - [GoBD-Plugin](GoBD-Plugin)
+- [Heilpraktiker-Plugin](Heilpraktiker-Plugin)
 - [SEPA-Lastschrift](SEPA-Lastschrift)
 - [Kontaktliste](Kontaktliste)
 - [QR-Code](QR-Code)
@@ -40,3 +41,4 @@
 - [Scripts](Scripts-(EN))
 - [Writing plugins](Writing-plugins-(EN))
 - [GoBD plugin](GoBD-plugin-(EN))
+- [Heilpraktiker plugin](Heilpraktiker-plugin-(EN))
