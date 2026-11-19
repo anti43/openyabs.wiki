@@ -21,7 +21,7 @@ The GoBD plugin (id `groovy.gobd-compliance`, version 2.0) adds technical safegu
 ## Installation
 
 1. Get **`gobd-compliance.jar`**: it is in the YaBS zip in the folder `openyabs/plugins/`, and a download of its own in every [release](https://github.com/anti43/openyabs/releases) (for the installers .deb, .rpm, .msi, .dmg).
-2. *Settings › Plugin Manager › Install plugin...* and choose the file – or drop it onto the Plugin Manager.
+2. *Settings › Plugin Manager › Import Java plugin...* and choose the file – or drop it onto the Plugin Manager. (Not via *Classic plugins (database)*: YaBS recognizes the jar there too and installs it in the plugin list.)
 3. After the start the status bar says: `GoBD-Konformitaets-Plugin (v2.0.0) vollstaendig geladen.`
 
 The plugin creates or extends its database tables (`gobd_document_lock`, `gobd_audit_log`, `gobd_receipt`, `gobd_income_lock`) when it starts.

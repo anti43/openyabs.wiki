@@ -5,7 +5,7 @@
 Plugins add **commands**, **search results**, **settings pages**, **tabs**, **marks on record views** and **reactions** to YaBS – in **Groovy** (a single file, no build) or in **Java** (a jar). Both get **the same API**: the [`ExtensionContext`](https://github.com/anti43/openyabs/blob/master/src/main/java/mpv5/plugin/api/ExtensionContext.java).
 
 - They live in the folder **`plugins`** in your YaBS folder (*Settings › Plugin Manager › Open folder*).
-- *Settings › Plugin Manager* shows every plugin with its state. There you can enable, disable, reload, edit and remove plugins, and install one by choosing a file or dropping a `.jar` / `.groovy` file onto the page.
+- *Settings › Plugin Manager* shows every plugin with its state. There you can enable, disable, reload, edit and remove plugins, and at the top, under *Add a plugin*, are *New Groovy plugin…*, *Import Groovy plugin…* and *Import Java plugin…* side by side; you can also drop a `.jar` / `.groovy` file onto the page.
 - Commands of plugins appear in the menu **Plugins** and in **Search anything** (`Shift Shift`).
 - YaBS loads the plugins **in the background** after the start; the status bar shows the progress (*Loading plugins (2/5): …*). The window can be used meanwhile.
 - A plugin that fails is marked *failed* with its error message; YaBS and the other plugins go on.
@@ -175,4 +175,4 @@ Records, contexts and queries are the normal YaBS classes (`mpv5.db.common.Datab
 
 ## Classic plugins
 
-Plugins of older YaBS versions (a class `plugin.Main` implementing `mpv5.pluginhandling.YabsPlugin`, stored in the database) still work; they are listed at the bottom of the Plugin Manager.
+Plugins of older YaBS versions (a class `plugin.Main` implementing `mpv5.pluginhandling.YabsPlugin`, stored in the database) still work; they are listed at the bottom of the Plugin Manager under *Classic plugins (database)* (click *Show*).

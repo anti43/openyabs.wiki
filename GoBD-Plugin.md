@@ -21,7 +21,7 @@ Das GoBD-Plugin (ID `groovy.gobd-compliance`, Version 2.0) ergänzt YaBS um tech
 ## Installation
 
 1. **`gobd-compliance.jar`** besorgen: Es liegt im Zip von YaBS im Ordner `openyabs/plugins/` und ist ein eigener Download jedes [Releases](https://github.com/anti43/openyabs/releases) (für die Installationspakete .deb, .rpm, .msi, .dmg).
-2. *Einstellungen › Plugin-Manager › Plugin installieren...* und die Datei wählen – oder sie auf den Plugin-Manager ziehen.
+2. *Einstellungen › Plugin-Manager › Java-Plugin importieren...* und die Datei wählen – oder sie auf den Plugin-Manager ziehen. (Nicht über *Klassische Plugins (Datenbank)*: dort erkennt YaBS das Jar und installiert es ebenfalls in der Plugin-Liste.)
 3. Nach dem Start meldet die Statuszeile: `GoBD-Konformitaets-Plugin (v2.0.0) vollstaendig geladen.`
 
 Die Datenbanktabellen (`gobd_document_lock`, `gobd_audit_log`, `gobd_receipt`, `gobd_income_lock`) legt das Plugin beim Start an bzw. erweitert sie.

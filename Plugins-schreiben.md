@@ -5,7 +5,7 @@
 Plugins ergänzen YaBS um **Befehle**, **Suchergebnisse**, **Einstellungsseiten**, **Tabs**, **Markierungen in Datensatz-Ansichten** und **Reaktionen** – in **Groovy** (eine einzelne Datei, ohne Build) oder in **Java** (ein Jar). Beide bekommen **dieselbe Schnittstelle**: den [`ExtensionContext`](https://github.com/anti43/openyabs/blob/master/src/main/java/mpv5/plugin/api/ExtensionContext.java).
 
 - Plugins liegen im Ordner **`plugins`** im YaBS-Ordner (*Einstellungen › Plugin-Manager › Ordner öffnen*).
-- *Einstellungen › Plugin-Manager* zeigt alle Plugins mit ihrem Zustand. Dort lassen sich Plugins aktivieren, deaktivieren, neu laden, bearbeiten und entfernen; ein Plugin wird installiert, indem man eine Datei auswählt oder eine `.jar`- / `.groovy`-Datei auf die Seite zieht.
+- *Einstellungen › Plugin-Manager* zeigt alle Plugins mit ihrem Zustand. Dort lassen sich Plugins aktivieren, deaktivieren, neu laden, bearbeiten und entfernen; oben unter *Plugin hinzufügen* stehen gleichrangig *Neues Groovy-Plugin…*, *Groovy-Plugin importieren…* und *Java-Plugin importieren…*; eine `.jar`- / `.groovy`-Datei kann man auch auf die Seite ziehen.
 - Befehle von Plugins erscheinen im Menü **Plugins** und in **Alles durchsuchen** (`Umschalt Umschalt`).
 - YaBS lädt die Plugins nach dem Start **im Hintergrund**; die Statuszeile zeigt den Fortschritt (*Plugins werden geladen (2/5): …*). Das Fenster ist währenddessen bedienbar.
 - Ein fehlerhaftes Plugin wird mit seiner Fehlermeldung als *fehlgeschlagen* markiert; YaBS und die anderen Plugins laufen weiter.
@@ -175,4 +175,4 @@ Datensätze, Kontexte und Abfragen sind die normalen YaBS-Klassen (`mpv5.db.comm
 
 ## Klassische Plugins
 
-Plugins älterer YaBS-Versionen (eine Klasse `plugin.Main`, die `mpv5.pluginhandling.YabsPlugin` implementiert, in der Datenbank gespeichert) funktionieren weiterhin; sie stehen unten im Plugin-Manager.
+Plugins älterer YaBS-Versionen (eine Klasse `plugin.Main`, die `mpv5.pluginhandling.YabsPlugin` implementiert, in der Datenbank gespeichert) funktionieren weiterhin; sie stehen unten im Plugin-Manager unter *Klassische Plugins (Datenbank)* (mit *Anzeigen* aufklappen).
