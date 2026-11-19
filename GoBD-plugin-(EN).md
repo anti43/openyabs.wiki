@@ -86,6 +86,19 @@ Cancellation invoices have a number format of their own in *Control panel › Fo
 * Duplicates (same file or same number) are refused.
 * In the income view without a receipt, **"ZUGFeRD / Beleg verknuepfen"** links a file to the existing income.
 
+## Existing data: plugin activated later or switched off in between
+
+YaBS is often used for years without the plugin, or the plugin is switched off and on again. For the time it did not run, the plugin cannot add any protection afterwards – and it does not claim to. Instead it **seals** the existing data at every start and documents everything that happened without it:
+
+* At the start the plugin computes, in the background, a SHA-256 hash of every tax relevant record: invoices, credit notes, deposit and progress invoices with their positions, income, expenses, receipts of expenses and income, older audit log entries without hash, and older locks. It compares them with the last state it knows (`gobd_seal_state`).
+* **First activation:** all existing data is sealed with today's date. The seal says explicitly that the protection starts then; nothing is back-dated.
+* **Restart after a pause** (plugin off, other workstations without it, changes by SQL): every record **changed or deleted** since then is recorded with its **old and new content** in `gobd_seal_item` and in the hash chain of the audit log (`CHANGED_WITHOUT_PLUGIN`, `DELETED_WITHOUT_PLUGIN`). The original content stays visible (GoBD Rz. 58). YaBS shows this as a message at the start. Records added meanwhile are sealed.
+* **While the plugin runs**, it follows every save. If a sealed older record is changed (e.g. an old invoice that was never finalized), this is not blocked but logged with the old content (`SEALED_RECORD_CHANGED`). New documents are protected by finalizing.
+* Every seal is a link of a hash chain of its own (`gobd_seal`) and an entry of the audit log, with the time without the plugin, the numbers and a hash over all existing data. This happens again at every start, any number of times.
+* **GoBD: 3. Archiv-Integritaet pruefen** also checks the chain of the seals and reports records changed outside the plugin since the last seal. **GoBD: 9. Bestand jetzt versiegeln** seals at once.
+
+Record in the procedure documentation (Verfahrensdokumentation) since when the plugin is active (first seal) and that records from before are protected from that point on. No warranty – ask your tax advisor if in doubt.
+
 ## Commands and search
 
 In the menu **Plugins** and in **Search anything** (`Shift Shift`):
@@ -98,6 +111,7 @@ In the menu **Plugins** and in **Search anything** (`Shift Shift`):
 6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – adds receipts of expenses and income not chained yet to the chains `gobd_receipt` / `gobd_revenue_receipt` and checks receipts and income originals against the database, the hash chain and `SHA256SUMS`.
 7. **GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren**.
 8. **GoBD: 8. Audit-Log als Textdatei oeffnen** – writes the complete audit log (all years) as a UTF-8 text file to `<archive folder>/audit-log/` and opens it in the system's text editor (also the button "Audit-Log als Textdatei" in the auditor view). One line per entry (separated by `;`) with `prev_hash` / `row_hash`; the header lines explain the computation, the end shows the end of the chain and the result of the check. So the chain can be recomputed outside YaBS too.
+9. **GoBD: 9. Bestand jetzt versiegeln** – seals the existing data at once and reports what was changed or deleted without the plugin (see above).
 
 The search finds finalized documents and income by number; a click opens the original.
 
@@ -118,6 +132,7 @@ The search finds finalized documents and income by number; a click opens the ori
 * **`gobd_receipt`** – the hash chain of the receipts of expenses (from `expense_receipts`), with the hashed record in `record_data`.
 * **`gobd_revenue_receipt`** – the same for the receipts linked to income in YaBS (from `revenue_receipts`); the Z3 export has them under `belege/einnahmen/`.
 * **`gobd_audit_log`** – the running log with time, user, object, action, old and new value, file hash; every entry is chained by `prev_hash` / `row_hash` (deleted or changed entries are found by the check).
+* **`gobd_seal`**, **`gobd_seal_state`**, **`gobd_seal_item`** – the seals of the existing data (hash chain), the last known hash per record with its content, and the records changed or deleted without the plugin with old and new content.
 
 Limit of hash chains: whoever controls the database **and** the archive can recompute a whole chain. Only keeping the latest hash outside helps against that (e.g. in the Z3 export sent to the tax advisor, or with a qualified time stamp).
 

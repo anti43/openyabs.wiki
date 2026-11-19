@@ -86,6 +86,19 @@ Stornorechnungen haben in *Systemsteuerung › Formate* ein eigenes Nummernforma
 * Dubletten (gleiche Datei oder gleiche Belegnummer) werden abgelehnt.
 * In der Einnahmen-Ansicht ohne Beleg verknüpft **„ZUGFeRD / Beleg verknüpfen“** eine Datei mit der vorhandenen Einnahme.
 
+## Bestand: Plugin später aktiviert oder zwischendurch aus
+
+YaBS wird oft jahrelang ohne das Plugin genutzt, oder das Plugin wird ausgeschaltet und wieder eingeschaltet. Für die Zeit, in der es nicht lief, kann das Plugin nichts nachträglich absichern – es behauptet das auch nicht. Stattdessen **versiegelt** es bei jedem Start den Bestand und dokumentiert alles, was ohne das Plugin geschah:
+
+* Beim Start berechnet das Plugin im Hintergrund für jeden steuerrelevanten Datensatz einen SHA-256-Hash: Rechnungen, Gutschriften, Anzahlungs- und Abschlagsrechnungen mit Positionen, Einnahmen, Ausgaben, Belege zu Ausgaben und Einnahmen, ältere Audit-Log-Einträge ohne Hash und ältere Festschreibungen. Es vergleicht sie mit dem zuletzt bekannten Stand (`gobd_seal_state`).
+* **Erste Aktivierung:** Der gesamte Bestand wird mit dem heutigen Datum versiegelt. Die Versiegelung sagt ausdrücklich, dass der Schutz ab diesem Zeitpunkt gilt; nichts wird rückdatiert.
+* **Neustart nach einer Pause** (Plugin aus, andere Arbeitsplätze ohne Plugin, Änderungen per SQL): Jeder seitdem **geänderte oder gelöschte** Datensatz wird mit **altem und neuem Inhalt** in `gobd_seal_item` und in der Hash-Kette des Audit-Logs festgehalten (`CHANGED_WITHOUT_PLUGIN`, `DELETED_WITHOUT_PLUGIN`). Der ursprüngliche Inhalt bleibt feststellbar (GoBD Rz. 58). YaBS zeigt das beim Start als Meldung an. Neu hinzugekommene Datensätze werden versiegelt.
+* **Während das Plugin läuft**, folgt es jedem Speichern. Ändert jemand einen versiegelten Altbestand-Datensatz (z. B. eine alte, nie festgeschriebene Rechnung), wird das nicht verhindert, aber mit altem Inhalt protokolliert (`SEALED_RECORD_CHANGED`). Für neue Belege gilt die Festschreibung.
+* Jede Versiegelung ist ein Glied einer eigenen Hash-Kette (`gobd_seal`) und ein Eintrag im Audit-Log, mit Zeitraum ohne Plugin, Anzahlen und einem Hash über den gesamten Bestand. Das geschieht bei jedem Start erneut, beliebig oft.
+* **GoBD: 3. Archiv-Integritaet pruefen** prüft auch die Kette der Versiegelungen und meldet Datensätze, die seit der letzten Versiegelung außerhalb des Plugins geändert wurden. **GoBD: 9. Bestand jetzt versiegeln** versiegelt sofort.
+
+In der Verfahrensdokumentation festhalten: seit wann das Plugin aktiv ist (erste Versiegelung) und dass Datensätze aus der Zeit davor ab diesem Zeitpunkt geschützt sind. Ohne Gewähr – im Zweifel mit der Steuerberatung abstimmen.
+
 ## Befehle und Suche
 
 Im Menü **Plugins** und in **Alles durchsuchen** (`Umschalt Umschalt`):
@@ -98,6 +111,7 @@ Im Menü **Plugins** und in **Alles durchsuchen** (`Umschalt Umschalt`):
 6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – nimmt noch nicht verkettete Belege zu Ausgaben und Einnahmen in die Ketten `gobd_receipt` / `gobd_revenue_receipt` auf und prüft Eingangs- und Einnahmenbelege gegen Datenbank, Hash-Kette und `SHA256SUMS`.
 7. **GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren**.
 8. **GoBD: 8. Audit-Log als Textdatei oeffnen** – schreibt das vollständige Audit-Log (alle Jahre) als UTF-8-Textdatei nach `<Archivordner>/audit-log/` und öffnet sie im Texteditor des Systems (auch über die Schaltfläche „Audit-Log als Textdatei“ in der Prüfer-Ansicht). Eine Zeile je Eintrag (`;`-getrennt) mit `prev_hash` / `row_hash`; Kopfzeilen erklären die Berechnung, am Ende stehen Kettenende und Prüfergebnis. So lässt sich die Kette auch außerhalb von YaBS nachrechnen.
+9. **GoBD: 9. Bestand jetzt versiegeln** – versiegelt den Bestand sofort und meldet, was ohne das Plugin geändert oder gelöscht wurde (siehe oben).
 
 Die Suche findet festgeschriebene Belege und Einnahmen über ihre Nummer; ein Klick öffnet den Originalbeleg.
 
@@ -118,6 +132,7 @@ Die Suche findet festgeschriebene Belege und Einnahmen über ihre Nummer; ein Kl
 * **`gobd_receipt`** – Hash-Kette der Eingangsbelege zu Ausgaben (aus `expense_receipts`), mit dem gehashten Datensatz in `record_data`.
 * **`gobd_revenue_receipt`** – ebenso die Hash-Kette der Belege, die in YaBS mit Einnahmen verknüpft sind (aus `revenue_receipts`); sie stehen im Z3-Export unter `belege/einnahmen/`.
 * **`gobd_audit_log`** – fortlaufendes Protokoll mit Zeit, Benutzer, Objekt, Aktion, Alt-/Neuwert, Datei-Hash; jeder Eintrag ist über `prev_hash` / `row_hash` verkettet (gelöschte oder geänderte Einträge fallen bei der Prüfung auf).
+* **`gobd_seal`**, **`gobd_seal_state`**, **`gobd_seal_item`** – die Bestandsversiegelungen (Hash-Kette), der zuletzt bekannte Hash je Datensatz mit Inhalt, und die ohne Plugin geänderten oder gelöschten Datensätze mit altem und neuem Inhalt.
 
 Grenze der Hash-Ketten: Wer Datenbank **und** Archiv kontrolliert, kann eine Kette vollständig neu berechnen. Dagegen hilft nur, den letzten Hash außerhalb festzuhalten (z. B. im Z3-Export an den Steuerberater oder per qualifiziertem Zeitstempel).
 
