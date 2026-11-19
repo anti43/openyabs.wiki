@@ -51,7 +51,9 @@ Im Journal eines Kontakts (*Verlauf*) gibt es nur die Ausgangsbelege des Kontakt
   - `journal_steuersaetze.csv` – eine Zeile je Beleg und Steuersatz (für den Import in eine Buchhaltung),
   - `zusammenfassung.txt` – Zeitraum, Filter, EÜR-Summen, Beträge nach Steuersatz, offene Posten, E-Rechnungs-Prüfung und was nicht enthalten ist,
   - `belege/` – die archivierten Belege der Ausgaben und Einnahmen (Originaldateien, auch empfangene E-Rechnungen),
-  - `e-rechnungen/` – die XRechnung-XML der Ausgangsrechnungen an Kontakte mit E-Rechnung (aus den aktuellen Belegdaten erzeugt; die versendeten Originale liegen im Archiv, z. B. [GoBD-Plugin](GoBD-Plugin)).
+  - `e-rechnungen/` – die XRechnung-XML der Ausgangsrechnungen an Kontakte mit E-Rechnung (aus den aktuellen Belegdaten erzeugt; die versendeten Originale liegen im Archiv, z. B. [GoBD-Plugin](GoBD-Plugin)),
+  - `datev/` – bei aktivem [DATEV-Export-Plugin](DATEV-Export) zusätzlich der DATEV-Buchungsstapel (`EXTF_Buchungsstapel_….csv`).
+- **DATEV-Buchungsstapel (CSV):** bei installiertem [DATEV-Export-Plugin](DATEV-Export) direkter EXTF-Export mit Vorabprüfung.
 - **CSV-Datei (Excel, Semikolon)** und **HTML-Datei:** die Tabelle wie angezeigt (sortiert, gesucht, Spaltenreihenfolge).
 - **Vorlage (PDF/ODT):** die Journal-Vorlage ([Vorlagen](Vorlagen)); neue Felder `journal.profitgrosvalue`, `journal.openreceivables`, `journal.openpayables`.
 - **Drucker.**

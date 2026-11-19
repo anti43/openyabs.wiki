@@ -46,3 +46,4 @@ Skripte und Plugins
 - [ScriptOnSavePlugin](ScriptOnSavePlugin)
 - [Plugins schreiben (Groovy und Java)](Plugins-schreiben)
 - [GoBD-Plugin](GoBD-Plugin)
+- [DATEV-Export (Buchungsstapel, EXTF)](DATEV-Export)

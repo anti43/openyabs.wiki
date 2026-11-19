@@ -51,7 +51,9 @@ The journal of a contact (*History*) has the outgoing documents of the contact o
   - `journal_steuersaetze.csv` – one line per document and tax rate (for the import into bookkeeping software),
   - `zusammenfassung.txt` – period, filters, EÜR totals, amounts by tax rate, open items, the e-invoice check and what is not included (German),
   - `belege/` – the archived receipts of expenses and income (original files, also received e-invoices),
-  - `e-rechnungen/` – the XRechnung XML of the outgoing invoices to contacts with e-invoice (made from the current document data; the originals sent are in the archive, e.g. [GoBD plugin](GoBD-plugin-(EN))).
+  - `e-rechnungen/` – the XRechnung XML of the outgoing invoices to contacts with e-invoice (made from the current document data; the originals sent are in the archive, e.g. [GoBD plugin](GoBD-plugin-(EN))),
+  - `datev/` – when the [DATEV export plugin](DATEV-export-(EN)) is active, the DATEV posting batch (`EXTF_Buchungsstapel_….csv`).
+- **DATEV-Buchungsstapel (CSV):** when the [DATEV export plugin](DATEV-export-(EN)) is installed, direct EXTF export with pre-export validation.
 - **CSV file (Excel, semicolon)** and **HTML file:** the table as shown (sorted, searched, column order).
 - **Template (PDF/ODT):** the journal template ([Templates](Templates-(EN))); new fields `journal.profitgrosvalue`, `journal.openreceivables`, `journal.openpayables`.
 - **Printer.**

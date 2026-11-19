@@ -30,3 +30,4 @@ Scripts and plugins
 - [Scripts (Script manager)](Scripts-(EN))
 - [Writing plugins (Groovy and Java)](Writing-plugins-(EN))
 - [GoBD plugin](GoBD-plugin-(EN))
+- [DATEV export (Buchungsstapel, EXTF)](DATEV-export-(EN))
