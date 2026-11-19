@@ -1,10 +1,67 @@
 # Templates: demo templates and all fields (EN)
 
-- New installations import **18 demo templates** (one per template type, named "Demo - <type>") with a dummy logo, assigned to the administrator for all groups; the demo invoice is imported but the regular invoice template stays assigned.
+- New installations import **18 demo templates** (one per template type, named "Demo - <type>") with a dummy logo, assigned to the administrator for all groups. The demo invoice ("Demo - Rechnung", with logo placeholder and the [QR code](QR-code-(EN)) `QRCode.img`) is the administrator's invoice template; users without an invoice template get it at their first login.
 - Each demo template ends with a page **"Verfügbare Felder"** listing every field of its type with a ready-to-copy placeholder; delete the page in your own template.
 - Image fields: `QRCode.img` (GiroCode on invoices), `TSEQRCode.img` (TSE QR code on receipts).
 - Regenerate with `python3 tools/templates/gen.py .` (output `src/main/resources/extra/templates/demo-XX.odt`).
 - Position tables are tables named `xtable1`; their columns follow the format of the template: 1 pos., 2 quantity, 3 unit, 4 text, 5 unit price net, 6 total net, 7 tax rate, 8 tax amount, 9 total gross, 10 link, 11 short name, 12 discount %, 13 total net after discount. The document templates use `1,2,4,5,7,6`: the **tax rate of each position** before the total.
+
+## Custom template fields (properties)
+
+Besides the fixed fields you can add **your own fields** with any name. In a template they are always `<…property.NAME>`.
+
+### Where to define them
+
+| Where | Applies to | Field in the template |
+|---|---|---|
+| Contact › section **Properties** (name, value) | this one contact | documents: `<item.contact.property.NAME>`, contact data sheet: `<contact.property.NAME>` |
+| Document › section **Properties** | this one document | `<item.property.NAME>` |
+| *Control panel › Scripts*, choose kind and group (see [Scripts](Scripts-(EN))) | all records of that kind and group | contact: as above; document: `<item.property.NAME>`; product / service: `<product.property.NAME>` |
+
+- **NAME**: letters and digits only, preferably lower case. Names starting with `modify` or `execute` are save scripts and do **not** become template fields.
+- The prefix before `.property.` is the record's prefix in the template: the contact of a document is `item.contact`, so `<item.contact.property.anrede>` – **not** `item.contact.anrede`, and not `contact.property.anrede` (that one is for the contact data sheet only).
+- Products have no *Properties* section of their own; define product fields in the script manager. They are available in the product data sheet / service description, **not** in the positions of a document.
+
+### Plain value or script
+
+- A **plain value** (e.g. `2 weeks`) is inserted as it is.
+- A value that **starts and ends** with `#` is a **Groovy script**; its result goes into the template. The script manager adds the `#` itself – enter just the script there. In the *Properties* section you write the `#` yourself. The script must not contain a `#`.
+- In the script the fields have **their template names, without `<>`**:
+  - in a contact field: `contact.cname`, `contact.prename`, `contact.ismale`, `contact.property.deliverytime` …
+  - in a document field: `item.cnumber`, `item.netvalue`, `item.contact.cname`, `item.contact.ismale`, `item.contact.property.anrede` …
+  - in a product field: `product.cnumber`, `product.externalnetvalue` …
+
+  These are the **raw values**: `ismale` is `true`/`false` (`1`/`0` in the template), amounts are numbers. Formatted fields (`item.netvaluef`) via `getFormField('item.netvaluef')`. Available are the fields of the record the field belongs to and what hangs on it – a contact field has `contact.…`, but no `item.…`, even while the contact is printed in an invoice.
+- Also: `dbo` – the record itself (e.g. `dbo.__getCname()`), `getObject('contact', 'Name')` – another record.
+- If a script fails (e.g. an unknown variable), the script text appears unchanged in the document – check it with *Test with a record…* in the script manager.
+
+### Examples
+
+**Salutation per contact** – in the contact under *Properties*:
+
+| Name | Value |
+|---|---|
+| `anrede` | `#contact.ismale ? "Dear Mr " + contact.cname + "," : "Dear Mrs " + contact.cname + ","#` |
+
+In the invoice template: `<item.contact.property.anrede>` → *Dear Mr Miller,*
+
+**The same for all contacts** – script manager: kind *Contact*, group *All groups*, name `anrede`, script (without `#`):
+
+```groovy
+contact.ismale ? "Dear Mr " + contact.cname + "," : "Dear Mrs " + contact.cname + ","
+```
+
+**Plain value per contact** – name `deliverytime`, value `2 weeks`; in the template `<item.contact.property.deliverytime>`.
+
+**Document field using the contact** – script manager, kind *Invoice*, name `greeting`:
+
+```groovy
+(item.contact.ismale ? "Dear Mr " : "Dear Mrs ") + item.contact.cname
+```
+
+In the template: `<item.property.greeting>`.
+
+**Product field** – script manager, kind *Product*, name `note`: `"Item " + product.cnumber + " – plus shipping"`; in the product data sheet `<product.property.note>`.
 
 ## VAT per tax rate (§ 14 Abs. 4 Nr. 8 UStG)
 

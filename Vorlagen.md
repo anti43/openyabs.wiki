@@ -17,7 +17,7 @@ Neue Installationen bringen **18 Demo-Vorlagen** mit – eine je Vorlagenart, mi
 | Gesprächsnotiz (12) | `conversation.*`, `conversation.contact.*` |
 | Tätigkeitsliste (14) | `activitylist.*`, `activitylist.contact.*`, Positionen |
 
-- Die **Demo-Rechnung** wird importiert, aber nicht zugewiesen – die normale Rechnungsvorlage bleibt die aktive.
+- Die **Demo-Rechnung** („Demo - Rechnung“, mit Logo-Platzhalter und [QR-Code](QR-Code) `QRCode.img`) ist die zugewiesene Rechnungsvorlage des Administrators. Benutzer ohne Rechnungsvorlage bekommen sie bei der ersten Anmeldung ebenfalls.
 - Jede Demo-Vorlage hat am Ende eine Seite **„Verfügbare Felder – <Art>“**: links der Feldname, rechts der fertige Platzhalter zum Kopieren in eigene Vorlagen (in LibreOffice: Platzhalter kopieren und einfügen). Die Seite in der eigenen Vorlage einfach löschen.
 - Das Logo ist ein Bild in der Kopfzeile: in LibreOffice anklicken, *Bild ersetzen*.
 - Positionstabellen sind Tabellen mit dem Namen `xtable1` (Spalten nach dem Format der Vorlage, z. B. `1,2,4,5,7,6`).
@@ -47,6 +47,63 @@ Enthält eine Rechnung Positionen mit verschiedenen Steuersätzen (z. B. 19 % un
 **Feste Felder** (z. B. für Vorlagen mit festem Layout): `item.vatgroup1.rate`, `item.vatgroup1.netf`, `item.vatgroup1.vatf`, `item.vatgroup1.grossf` … und ebenso `item.vatgroup2.*`, `item.vatgroup3.*` (dieselben Namen wie oben). Dazu `item.vatgroupcount` (Anzahl der Steuersätze) und `item.hasmultipletaxrates` (`true` / `false`).
 
 **Ältere Vorlagen** funktionieren unverändert: `item.tax` (Steuersatz, bei mehreren Sätzen der niedrigste), `item.taxgroup1`, `item.taxgroupvalue1` … und `item.taxgroups` (Text mit allen Sätzen) bleiben, wie sie waren. Bereits importierte Vorlagen und ihr Spaltenformat werden nicht geändert; die neuen Demo-Vorlagen lassen sich im Vorlagen-Manager importieren.
+
+## Eigene Vorlagenfelder (Eigenschaften)
+
+Neben den festen Feldern lassen sich **eigene Felder** mit frei gewähltem Namen anlegen. In der Vorlage heißen sie immer `<…property.NAME>`.
+
+### Wo man sie anlegt
+
+| Wo | Gilt für | Feld in der Vorlage |
+|---|---|---|
+| Kontakt › Bereich **Eigenschaften** (Name, Wert) | diesen einen Kontakt | Belege: `<item.contact.property.NAME>`, Kontaktdatenblatt: `<contact.property.NAME>` |
+| Beleg › Bereich **Eigenschaften** | diesen einen Beleg | `<item.property.NAME>` |
+| *Systemsteuerung › Skriptmanager*, Art und Gruppe wählen (siehe [Skripte](Skripte)) | alle Datensätze dieser Art und Gruppe | Kontakt: wie oben; Beleg: `<item.property.NAME>`; Artikel / Leistung: `<product.property.NAME>` |
+
+- **NAME** nur aus Buchstaben und Ziffern, am besten klein geschrieben. Namen, die mit `modify` oder `execute` beginnen, sind Skripte, die beim Speichern laufen – sie werden **kein** Vorlagenfeld.
+- Das Präfix vor `.property.` ist das Präfix des Datensatzes in der Vorlage: Der Kontakt eines Belegs ist `item.contact`, also `<item.contact.property.anrede>` – **nicht** `item.contact.anrede` und nicht `contact.property.anrede` (das gilt nur im Kontaktdatenblatt).
+- Artikel haben keinen eigenen Bereich *Eigenschaften*; Artikelfelder legt man im Skriptmanager an. Sie stehen im Artikeldatenblatt / in der Leistungsbeschreibung zur Verfügung, **nicht** in den Positionen eines Belegs.
+
+### Fester Text oder Skript
+
+- Ein **normaler Wert** (z. B. `2 Wochen`) erscheint unverändert.
+- Ein Wert, der mit `#` **beginnt und endet**, ist ein **Groovy-Skript**; in die Vorlage kommt sein Ergebnis. Im Skriptmanager wird das `#` automatisch ergänzt – dort nur das Skript selbst eintragen. Im Bereich *Eigenschaften* muss man die `#` selbst schreiben. Innerhalb des Skripts darf kein `#` vorkommen.
+- Im Skript heißen die Felder **wie in der Vorlage, ohne `<>`**:
+  - in einem Kontaktfeld: `contact.cname`, `contact.prename`, `contact.ismale`, `contact.property.lieferzeit` …
+  - in einem Belegfeld: `item.cnumber`, `item.netvalue`, `item.contact.cname`, `item.contact.ismale`, `item.contact.property.anrede` …
+  - in einem Artikelfeld: `product.cnumber`, `product.externalnetvalue` …
+
+  Es sind die **Rohwerte**: `ismale` ist `true`/`false` (in der Vorlage `1`/`0`), Beträge sind Zahlen. Formatierte Felder (`item.netvaluef`) gibt es mit `getFormField('item.netvaluef')`. Verfügbar sind die Felder des Datensatzes, dem das Feld gehört, und alles, was daran hängt – in einem Kontaktfeld gibt es also `contact.…`, aber kein `item.…`, auch wenn der Kontakt gerade in einer Rechnung gedruckt wird.
+- Außerdem: `dbo` – der Datensatz selbst (z. B. `dbo.__getCname()`), `getObject('contact', 'Name')` – ein anderer Datensatz.
+- Schlägt ein Skript fehl (z. B. eine unbekannte Variable), erscheint der Skripttext unverändert im Dokument – das ist der Hinweis, das Skript zu prüfen (*Mit einem Datensatz testen…* im Skriptmanager).
+
+### Beispiele
+
+**Briefanrede je Kontakt** – im Kontakt unter *Eigenschaften*:
+
+| Name | Wert |
+|---|---|
+| `anrede` | `#contact.ismale ? "Sehr geehrter Herr " + contact.cname + "," : "Sehr geehrte Frau " + contact.cname + ","#` |
+
+In der Rechnungsvorlage: `<item.contact.property.anrede>` → *Sehr geehrter Herr Müller,*
+
+**Dasselbe für alle Kontakte** – im Skriptmanager: Art *Kontakt*, Gruppe *Alle Gruppen*, Name `anrede`, Skript (ohne `#`):
+
+```groovy
+contact.ismale ? "Sehr geehrter Herr " + contact.cname + "," : "Sehr geehrte Frau " + contact.cname + ","
+```
+
+**Fester Wert je Kontakt** – Name `lieferzeit`, Wert `2 Wochen`; in der Vorlage `<item.contact.property.lieferzeit>`.
+
+**Feld am Beleg mit Daten des Kontakts** – Skriptmanager, Art *Rechnung*, Name `gruss`:
+
+```groovy
+(item.contact.ismale ? "Lieber Herr " : "Liebe Frau ") + item.contact.cname
+```
+
+In der Vorlage: `<item.property.gruss>`.
+
+**Artikelfeld** – Skriptmanager, Art *Artikel*, Name `hinweis`: `"Artikel " + product.cnumber + " – Preis zzgl. Versand"`; im Artikeldatenblatt `<product.property.hinweis>`.
 
 ## Bilder in Vorlagen
 
