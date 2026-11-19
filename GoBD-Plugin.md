@@ -14,7 +14,7 @@ Das GoBD-Plugin (ID `groovy.gobd-compliance`, Version 2.0) ergänzt YaBS um tech
 * **Kein neuer Ausdruck festgeschriebener Belege:** Drucken, PDF, Vorschau und E-Rechnung öffnen bei festgeschriebenen Rechnungen die archivierte Datei, statt eine neue zu erzeugen.
 * **Stammdaten- und Positions-Snapshots** zum Zeitpunkt der Festschreibung.
 * **SHA-256-Hash-Ketten** über Festschreibungen, Einnahmen, Eingangsbelege und das Audit-Log: `SHA256(Datensatz ‖ "\n" ‖ vorheriger Hash)`, Startwert 64 Nullen. Der Datensatz enthält den SHA-256 der Archivdatei **und** die steuerrelevanten Daten (Nummer, Datum, Kontakt, Beträge, Steuer, Positionen); die Prüfung findet so auch Änderungen direkt in der Datenbank. Ältere Festschreibungen (vor Version 2 der Kette) bleiben mit `SHA256(Datei-Bytes ‖ vorheriger Hash)` prüfbar.
-* **Stornorechnungen statt Bearbeitung** (`ST-JJJJ-NNNNN`).
+* **Stornorechnungen statt Bearbeitung** – Nummer im eigenen Nummernformat *Stornorechnung* (siehe unten).
 * **Eingangsbelege zu Ausgaben** und **E-Rechnungen als Einnahmen** (ZUGFeRD / XRechnung), byte-identisch archiviert mit `SHA256SUMS`.
 * **Prüferzugriff:** Z1-Prüferansicht in YaBS (nur lesend) und Z3-Export für IDEA (GDPdU).
 
@@ -49,14 +49,14 @@ Solange eine Rechnung nicht festgeschrieben ist, kann sie beliebig bearbeitet od
 ### 2. Festschreibung
 Automatisch beim Export, über *Plugins › GoBD: 1. Beleg festschreiben* oder die Schaltfläche im Banner:
 
-1. **Nummer:** Ohne endgültige Nummer (leer, `ENTWURF…`, `DRAFT…`) vergibt das Plugin die nächste fortlaufende Nummer (`RE-JJJJ-NNNNN`, Gutschriften `ST-JJJJ-NNNNN`).
+1. **Nummer:** Ohne endgültige Nummer (leer, `ENTWURF…`, `DRAFT…`) vergibt das Plugin die nächste Nummer im Nummernformat der Belegart (*Systemsteuerung › Formate*); ist dort keines festgelegt, `RE-JJJJ-NNNNN` (Gutschriften `ST-JJJJ-NNNNN`). Das Jahr ist das des Rechnungsdatums.
 2. **Status** wird auf *erledigt* gesetzt, das Enddatum gesetzt, falls leer.
 3. **Pflichtangaben (§ 14 Abs. 4 UStG):** Nummer, Ausstellungsdatum, Leistungsdatum, Kontakt mit Straße und Ort, Beträge, mindestens eine Position. Fehlt etwas, wird nicht festgeschrieben.
 4. **Archiv:** Die zuletzt erzeugte Datei (ZUGFeRD-PDF oder XRechnung-XML) wird schreibgeschützt nach `<Archivordner>/<Jahr>/` kopiert; ohne Datei schreibt das Plugin ein XML mit den Belegdaten.
 5. **Hash-Kette** und Snapshots werden in `gobd_document_lock` gespeichert, der Vorgang als `FINALIZED` protokolliert, der geöffnete Beleg sofort gesperrt angezeigt.
 
 ### 3. Nach der Festschreibung
-Die Ansicht zeigt `🔒 GoBD FESTGESCHRIEBEN` (bzw. `🔒 GoBD STORNIERT`), ein Banner mit **„Originalbeleg öffnen“** und **„Stornorechnung erstellen“**, und sperrt Kunde, Anschrift, Nummer, Datum, Beschreibung und Positionen.
+Die Ansicht zeigt `GoBD FESTGESCHRIEBEN` (bzw. `GoBD STORNIERT`), ein Banner mit **„Originalbeleg öffnen“** und **„Stornorechnung erstellen“**, und sperrt Kunde, Anschrift, Nummer, Datum, Beschreibung und Positionen.
 
 | Bereich | Verhalten | Audit-Log |
 | :--- | :--- | :--- |
@@ -68,10 +68,15 @@ Die Ansicht zeigt `🔒 GoBD FESTGESCHRIEBEN` (bzw. `🔒 GoBD STORNIERT`), ein 
 | Kundenstammdaten | erlaubt, mit Alt-/Neu-Werten | `MASTERDATA_CHANGED` |
 | Drucken, PDF, Vorschau, E-Rechnung | öffnen die archivierte Datei | – |
 
+
+### Nummern von Stornorechnungen
+
+Stornorechnungen haben in *Systemsteuerung › Formate* ein eigenes Nummernformat **Stornorechnung** – frei wählbar wie jedes andere (z. B. `ST-[YEAR]-00001`, `STORNO-2026-001` oder ein eigener Nummernkreis je Benutzer). Gesetzlich spricht nichts dagegen: § 14 Abs. 4 Nr. 4 UStG verlangt nur eine fortlaufende Nummer aus einer oder mehreren Zahlenreihen, die die Rechnung einmalig kennzeichnet; das Format ist frei. Gezählt wird ab der letzten Stornorechnung, vergebene Nummern werden übersprungen. Ohne eigenes Format erhalten Stornorechnungen `ST-JJJJ-NNNNN`.
+
 ## Ausgaben und Eingangsbelege (GoBD Rz. 61–64)
 
 * Eingangsbelege werden in der Ausgaben-Ansicht verknüpft (Schaltfläche, Drag & Drop oder E-Rechnungs-Import) und byte-identisch mit `SHA256SUMS` im Belegordner abgelegt – nicht als BLOB in der Datenbank. Prüfen auch außerhalb von YaBS: `sha256sum -c SHA256SUMS`.
-* Ausgaben mit Beleg: Badge `🔒 GoBD BELEGABLAGE (n)`; Beträge, Steuer, Konto und Belegentfernung sind gesperrt, Zahlungsstatus und Zahlungsdatum bleiben buchbar. Ohne Beleg: `⚠️ GoBD: OHNE BELEG` mit **„Beleg verknüpfen & festschreiben“**.
+* Ausgaben mit Beleg: Badge `GoBD BELEGABLAGE (n)`; Beträge, Steuer, Konto und Belegentfernung sind gesperrt, Zahlungsstatus und Zahlungsdatum bleiben buchbar. Ohne Beleg: `GoBD: OHNE BELEG` mit **„Beleg verknüpfen & festschreiben“**.
 * Ausgaben mit archivierten Belegen dürfen nicht gelöscht werden.
 
 ## Einnahmen aus E-Rechnungen

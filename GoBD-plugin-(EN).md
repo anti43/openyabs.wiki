@@ -14,7 +14,7 @@ The GoBD plugin (id `groovy.gobd-compliance`, version 2.0) adds technical safegu
 * **No new print of finalized documents:** print, PDF, preview and e-invoice open the archived file of a finalized invoice instead of creating a new one.
 * **Snapshots** of master data and positions at the time of finalizing.
 * **SHA-256 hash chains** over finalized documents, income, receipts and the audit log: `SHA256(record ‖ "\n" ‖ previous hash)`, starting with 64 zeros. The record holds the SHA-256 of the archived file **and** the tax relevant data (number, dates, contact, amounts, tax, positions), so the check also finds changes made directly in the database. Older locks (before version 2 of the chain) are still checked with `SHA256(file bytes ‖ previous hash)`.
-* **Cancellation invoices instead of editing** (`ST-YYYY-NNNNN`).
+* **Cancellation invoices instead of editing** – numbered in a number format of their own, *Cancellation invoice* (see below).
 * **Receipts of expenses** and **e-invoices as income** (ZUGFeRD / XRechnung), archived byte-identical with `SHA256SUMS`.
 * **Auditor access:** the Z1 auditor view in YaBS (read only) and the Z3 export for IDEA (GDPdU).
 
@@ -49,14 +49,14 @@ As long as an invoice is not finalized it can be edited or deleted. The view sho
 ### 2. Finalizing
 On export, with *Plugins › GoBD: 1. Beleg festschreiben* or with the button in the banner:
 
-1. **Number:** without a final number (empty, `ENTWURF…`, `DRAFT…`) the plugin assigns the next number (`RE-YYYY-NNNNN`, credit notes `ST-YYYY-NNNNN`).
+1. **Number:** without a final number (empty, `ENTWURF…`, `DRAFT…`) the plugin assigns the next number in the number format of the document type (*Control panel › Formats*); if none is set there, `RE-YYYY-NNNNN` (credit notes `ST-YYYY-NNNNN`). The year is the one of the invoice date.
 2. **Status** finished; the end date is set if empty.
 3. **Mandatory data (§ 14 (4) UStG):** number, issue date, delivery date, contact with street and city, amounts, at least one position. If something is missing, nothing is finalized.
 4. **Archive:** the file just created (ZUGFeRD PDF or XRechnung XML) is copied read only to `<archive folder>/<year>/`; without a file the plugin writes an XML with the data of the document.
 5. **Hash chain** and snapshots are stored in `gobd_document_lock`, the action is logged as `FINALIZED`, and the open document is shown locked at once.
 
 ### 3. After finalizing
-The view shows `🔒 GoBD FESTGESCHRIEBEN` (or `🔒 GoBD STORNIERT`), a banner with **"Originalbeleg oeffnen"** (open the original) and **"Stornorechnung erstellen"** (create a cancellation invoice), and locks customer, address, number, dates, description and positions.
+The view shows `GoBD FESTGESCHRIEBEN` (or `GoBD STORNIERT`), a banner with **"Originalbeleg oeffnen"** (open the original) and **"Stornorechnung erstellen"** (create a cancellation invoice), and locks customer, address, number, dates, description and positions.
 
 | Area | Behaviour | Audit log |
 | :--- | :--- | :--- |
@@ -68,10 +68,15 @@ The view shows `🔒 GoBD FESTGESCHRIEBEN` (or `🔒 GoBD STORNIERT`), a banner 
 | Customer master data | allowed, with old and new values | `MASTERDATA_CHANGED` |
 | Print, PDF, preview, e-invoice | open the archived file | – |
 
+
+### Numbers of cancellation invoices
+
+Cancellation invoices have a number format of their own in *Control panel › Formats*: **Cancellation invoice** – free like any other (e.g. `ST-[YEAR]-00001`, `STORNO-2026-001` or a range per user). The law does not prevent this: § 14 (4) no. 4 UStG only asks for a sequential number from one or more ranges that identifies the invoice once; the format is free. Counting goes on from the last cancellation invoice, numbers in use are skipped. Without a format of their own, cancellation invoices get `ST-YYYY-NNNNN`.
+
 ## Expenses and receipts (GoBD Rz. 61–64)
 
 * Receipts are linked in the expense view (button, drag and drop or the e-invoice import) and stored byte-identical with `SHA256SUMS` in the receipts folder – not as BLOB in the database. Check them outside YaBS too: `sha256sum -c SHA256SUMS`.
-* Expenses with a receipt: badge `🔒 GoBD BELEGABLAGE (n)`; amounts, tax, account and removing the receipt are locked, payment status and date stay changeable. Without a receipt: `⚠️ GoBD: OHNE BELEG` with **"Beleg verknuepfen & festschreiben"** (link receipt and finalize).
+* Expenses with a receipt: badge `GoBD BELEGABLAGE (n)`; amounts, tax, account and removing the receipt are locked, payment status and date stay changeable. Without a receipt: `GoBD: OHNE BELEG` with **"Beleg verknuepfen & festschreiben"** (link receipt and finalize).
 * Expenses with archived receipts can not be deleted.
 
 ## Income from e-invoices
