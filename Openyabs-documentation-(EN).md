@@ -15,6 +15,7 @@ Topics
 
 - [Database: H2, Derby, connections and backup](Database-(EN))
 - E-invoicing (XRechnung / ZUGFeRD): German only – [E-Rechnung](E-Rechnung)
+- [Journal: EÜR, overview and export for the tax adviser](Journal-(EN))
 - [SEPA direct debit](SEPA-direct-debit-(EN))
 - [Contact list: edit mode and e-invoice check](Contact-list-(EN))
 - [EPC QR code (GiroCode) on invoices](QR-code-(EN))

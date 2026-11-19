@@ -154,12 +154,12 @@ Eine kaufmännische Software darf nicht runden wie ein Taschenrechner. YaBS rech
 
 ![Das Journal mit allen Belegen eines Zeitraums, Filtern und Gesamtsummen für Umsatz, Ausgaben, Gewinn und MwSt.](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/journal.png)
 
-- **Journal**: Alle Belege, Einnahmen und Ausgaben eines Zeitraums mit Filtern nach Belegart, Status, Mandant, Bearbeiter und Sachkonto.
+- **Journal**: Alle Belege, Einnahmen und Ausgaben eines Zeitraums; Einnahmen und Ausgaben mit eigenen Filtern (Status, Beleg- oder Zahlungsdatum), Gruppen und Konten, Ansichten *EÜR*, *Alle Belege*, *Offene Posten*. Details: [Journal](Journal).
 - **Einnahmen-Überschuss-Rechnung (EÜR)**: Einnahmen und Ausgaben werden erst mit tatsächlicher Zahlung gewertet (Zufluss-/Abflussprinzip).
 - **Belege & Barausgaben**: Manuelle Erfassung von Ausgabenbelegen (z. B. Tankquittungen, Porto) mit Steuersatz und Kontierung.
 - **Freie Kontenrahmen**: SKR03, SKR04 oder eigene Nummernkonten zuweisbar.
 - **Dashboard**: Schnellansicht offener Angebote, unbezahlter Rechnungen und anstehender Termine.
-- **Export für den Steuerberater**: Journal als PDF, CSV oder formatierte Auswertung exportieren.
+- **Export für den Steuerberater**: ZIP-Paket mit Journal (CSV je Beleg und je Steuersatz), Zusammenfassung, Belegen und E-Rechnungen; außerdem CSV, HTML, Vorlage (PDF/ODT).
 
 ## Terminplanung und wiederkehrende Rechnungen
 
