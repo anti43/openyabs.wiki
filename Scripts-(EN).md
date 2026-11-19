@@ -1,12 +1,28 @@
 # Scripts (Script manager) (EN)
 
-*Control Panel › Script manager* – small Groovy scripts for a kind of record (invoices, offers, contacts, products, …) and a group.
+*Control Panel › Script manager* – small Groovy scripts for a kind of record and a group. Left: all scripts; right: the editor.
+
+The script manager is the preferred place for template fields: **one script for "All documents"** works for every invoice, offer, order, credit note … – nothing to enter per record.
+
+## For whom: "For" and "Group"
+
+| For | Applies to |
+|---|---|
+| **All documents** | invoices, offers, orders, credit notes, part payment and deposit invoices, delivery notes, order confirmations |
+| Invoice, Offer, Order, Credit note, … | only documents of this type (by the type of the document) |
+| **All contacts** | every contact |
+| Customer, Supplier, Manufacturer | contacts with this role |
+| Product, Purchase order, Reminder, Conversation, … | records of this kind |
+
+**Group**: "All groups", or a group – then the script applies to records of this group **and its subgroups**.
+
+Several scripts can apply to a record: general ones first (All documents, All groups), then specific ones (the type, deeper groups). For template fields of the same name the **more specific one wins** – e.g. `gruss` for All documents, and a different `gruss` for invoices only. Hooks (`modifyOnSave` …) all run, in this order.
 
 ## What a script does: its name
 
 | Name ("Use as") | When | What it can do |
 |---|---|---|
-| any name, e.g. `greeting` | when exporting with a template | its result is the template field **`<item.property.greeting>`** (documents; `<contact.property.greeting>` for contacts, `<product.property.greeting>` for products) – the data is **not** changed |
+| any name, e.g. `anrede` | when exporting with a template | its result is the template field **`<item.property.anrede>`** (documents), **`<item.contact.property.anrede>`** in documents and `<contact.property.anrede>` on the contact sheet (contact scripts), `<product.property.anrede>` (products) – the data is **not** changed |
 | `modifyOnSave` | before a record is saved | **change the data**, e.g. clean up a text |
 | `executeAfterSave` | after saving | e.g. a notice, another record |
 | `executeAfterCreate` | after a record is created | e.g. defaults |
@@ -14,40 +30,52 @@
 | `IntItemLabel` | when a document is shown | its result is the name of documents in lists |
 | `IntRevenueLabel` | when a revenue is shown | its result is the name of revenues in lists |
 
-Choose the purpose with **Use as**; a line below the name says what the name does.
+Choose the purpose with **Use as**; the line below the name shows the template field the result appears in.
 
 ## In a script
 
+The fields of the record have **their template names, without `<>`** – raw values (`true`/`false`, numbers, dates):
+
 | | |
 |---|---|
-| `dbo` | the record (e.g. the invoice) |
+| `item.cnumber`, `item.netvalue`, `item.dateadded`, `item.contact.cname`, `item.contact.ismale`, `item.contact.property.anrede` | in document scripts |
+| `contact.cname`, `contact.prename`, `contact.ismale`, `contact.iscompany`, `contact.property.NAME` | in contact scripts |
+| `product.cnumber`, `product.cname` … | in product scripts |
+| `dbo` | the record itself, e.g. `dbo.__getCname()` |
 | `getObject('contact', 'Smith')` | another record by kind and name |
-| `getFormField('item.netvaluef')` | a template field of the record |
+| `getFormField('item.netvaluef')` | a formatted template field |
 
-The last value is the result. Scripts may span several lines.
+The last value is the result. Scripts may span several lines; they must not contain the script symbol `#`.
 
 ## Examples
 
-Template field `greeting` for invoices:
+**Insert example…** puts a ready script for the chosen kind into the editor (salutation, text depending on the amount, customer number, date format, trim before saving, name in lists).
+
+Salutation for all documents – For: *All documents*, name `anrede`:
 
 ```groovy
-def name = getFormField('item.contact.cname')
-name ? "Dear ${getFormField('item.contact.prename')} ${name}" : "Dear Sir or Madam"
+item.contact.iscompany ? "Dear Sir or Madam," : (item.contact.ismale ? "Dear Mr " : "Dear Mrs ") + item.contact.cname + ","
 ```
 
-In the template: `<item.property.greeting>`.
+In every document template: `<item.property.anrede>`.
 
-The **Properties** table of a single record (documents, contacts) gives the same kind of field without a script: name `delivery`, value `2 weeks` → `<item.property.delivery>`; a contact's property in its documents: `<item.contact.property.NAME>`.
-
-`modifyOnSave` for products – no spaces around the name:
+Text depending on the amount – name `shipping`:
 
 ```groovy
-dbo.setCname(dbo.__getCname().trim())
+item.netvalue >= 500 ? "Free shipping." : "Plus shipping costs."
 ```
+
+`modifyOnSave` for all documents – trim the description:
+
+```groovy
+dbo.setDescription(String.valueOf(dbo.__getDescription() ?: '').trim())
+```
+
+A contact's own field without a script (one contact only): contact › *Properties*, name `delivery`, value `2 weeks` → `<item.contact.property.delivery>`.
 
 ## Test
 
-Write the script, then **Test with a record…** – it runs on a record you choose and shows the result.
+**Test with a record…** runs the script on a record you choose and shows the result and **all variables of the record** as they are written in a script (`item.contact.cname` …) – handy to find the right name.
 
 ## Toolbar actions
 

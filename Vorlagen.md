@@ -57,9 +57,9 @@ Neben den festen Feldern lassen sich **eigene Felder** mit frei gewähltem Namen
 | Wo | Gilt für | Feld in der Vorlage |
 |---|---|---|
 | Kontakt › Bereich **Eigenschaften** (Name, Wert) | diesen einen Kontakt | Belege: `<item.contact.property.NAME>`, Kontaktdatenblatt: `<contact.property.NAME>` |
-| Beleg › Bereich **Eigenschaften** | diesen einen Beleg | `<item.property.NAME>` |
-| *Systemsteuerung › Skriptmanager*, Art und Gruppe wählen (siehe [Skripte](Skripte)) | alle Datensätze dieser Art und Gruppe | Kontakt: wie oben; Beleg: `<item.property.NAME>`; Artikel / Leistung: `<product.property.NAME>` |
+| *Systemsteuerung › Skriptmanager*, „Für“ und Gruppe wählen (siehe [Skripte](Skripte)) – **bevorzugt** | alle Datensätze dieser Art und Gruppe, z. B. **Alle Belege** | Kontakt: wie oben; Beleg: `<item.property.NAME>`; Artikel / Leistung: `<product.property.NAME>` |
 
+- Im Kontakt werden die Eigenschaften **mit dem Kontakt gespeichert**. Ein mit eingegebenes Präfix (`contact.property.anrede`, `<item.contact.property.anrede>`) wird entfernt – gespeichert wird `anrede`. **Testen…** zeigt alle Felder des Kontakts, wie sie in einer Rechnung heißen (`<item.contact.…>`), mit ihren Werten (Skripte ausgeführt).
 - **NAME** nur aus Buchstaben und Ziffern, am besten klein geschrieben. Namen, die mit `modify` oder `execute` beginnen, sind Skripte, die beim Speichern laufen – sie werden **kein** Vorlagenfeld.
 - Das Präfix vor `.property.` ist das Präfix des Datensatzes in der Vorlage: Der Kontakt eines Belegs ist `item.contact`, also `<item.contact.property.anrede>` – **nicht** `item.contact.anrede` und nicht `contact.property.anrede` (das gilt nur im Kontaktdatenblatt).
 - Artikel haben keinen eigenen Bereich *Eigenschaften*; Artikelfelder legt man im Skriptmanager an. Sie stehen im Artikeldatenblatt / in der Leistungsbeschreibung zur Verfügung, **nicht** in den Positionen eines Belegs.

@@ -15,9 +15,9 @@ Besides the fixed fields you can add **your own fields** with any name. In a tem
 | Where | Applies to | Field in the template |
 |---|---|---|
 | Contact › section **Properties** (name, value) | this one contact | documents: `<item.contact.property.NAME>`, contact data sheet: `<contact.property.NAME>` |
-| Document › section **Properties** | this one document | `<item.property.NAME>` |
-| *Control panel › Scripts*, choose kind and group (see [Scripts](Scripts-(EN))) | all records of that kind and group | contact: as above; document: `<item.property.NAME>`; product / service: `<product.property.NAME>` |
+| *Control panel › Script manager*, choose "For" and group (see [Scripts](Scripts-(EN))) – **preferred** | all records of that kind and group, e.g. **All documents** | contact: as above; document: `<item.property.NAME>`; product / service: `<product.property.NAME>` |
 
+- In a contact the properties are **saved with the contact**. A prefix typed with the name (`contact.property.anrede`, `<item.contact.property.anrede>`) is removed – `anrede` is stored. **Test…** shows all fields of the contact as named in an invoice (`<item.contact.…>`), with their values (scripts run).
 - **NAME**: letters and digits only, preferably lower case. Names starting with `modify` or `execute` are save scripts and do **not** become template fields.
 - The prefix before `.property.` is the record's prefix in the template: the contact of a document is `item.contact`, so `<item.contact.property.anrede>` – **not** `item.contact.anrede`, and not `contact.property.anrede` (that one is for the contact data sheet only).
 - Products have no *Properties* section of their own; define product fields in the script manager. They are available in the product data sheet / service description, **not** in the positions of a document.
