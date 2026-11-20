@@ -21,14 +21,19 @@ Under **Settings › Plugins › DATEV-Export** (stored per database):
 - **Document date mode:** *Payment date* (cash basis / EÜR, default) or *Document date*.
 - **Money accounts:** income and expense money accounts (default `1200` for SKR03, `1800` for SKR04), plus optional **cash account** (e.g. `1000` / `1600`) for cash register ([POS](Cash-register-and-TSE-(EN))) sales.
 - **Accounts & BU tax keys per tax rate:** fallback revenue and expense accounts when the document's account does not match the line's tax rate, plus the **Use automatic accounts** toggle (omits the BU key when the account's tax rate matches; otherwise defaults to `3`/`2` for 19 %/7 % income and `9`/`8` for 19 %/7 % expenses).
-- **0 % EU delivery account:** default `8125` (SKR03) or `4125` (SKR04).
+- **Accounts for 0 % sales by VAT category** (see [VAT categories](VAT-categories-(EN))): the category comes from the tax rate of the positions (the customer's rate, the product's, else one with the value).
+  - **0 % EU delivery account** (category K, intra-community supply): `8125` (SKR03) or `4125` (SKR04).
+  - **EU services, reverse charge** (category AE, customer with a VAT ID of another EU country, § 3a Abs. 2 UStG): `8336` or `4336` – UStVA line 21, not 41.
+  - **§ 13b UStG domestic** (category AE without an EU VAT ID): `8337` or `4337`.
+  - **Exports outside the EU** (category G): `8120` or `4120`.
+  - Without a category (0 % = "E") a 0 % sale to an EU business is booked as a delivery (`8125`/`4125`) as before; the check dialog points this out so services are not booked wrong.
 
 ## Export and validation
 
 - Choosing **Journal › Export › DATEV-Buchungsstapel (CSV)** opens a **check dialog** listing missing settings, documents without an account, accounts without a number, missing rate accounts, long document numbers, or multi-year periods (*Write anyway* / *Cancel*).
 - **File name:** `EXTF_Buchungsstapel_<YYYYMMDD>_<YYYYMMDD>.csv` (Windows-1252, CRLF, semicolon-separated, decimal comma, quoted text).
 - **Tax-adviser ZIP package:** while the plugin is active, the DATEV CSV is automatically added to the tax-adviser ZIP under `datev/EXTF_Buchungsstapel_….csv`.
-- **Booking rules:** only counted (paid) entries are exported – never cancelled or unpaid records. Multi-rate invoices (with discounts) and partial payments are split exact to the cent per tax rate; credit notes reverse the debit/credit flag (`H`); 0 % EU deliveries populate column 40 (*EU-Land u. UStID*) from the contact's VAT ID.
+- **Booking rules:** only counted (paid) entries are exported – never cancelled or unpaid records. Multi-rate invoices (with discounts) and partial payments are split exact to the cent per tax rate; credit notes reverse the debit/credit flag (`H`); 0 % EU deliveries and services populate column 40 (*EU-Land u. UStID*) from the contact's VAT ID (for the EC sales list).
 
 ## Importing into DATEV
 
