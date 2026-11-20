@@ -54,9 +54,15 @@ Jeder Kunde muss Ihnen ein unterschriebenes **SEPA-Lastschriftmandat** erteilt h
 
 | | |
 |---|---|
-| Format | pain.008.001.08, SEPA-Basislastschrift (CORE), Sequenz „wiederkehrend“ (RCUR) |
+| Format | pain.008.001.08, SEPA-Basislastschrift (CORE), Sequenz „wiederkehrend“ (RCUR), Sammelbuchung (`BtchBookg=true`) |
+| Validierung | Automatische Prüfung gegen das offizielle ISO-20022-Schema (`pain.008.001.08.xsd`) sowie EPC130-08-Bereinigung für `EndToEndId` und `MndtId` |
 | Fälligkeit | nächster Werktag (Montag – Freitag) nach dem Erstellen |
 | Betrag | Bruttobetrag der Rechnung |
 | Verwendungszweck | Art und Nummer, z.B. `Rechnung RE-00042` |
 | Bezahlte Rechnungen | werden nicht aufgenommen |
 | Sonderzeichen | in den SEPA-Zeichensatz umgewandelt (ä → ae, ß → ss, & → +) |
+
+## SEPA-Sammellastschrift (SEPA-Sammler) & Vereine
+
+- **Mehrere Rechnungen gleichzeitig:** Wenn Sie im Journal mehrere unbezahlte Rechnungen markieren, erzeugt YaBS automatisch eine einzige **SEPA-Sammellastschrift** (`BtchBookg=true`) mit allen ausgewählten Posten.
+- **Für Vereine (e.V.):** Das [Vereinsverwaltung-Plugin](Vereinsverwaltung-Plugin) bietet zusätzlich den Befehl **Verein: SEPA-Sammellastschrift (pain.008.001.08) exportieren**, der alle offenen SEPA-Beitragsrechnungen eines Beitragsjahrs mit der jeweils hinterlegten **individuellen Mandatsreferenz**, dem **Mandatsdatum** und einem frei wählbaren **Fälligkeitsdatum** (z. B. +14 Tage für die Pre-Notification) XSD-geprüft exportiert.

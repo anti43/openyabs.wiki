@@ -20,6 +20,12 @@ YaBS creates a **SEPA direct debit file** (XML, pain.008.001.08, CORE) from unpa
 
 The collection date is the next working day; the amount is the gross amount of the invoice; the reference is type and number of the invoice. Paid invoices are not included.
 
+## Validation & Bulk SEPA (SEPA Batch / *Sammellastschrift*)
+
+- **Automatic ISO 20022 XSD validation:** Every generated XML file is validated against the official `pain.008.001.08.xsd` schema before saving, and EPC130-08 ID sanitization is applied to `EndToEndId` and `MndtId`.
+- **Bulk SEPA batches:** Selecting multiple unpaid invoices in the journal generates a single SEPA batch file (`BtchBookg=true`).
+- **Associations (e.V.):** The [Association plugin (e.V.)](Association-plugin-(EN)) adds a dedicated **Export SEPA Direct Debit batch (pain.008.001.08)** command that uses each member's explicit SEPA mandate reference, mandate signature date, and a configurable collection date (e.g. +14 days for Pre-Notification).
+
 ---
 
 *Deutsch: [SEPA-Lastschrift](SEPA-Lastschrift)*

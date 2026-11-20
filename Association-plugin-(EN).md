@@ -27,9 +27,10 @@ The **Association (e.V.) plugin** (`verein.jar`) adds German non-profit associat
 
 1. **Association: Import starter membership tiers (0 % VAT)** – creates `BEITRAG-AKTIV`, `BEITRAG-JUGEND`, `BEITRAG-FAMILIE`, and `SPENDE` (idempotent).
 2. **Association: Run annual membership dues batch** – creates annual dues invoices for a chosen billing year.
-3. **Association: 4-Sphere Tax Summary & CSV Export** – opens the 4-sphere overview tab with 2026 threshold status and CSV export.
-4. **Association: Export document templates (.fodt)** – exports the bundled BMF donation receipt and dues invoice templates.
-5. **Association: Check current invoice / donation receipt** – runs the compliance check on the open invoice.
+3. **Association: Export SEPA Direct Debit batch (pain.008.001.08)** – generates an ISO 20022 XSD-validated SEPA batch XML (`BtchBookg=true`) for all unpaid SEPA membership invoices of a billing year using each member's explicit mandate reference, signature date, and a configurable collection date (default +14 days for Pre-Notification).
+4. **Association: 4-Sphere Tax Summary & CSV Export** – opens the 4-sphere overview tab with 2026 threshold status and CSV export.
+5. **Association: Export document templates (.fodt)** – exports the verbatim official BMF **Anlage 3** donation receipt (`zuwendungsbestaetigung_geld.fodt`) and `beitragsrechnung.fodt`.
+6. **Association: Check current invoice / donation receipt** – runs the compliance check on the open invoice.
 
 ## Template Placeholders (`[ev.*]`)
 

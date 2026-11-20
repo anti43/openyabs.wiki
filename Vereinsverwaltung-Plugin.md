@@ -37,9 +37,10 @@ Unter **Einstellungen › Plugins › Vereinsverwaltung (e.V.)** (je Datenbank g
 
 1. **Verein: Standard-Beitragstarife anlegen (0 % USt)** – legt `BEITRAG-AKTIV`, `BEITRAG-JUGEND`, `BEITRAG-FAMILIE` und `SPENDE` mit `0 % USt` an (idempotent).
 2. **Verein: Beitragslauf (e.V.) starten** – erzeugt Jahres-Beitragsrechnungen für das gewählte Beitragsjahr.
-3. **Verein: 4-Sphären-Auswertung (EÜR) & CSV-Export** – öffnet den Übersichtstab mit 2026-Grenzwertprüfung und CSV-Export.
-4. **Verein: Dokumentvorlagen (.fodt) speichern** – exportiert `zuwendungsbestaetigung_geld.fodt` und `beitragsrechnung.fodt` in einen Ordner.
-5. **Verein: Aktuelle Rechnung / Spendenquittung prüfen** – prüft den geöffneten Beleg manuell.
+3. **Verein: SEPA-Sammellastschrift (pain.008.001.08) exportieren** – erzeugt eine gegen das offizielle ISO-20022-Schema (`pain.008.001.08.xsd`) geprüfte SEPA-Sammeldatei (`BtchBookg=true`) für alle offenen SEPA-Beitragsrechnungen des gewählten Beitragsjahrs mit individueller Mandatsreferenz, Mandatsdatum und frei wählbarem Fälligkeitsdatum (Standard: +14 Tage für Pre-Notification).
+4. **Verein: 4-Sphären-Auswertung (EÜR) & CSV-Export** – öffnet den Übersichtstab mit 2026-Grenzwertprüfung und CSV-Export.
+5. **Verein: Dokumentvorlagen (.fodt) speichern** – exportiert das verbindliche amtliche BMF-Muster **Anlage 3** (`zuwendungsbestaetigung_geld.fodt`) und `beitragsrechnung.fodt` in einen Ordner.
+6. **Verein: Aktuelle Rechnung / Spendenquittung prüfen** – prüft den geöffneten Beleg manuell.
 
 ## Vorlagen-Platzhalter (`[ev.*]`)
 
