@@ -26,6 +26,7 @@
 - [GoBD-Plugin](GoBD-Plugin)
 - [Heilpraktiker-Plugin](Heilpraktiker-Plugin)
 - [Kfz-Werkstatt-Plugin](Kfz-Werkstatt-Plugin)
+- [Vereinsverwaltung-Plugin](Vereinsverwaltung-Plugin)
 - [ScriptOnSavePlugin](ScriptOnSavePlugin)
 - [Plugins schreiben](Plugins-schreiben)
 
@@ -45,6 +46,7 @@
 
 **Plugins (EN)**
 - [Plugins (Overview)](Plugins-(EN))
+- [Association plugin (e.V.)](Association-plugin-(EN))
 - [Car repair shop plugin](Car-repair-shop-plugin-(EN))
 - [DATEV export](DATEV-export-(EN))
 - [GoBD plugin](GoBD-plugin-(EN))

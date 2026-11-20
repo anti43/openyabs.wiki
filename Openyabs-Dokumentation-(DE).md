@@ -47,6 +47,7 @@ Skripte und Plugins
   - [GoBD-Plugin](GoBD-Plugin)
   - [Heilpraktiker-Plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-Plugin)
   - [Kfz-Werkstatt-Plugin (Fahrzeuge, AW, Reifeneinlagerung)](Kfz-Werkstatt-Plugin)
+  - [Vereinsverwaltung-Plugin (e.V., SEPA, Spenden, 4 Sphären)](Vereinsverwaltung-Plugin)
   - [ScriptOnSavePlugin](ScriptOnSavePlugin)
 - [Plugins schreiben (Groovy und Java)](Plugins-schreiben)
 - [Skripte (Skriptmanager)](Skripte)

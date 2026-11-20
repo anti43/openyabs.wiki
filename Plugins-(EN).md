@@ -8,6 +8,7 @@ OpenYaBS keeps country-specific and industry-specific requirements strictly outs
 
 | Plugin | JAR | Description |
 | --- | --- | --- |
+| [Association plugin (e.V.)](Association-plugin-(EN)) | `verein.jar` | German non-profit association (e.V.): member tiers, SEPA dues batch run, BMF donation receipts (§ 10b EStG), and 4-sphere tax summary (2026 law) |
 | [Car repair shop plugin](Car-repair-shop-plugin-(EN)) | `workshop.jar` | Vehicle management, repair orders, labor units (AW), tire storage, inspection reminders, and DE/EN `.fodt` templates |
 | [DATEV export](DATEV-export-(EN)) | `datev.jar` | German DATEV Buchungsstapel (EXTF 700, v13, CSV) for SKR03/SKR04 and tax-adviser ZIP integration |
 | [GoBD plugin](GoBD-plugin-(EN)) | `gobd-compliance.jar` | German GoBD immutability, audit trail, and compliance checks |

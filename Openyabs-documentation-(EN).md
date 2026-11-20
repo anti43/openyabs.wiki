@@ -28,6 +28,7 @@ Scripts and plugins
 ===
 
 - [Plugins (Overview)](Plugins-(EN))
+  - [Association plugin (e.V., SEPA dues, BMF donation receipts, 4 spheres)](Association-plugin-(EN))
   - [Car repair shop plugin (vehicles, labor units, tire storage)](Car-repair-shop-plugin-(EN))
   - [DATEV export (Buchungsstapel, EXTF)](DATEV-export-(EN))
   - [GoBD plugin](GoBD-plugin-(EN))
