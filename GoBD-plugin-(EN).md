@@ -66,7 +66,40 @@ The view shows `GoBD FESTGESCHRIEBEN` (or `GoBD STORNIERT`), a banner with **"Or
 | Payment status, part payments | allowed | `PAYMENT_STATUS_CHANGED` |
 | Dunning level | allowed | `DUNNING_CHANGED` |
 | Customer master data | allowed, with old and new values | `MASTERDATA_CHANGED` |
-| Print, PDF, preview, e-invoice | open the archived file | – |
+| Print, PDF, preview, ODT, e-invoice | open the archived file (see below) | – |
+
+
+### The archived original instead of a new file
+
+**How YaBS behaves**
+
+* After finalizing, **print, PDF, preview, ODT and e-invoice** open the archived file; no new file is created. **E-mail** (single and batch) attaches the archived file; if it is missing, nothing is sent. The status bar shows "Opening the archived file: …" with the path. Print opens the file in the PDF program, you print from there.
+* YaBS asks the plugin on every click whether the document is finalized. This also works when another tab or the progress window was in front while the document was finalized and its view was not shown again yet.
+* The archived file is the file of the document created last (ZUGFeRD PDF, PDF or XRechnung XML) if it shows the final number; otherwise an XML with the data of the document (see *Finalizing*, step 4).
+
+**The archived file is missing (e.g. deleted by accident)**
+
+1. YaBS says that the original is missing, with its path, and advises to **restore it from the backup**. There is no newly created original.
+2. A **duplicate** can be created instead. The plugin checks first:
+   * If the data or positions of the document in the database differ from what was finalized, the duplicate is **refused** (it would show other content than the original). Audit log: `DUPLICATE_REFUSED`.
+   * If the customer data changed since finalizing, YaBS shows the difference (when finalized / now); the duplicate shows the current address and is only created after you confirm.
+3. The duplicate is a **plain PDF from the template, never an e-invoice** (no second machine-readable invoice). Every page has "DUPLICATE - copy, not the original - created on <date>" at the top and "DUPLICATE" across the page; the document title says it too. It is saved in the save folder of the document as `<name>-DUPLICATE.pdf`, is **not archived** and does not replace the original. Audit log: `DUPLICATE_CREATED` with the missing path, the path of the duplicate and its SHA-256.
+4. The archive check of the plugin keeps reporting the missing file until the original is restored. That is intended: the loss is an incident the check has to show.
+
+**Legal background** (general information, not legal advice)
+
+* **Retention:** invoices and booking receipts 8 years (§ 14b UStG, § 147 AO, since 2025), books and annual accounts 10 years; unchangeable (§ 146 (4) AO, GoBD).
+* **Invoices sent electronically** (PDF by e-mail, e-invoice): the file that was sent is the original and has to be kept in its format. For an e-invoice the structured XML is the original (BMF, amendment of the GoBD of 14.07.2025). A file created again later is a reproduction, not that original.
+* **Created again does not mean the same content:** a new file is made from the *current* template, the *current* company data and the *current* address of the customer. If it differs from the original, there are two different documents with the same number. If the customer receives a version with different VAT, that VAT can be owed in addition (§ 14c UStG). Copies and duplicates with the same content do not trigger § 14c UStG; marking them as a copy is good practice.
+* **Checksum:** every PDF contains its creation time and a document ID. Two exports of the same, unchanged document therefore differ in their bytes and their SHA-256. The checksum of the archived file can never confirm a file created again; to the plugin it looks like a changed one. What is reproducible is the hash of the **document data** in `gobd_document_lock`; the plugin uses it before a duplicate to check that the data still are what was finalized.
+* **Paper invoices:** a copy has to be kept. Whether being able to reproduce it with the same content from the data of the software is enough in your case, please ask your tax adviser.
+
+**Limits**
+
+* **Template and company data** are not frozen when a document is finalized, only the document data, positions and customer data. A duplicate therefore shows today's template and company data; that is why it is stamped.
+* **Only one file is archived:** the one created last with the final number. If e.g. a PDF was sent and an XRechnung created afterwards, only the XRechnung is archived. Safest: finalize first, then send the archived file.
+* **Deleting on disk** can not be prevented by YaBS; the archived files are only write-protected. Back up the archive folder and restrict access (see *Organisational notes*).
+* **Without the plugin** nothing is finalized: every click creates a new file.
 
 
 ### Numbers of cancellation invoices

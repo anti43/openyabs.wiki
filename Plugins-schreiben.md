@@ -118,6 +118,7 @@ java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 | `addRecordModifier(DatabaseObjectModifier)` | wirkt beim Speichern, Anlegen und Löschen von Datensätzen mit: `modifyOnSave`, `modifyOnDelete` (`ChangeNotApprovedException` werfen, um die Änderung zu verhindern), `executeAfterCreate`, `executeAfterSave`, `modifyOnExplode`, `modifyOnResolve` |
 | `onView(ansicht -> …)` | erfährt, wenn eine Datensatz-Ansicht (`DataPanel`) geöffnet wird oder einen anderen Datensatz zeigt, auch für Ansichten, die beim Start des Plugins schon offen sind – siehe *Datensatz-Ansichten* unten |
 | `onStop(() -> …)` | läuft, wenn das Plugin stoppt, deaktiviert, neu geladen wird oder nicht starten kann |
+| `addLockedDocumentProvider(LockedDocumentProvider)` | nennt die archivierte Originaldatei gesperrter Datensätze: `lockedDocument(datensatz)` liefert die Datei (auch wenn sie fehlt) oder null. Drucken, PDF, Vorschau, ODT und E-Rechnung öffnen sie, statt eine neue Datei zu erzeugen; YaBS fragt bei jedem Klick. Fehlt die Datei, bietet YaBS ein gestempeltes Duplikat an: `duplicateRefused`, `duplicateWarnings` und `duplicateCreated` lassen das Plugin es ablehnen, Abweichungen nennen und es protokollieren (Beispiel: GoBD-Plugin, [Archivierter Originalbeleg](GoBD-Plugin#archivierter-originalbeleg-statt-neuer-datei)) |
 
 ### Aktionen und Hilfen
 
@@ -132,7 +133,7 @@ java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 | `ui(() -> …)` | führt Code im Swing-Thread aus (sofort, wenn schon dort) |
 | `background(arbeit, danach)` | erledigt Arbeit im Hintergrund und macht mit dem Ergebnis im Swing-Thread weiter; Fehler werden gemeldet |
 | `currentView()` | die Datensatz-Ansicht im ausgewählten Tab, oder null |
-| `refreshView(datensatz)` | zeigt den Datensatz im ausgewählten Tab neu an, wenn dieser ihn zeigt (z. B. nachdem das Plugin ihn geändert hat) |
+| `refreshView(datensatz)` | zeigt den Datensatz in allen offenen Ansichten neu an, die ihn zeigen (z. B. nachdem das Plugin ihn geändert oder gesperrt hat) |
 | `openFile(datei)` | öffnet eine Datei mit ihrem Programm (PDFs: der PDF-Betrachter aus *Einstellungen › Externe Programme*) |
 | `settings()` | Einstellungen des Plugins (Schlüssel/Wert), auf diesem Rechner gespeichert: `get`, `set`, `getBoolean`, `setBoolean` |
 | `dataFolder()` | ein Ordner für eigene Dateien des Plugins |
@@ -150,7 +151,7 @@ In `onView` kann ein Plugin die Ansicht (`mpv5.ui.panels.DataPanel`) markieren; 
 | `setPluginBadge(komponente)` | eine kleine Markierung im Kopf der Ansicht, neben dem Status |
 | `setPluginBanner(komponente)` | ein Banner unter der Befehlsleiste, z. B. mit Schaltflächen |
 | `setContentLocked(true)` | sperrt die Inhaltsfelder und Positionen (Zahlungsstatus, Mahnungen, Export bleiben bedienbar) |
-| `setLockedDocument(datei)` | für einen gesperrten Datensatz: Drucken, PDF, Vorschau und E-Rechnung öffnen diese archivierte Datei, statt eine neue zu erzeugen |
+| `setLockedDocument(datei)` | für einen gesperrten Datensatz: Drucken, PDF, Vorschau, ODT und E-Rechnung öffnen diese archivierte Datei, statt eine neue zu erzeugen. Verlässlicher ist `addLockedDocumentProvider`: die Markierung der Ansicht fehlt, solange sie nicht neu angezeigt wurde |
 | `setDataOwner(datensatz, true)` | zeigt einen Datensatz (neu) an |
 
 ```groovy

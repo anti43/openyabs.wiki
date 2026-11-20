@@ -118,6 +118,7 @@ java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 | `addRecordModifier(DatabaseObjectModifier)` | take part when records are saved, created, deleted: `modifyOnSave`, `modifyOnDelete` (throw `ChangeNotApprovedException` to stop the change), `executeAfterCreate`, `executeAfterSave`, `modifyOnExplode`, `modifyOnResolve` |
 | `onView(view -> …)` | told when a record view (`DataPanel`) is opened or shows another record, also for views open when the plugin starts – see *Record views* below |
 | `onStop(() -> …)` | runs when the plugin stops, is disabled, reloaded or fails to start |
+| `addLockedDocumentProvider(LockedDocumentProvider)` | names the archived original of locked records: `lockedDocument(record)` returns the file (also if it is missing) or null. Print, PDF, preview, ODT and e-invoice open it instead of creating a new file; YaBS asks on every click. If the file is missing, YaBS offers a stamped duplicate: `duplicateRefused`, `duplicateWarnings` and `duplicateCreated` let the plugin refuse it, name differences and record it (example: GoBD plugin, [The archived original](GoBD-plugin-(EN)#the-archived-original-instead-of-a-new-file)) |
 
 ### Actions and helpers
 
@@ -132,7 +133,7 @@ java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 | `ui(() -> …)` | runs code on the Swing thread (now if already there) |
 | `background(work, then)` | runs work in the background and continues on the Swing thread with the result; errors are reported |
 | `currentView()` | the record view of the selected tab, or null |
-| `refreshView(record)` | shows the record again in the selected tab, if that tab shows it (e.g. after the plugin changed it) |
+| `refreshView(record)` | shows the record again in every open view that shows it (e.g. after the plugin changed or locked it) |
 | `openFile(file)` | opens a file with its program (PDFs: the PDF viewer of *Settings › External programs*) |
 | `settings()` | key/value settings of the plugin, stored on this computer: `get`, `set`, `getBoolean`, `setBoolean` |
 | `dataFolder()` | a folder for the plugin's own files |
@@ -150,7 +151,7 @@ In `onView`, a plugin can mark the view (`mpv5.ui.panels.DataPanel`); YaBS clear
 | `setPluginBadge(component)` | a small mark in the header of the view, next to the status |
 | `setPluginBanner(component)` | a banner below the command bar, e.g. with buttons |
 | `setContentLocked(true)` | locks the content fields and positions (payment status, reminders, export stay usable) |
-| `setLockedDocument(file)` | for a locked record: print, PDF, preview and e-invoice open this archived file instead of creating a new one |
+| `setLockedDocument(file)` | for a locked record: print, PDF, preview, ODT and e-invoice open this archived file instead of creating a new one. `addLockedDocumentProvider` is more reliable: the mark of the view is missing as long as the view was not shown again |
 | `setDataOwner(record, true)` | shows a record (again) |
 
 ```groovy

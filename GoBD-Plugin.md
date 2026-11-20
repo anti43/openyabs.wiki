@@ -66,7 +66,40 @@ Die Ansicht zeigt `GoBD FESTGESCHRIEBEN` (bzw. `GoBD STORNIERT`), ein Banner mit
 | Zahlungsstatus, Teilzahlungen | erlaubt | `PAYMENT_STATUS_CHANGED` |
 | Mahnstufe | erlaubt | `DUNNING_CHANGED` |
 | Kundenstammdaten | erlaubt, mit Alt-/Neu-Werten | `MASTERDATA_CHANGED` |
-| Drucken, PDF, Vorschau, E-Rechnung | öffnen die archivierte Datei | – |
+| Drucken, PDF, Vorschau, ODT, E-Rechnung | öffnen die archivierte Datei (siehe unten) | – |
+
+
+### Archivierter Originalbeleg statt neuer Datei
+
+**So verhält sich YaBS**
+
+* Nach der Festschreibung öffnen **Drucken, PDF, Vorschau, ODT und E-Rechnung** die archivierte Datei; es wird keine neue Datei erzeugt. **E-Mail** (einzeln und als Serienmail) hängt die archivierte Datei an; fehlt sie, wird nichts gesendet. Die Statuszeile zeigt „Die archivierte Datei wird geöffnet: …“ mit dem Pfad. Drucken öffnet die Datei im PDF-Programm, gedruckt wird dort.
+* YaBS fragt das Plugin bei jedem Klick, ob der Beleg festgeschrieben ist. Das gilt auch, wenn beim Festschreiben ein anderer Tab oder das Fortschrittsfenster im Vordergrund war und die Ansicht des Belegs noch nicht neu angezeigt wurde.
+* Archiviert ist die zuletzt erzeugte Datei des Belegs (ZUGFeRD-PDF, PDF oder XRechnung-XML), wenn sie die endgültige Nummer zeigt; sonst ein XML mit den Belegdaten (siehe *Festschreibung*, Schritt 4).
+
+**Die Archivdatei fehlt (z. B. versehentlich gelöscht)**
+
+1. YaBS meldet, dass das Original fehlt, mit dem Pfad, und rät, es **aus der Datensicherung wiederherzustellen**. Ein neu erzeugtes Original gibt es nicht.
+2. Stattdessen kann ein **Duplikat** erstellt werden. Vorher prüft das Plugin:
+   * Weichen die Belegdaten oder Positionen in der Datenbank vom festgeschriebenen Stand ab, wird das Duplikat **abgelehnt** (es würde einen anderen Inhalt zeigen als das Original). Audit-Log: `DUPLICATE_REFUSED`.
+   * Wurden die Kundendaten seit der Festschreibung geändert, zeigt YaBS die Abweichung (bei Festschreibung / jetzt); das Duplikat zeigt die aktuelle Anschrift und wird nur nach Bestätigung erstellt.
+3. Das Duplikat ist ein **einfaches PDF aus der Vorlage, nie eine E-Rechnung** (es soll keine zweite maschinenlesbare Rechnung entstehen). Jede Seite trägt oben „DUPLIKAT - Kopie, nicht das Original - erstellt am TT.MM.JJJJ“ und quer über die Seite „DUPLIKAT“; auch der Dokumenttitel nennt es. Es wird im Speicherordner des Belegs als `<Name>-DUPLIKAT.pdf` gespeichert, **nicht archiviert** und ersetzt das Original nicht. Audit-Log: `DUPLICATE_CREATED` mit fehlendem Pfad, Pfad des Duplikats und SHA-256.
+4. Die Archivprüfung des Plugins meldet die fehlende Datei weiter, bis das Original wiederhergestellt ist. Das ist gewollt: der Verlust ist ein Vorfall, den die Prüfung zeigen muss.
+
+**Rechtlicher Hintergrund** (allgemeine Information, keine Rechtsberatung)
+
+* **Aufbewahrung:** Rechnungen und Buchungsbelege 8 Jahre (§ 14b UStG, § 147 AO, seit 2025), Bücher und Jahresabschlüsse 10 Jahre; unveränderbar (§ 146 Abs. 4 AO, GoBD).
+* **Elektronisch versandte Rechnungen** (PDF per E-Mail, E-Rechnung): Die versandte Datei ist das Original und in ihrem Format aufzubewahren. Bei der E-Rechnung ist der strukturierte XML-Teil das Original (BMF, Änderung der GoBD vom 14.07.2025). Eine später neu erzeugte Datei ist eine Wiedergabe, nicht dieses Original.
+* **Neu erzeugt heißt nicht inhaltsgleich:** Eine neue Datei entsteht aus der *aktuellen* Vorlage, den *aktuellen* Firmendaten und der *aktuellen* Anschrift des Kunden. Weicht sie vom Original ab, gibt es zwei verschiedene Belege mit derselben Nummer. Erhält der Kunde eine Fassung mit anderem Steuerausweis, kann die Steuer zusätzlich geschuldet werden (§ 14c UStG). Inhaltsgleiche Kopien und Duplikate lösen § 14c UStG nicht aus; sie als Kopie zu kennzeichnen, ist gute Praxis.
+* **Prüfsumme:** Jedes PDF enthält Erstellungszeit und eine Dokument-ID. Zwei Exporte desselben, unveränderten Belegs unterscheiden sich daher in den Bytes und im SHA-256. Die Prüfsumme der Archivdatei kann eine neu erzeugte Datei nie bestätigen, sie sieht für das Plugin aus wie eine veränderte. Reproduzierbar ist der Hash der **Belegdaten** in `gobd_document_lock`; mit ihm prüft das Plugin vor einem Duplikat, ob die Daten noch dem festgeschriebenen Stand entsprechen.
+* **Papierrechnungen:** Aufzubewahren ist ein Doppel. Ob die Möglichkeit, es aus den Daten der Software inhaltsgleich zu reproduzieren, im eigenen Fall genügt, bitte mit der Steuerberatung klären.
+
+**Grenzen**
+
+* **Vorlage und Firmendaten** werden bei der Festschreibung nicht eingefroren, nur Belegdaten, Positionen und Kundendaten. Ein Duplikat zeigt deshalb Vorlage und Firmendaten von heute; darum der Stempel.
+* **Nur eine Datei wird archiviert:** die zuletzt erzeugte mit der endgültigen Nummer. Wurde z. B. erst ein PDF versandt und danach eine XRechnung erzeugt, ist nur die XRechnung archiviert. Am sichersten: erst festschreiben, dann die archivierte Datei versenden.
+* **Löschen auf der Festplatte** kann YaBS nicht verhindern; die Archivdateien sind nur schreibgeschützt. Archivordner sichern und Zugriffe beschränken (siehe *Organisatorische Hinweise*).
+* **Ohne das Plugin** gibt es keine Festschreibung: jeder Klick erzeugt eine neue Datei.
 
 
 ### Nummern von Stornorechnungen
