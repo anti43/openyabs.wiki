@@ -43,7 +43,7 @@ E-Rechnungen werden nur für **Rechnungen, Abschlagsrechnungen** (Typ 326)
 und **Anzahlungsrechnungen** erstellt. Anzahlungsrechnungen tragen bei ZUGFeRD
 den Typ 386; bei XRechnung den Typ 380, weil XRechnung 386 nicht erlaubt.
 Angebote, Aufträge, Lieferscheine usw. werden immer als PDF versendet.
-**Gutschriften** (Typ 381) werden derzeit nicht als E-Rechnung unterstützt.
+**Gutschriften / Rechnungskorrekturen / Stornorechnungen** werden als Typ 381 erstellt, mit positiven Beträgen (die Art mindert). Die korrigierte Rechnung steht als Bezug in der E-Rechnung (BT-25 Nummer, BT-26 Datum): Eine Gutschrift, die aus einer Rechnung erstellt wird (*Erstellen › Gutschrift erzeugen*), verweist automatisch auf sie; sonst wird sie in der Gutschrift unter *Korrigierte Rechnung* gewählt. Die Stornorechnung des GoBD-Plugins verweist auf die stornierte Rechnung. Eine E-Rechnung wird nur durch eine E-Rechnung korrigiert (BMF-Schreiben vom 15.10.2026).
 
 ### Wo die Daten herkommen
 

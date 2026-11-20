@@ -105,7 +105,7 @@ Record in the procedure documentation (Verfahrensdokumentation) since when the p
 In the menu **Plugins** and in **Search anything** (`Shift Shift`):
 
 1. **GoBD: 1. Beleg festschreiben** – choose an invoice that is not finalized yet.
-2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – creates a finalized cancellation invoice with negated amounts and quantities, sets the original to `CANCELLED` and links it via `cancels_document_id`.
+2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – creates a finalized cancellation invoice (a credit note with the same, positive amounts; the type reduces), sets the original to `CANCELLED` and links it via `cancels_document_id`. The cancelled invoice is also the reference of the cancellation invoice on the document (`<item.correctedinvoice>`) and in the e-invoice (type 381, BT-25/BT-26).
 3. **GoBD: 3. Archiv-Integritaet pruefen** – checks in the background all archived files, the hash chains of invoices and income against the archive **and** the database, and the chain of the audit log; it reports all problems, not only the first.
 4. **GoBD: 4. Betriebspruefer-Export (Z3 / IDEA ZIP)** – see below.
 5. **GoBD: 5. Pruefer-Ansicht oeffnen (Z1 Read-Only Tab)** – four tabs (invoices and cancellations, imported income, expenses and receipts, audit log) with a year filter; a double click opens the original.

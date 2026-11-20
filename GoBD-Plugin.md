@@ -105,7 +105,7 @@ In der Verfahrensdokumentation festhalten: seit wann das Plugin aktiv ist (erste
 Im Menü **Plugins** und in **Alles durchsuchen** (`Umschalt Umschalt`):
 
 1. **GoBD: 1. Beleg festschreiben** – wählt eine noch nicht festgeschriebene Rechnung.
-2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – erzeugt eine festgeschriebene Stornorechnung mit negierten Beträgen und Mengen, setzt den Originalbeleg auf `CANCELLED` und verweist über `cancels_document_id` darauf.
+2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – erzeugt eine festgeschriebene Stornorechnung (Gutschrift mit denselben, positiven Beträgen; die Art mindert), setzt den Originalbeleg auf `CANCELLED` und verweist über `cancels_document_id` darauf. Die stornierte Rechnung ist auch der Bezug der Stornorechnung auf dem Beleg (`<item.correctedinvoice>`) und in der E-Rechnung (Typ 381, BT-25/BT-26).
 3. **GoBD: 3. Archiv-Integritaet pruefen** – prüft im Hintergrund alle Archivdateien, die Hash-Ketten der Rechnungen und Einnahmen gegen Archiv **und** Datenbank sowie die Kette des Audit-Logs; gemeldet werden alle Probleme, nicht nur das erste.
 4. **GoBD: 4. Betriebspruefer-Export (Z3 / IDEA ZIP)** – siehe unten.
 5. **GoBD: 5. Pruefer-Ansicht oeffnen (Z1 Read-Only Tab)** – vier Tabs (Ausgangsrechnungen & Stornos, importierte Einnahmen, Ausgaben & Eingangsbelege, Audit-Protokoll) mit Jahresfilter; ein Doppelklick öffnet den Originalbeleg.

@@ -103,7 +103,9 @@ Every invoice must state the date of the supply or service (§ 14 Abs. 4 Nr. 6 U
 | **Service date** | date of the supply or service, editable. Empty: the document date (filled in when saved). Not changed when the document is opened. BT-72 in e-invoices. | `item.servicedate` (or `item.datetodo`) |
 | **Last changed** | when the document was saved last; set automatically, not editable | `item.datelastupdated` |
 
-The demo templates of invoice, credit note, part payment and deposit invoice (also the small business invoice) show "Leistungsdatum" below "Datum". Unchanged demo templates of older versions are replaced at login; changed templates stay – add `<item.servicedate>` there yourself.
+The demo templates of invoice, credit note, part payment and deposit invoice (also the small business invoice) show "Leistungsdatum" below "Datum".
+
+**Credit note / invoice correction:** `<item.correctedinvoice>` is the reference to the corrected invoice ("Invoice R-0042 of 04.11.2026", empty without one), separately `<item.correctedinvoicenumber>` and `<item.correctedinvoicedate>`. The demo credit note has the heading "Rechnungskorrektur" (in German VAT law a "Gutschrift" is a self-billed invoice, § 14 Abs. 2 Satz 2 UStG) and shows "Zu Rechnung" below the service date. Unchanged demo templates of older versions are replaced at login; changed templates stay – add `<item.servicedate>` there yourself.
 
 ## VAT per tax rate (§ 14 Abs. 4 Nr. 8 UStG)
 

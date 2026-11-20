@@ -64,7 +64,9 @@ Jede Rechnung muss das Datum der Lieferung oder Leistung nennen (§ 14 Abs. 4 Nr
 | **Leistungsdatum** | Datum der Lieferung oder Leistung, änderbar. Leer: das Belegdatum (wird beim Speichern eingetragen). Bleibt beim Öffnen unverändert. In der E-Rechnung BT-72. | `item.servicedate` (bzw. `item.datetodo`) |
 | **Zuletzt geändert** | wann der Beleg zuletzt gespeichert wurde; wird automatisch gesetzt, nicht änderbar | `item.datelastupdated` |
 
-Die Demo-Vorlagen für Rechnung, Gutschrift, Abschlags- und Anzahlungsrechnung (auch die Kleinunternehmer-Rechnung) zeigen „Leistungsdatum“ unter „Datum“. Unveränderte Demo-Vorlagen älterer Versionen werden beim Anmelden ersetzt; geänderte Vorlagen bleiben, dort `<item.servicedate>` selbst einfügen.
+Die Demo-Vorlagen für Rechnung, Gutschrift, Abschlags- und Anzahlungsrechnung (auch die Kleinunternehmer-Rechnung) zeigen „Leistungsdatum“ unter „Datum“.
+
+**Gutschrift / Rechnungskorrektur:** `<item.correctedinvoice>` ist der Bezug auf die korrigierte Rechnung („Rechnung Nr. R-0042 vom 04.11.2026“, leer ohne Bezug), einzeln `<item.correctedinvoicenumber>` und `<item.correctedinvoicedate>`. Die Demo-Gutschrift trägt die Überschrift „Rechnungskorrektur“ (eine „Gutschrift“ im Sinne des UStG ist die Abrechnung durch den Leistungsempfänger, § 14 Abs. 2 Satz 2 UStG) und zeigt „Zu Rechnung“ unter dem Leistungsdatum. Unveränderte Demo-Vorlagen älterer Versionen werden beim Anmelden ersetzt; geänderte Vorlagen bleiben, dort `<item.servicedate>` selbst einfügen.
 
 ## MwSt. je Steuersatz (§ 14 Abs. 4 Nr. 8 UStG)
 
