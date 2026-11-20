@@ -18,6 +18,7 @@ Neue Installationen bringen **18 Demo-Vorlagen** mit – eine je Vorlagenart, mi
 | Tätigkeitsliste (14) | `activitylist.*`, `activitylist.contact.*`, Positionen |
 
 - Die **Demo-Rechnung** („Demo - Rechnung“, mit Logo-Platzhalter und [QR-Code](QR-Code) `QRCode.img`) ist die zugewiesene Rechnungsvorlage des Administrators. Benutzer ohne Rechnungsvorlage bekommen sie bei der ersten Anmeldung ebenfalls.
+- **Kleinunternehmer:** Zusätzlich gibt es „Demo - Rechnung Kleinunternehmer“: ohne USt.-Spalte und MwSt.-Tabelle, mit dem Hinweis `<companyinfo.smallbusinessnote>` (§ 19 UStG) und dem QR-Code. Wird beim ersten Start „Kleinunternehmer“ gewählt (Standard), ist sie die zugewiesene Rechnungsvorlage und die normale Demo-Rechnung ist nur vorhanden, aber nicht zugewiesen – sonst umgekehrt. Siehe [Kleinunternehmerregelung](Kleinunternehmer).
 - Jede Demo-Vorlage hat am Ende eine Seite **„Verfügbare Felder – <Art>“**: links der Feldname, rechts der fertige Platzhalter zum Kopieren in eigene Vorlagen (in LibreOffice: Platzhalter kopieren und einfügen). Die Seite in der eigenen Vorlage einfach löschen.
 - Das Logo ist ein Bild in der Kopfzeile: in LibreOffice anklicken, *Bild ersetzen*.
 - Positionstabellen sind Tabellen mit dem Namen `xtable1` (Spalten nach dem Format der Vorlage, z. B. `1,2,4,5,7,6`).
@@ -31,6 +32,7 @@ Die aktuellen Demo-Vorlagen zum Herunterladen – z. B. für bestehende Installa
 | Vorlage | Typ-Nr. | Spaltenformat | MwSt. je Satz | QR-Code | Download |
 |---|---|---|---|---|---|
 | Rechnung | 0 | `1,2,4,5,7,6` | ja | ja | [Demo-00-Rechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-00-Rechnung.odt) |
+| Rechnung Kleinunternehmer (§ 19 UStG, ohne USt.) | 0 | `1,2,4,5,6` | – | ja | [Demo-00-Rechnung-Kleinunternehmer.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-00-Rechnung-Kleinunternehmer.odt) |
 | Auftrag | 1 | `1,2,4,5,7,6` | ja | – | [Demo-01-Auftrag.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-01-Auftrag.odt) |
 | Angebot | 2 | `1,2,4,5,7,6` | ja | – | [Demo-02-Angebot.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-02-Angebot.odt) |
 | Lieferschein | 3 | `1,2,4,5,7,6` | ja | – | [Demo-03-Lieferschein.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-03-Lieferschein.odt) |
@@ -51,6 +53,18 @@ Die aktuellen Demo-Vorlagen zum Herunterladen – z. B. für bestehende Installa
 | Kassenbon (Kasse) | 0 | `2,4,7,9` | – | TSE | [Kassenbon.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Kassenbon.odt) |
 
 **Einbinden:** *Vorlagen-Manager › Importieren*, die Datei wählen, als **Art** den Typ und als **Format** das Spaltenformat aus der Tabelle eintragen, dann dem Benutzer (und der Gruppe) zuweisen. „MwSt. je Satz“: Tabelle mit einer Zeile je Steuersatz unter den Summen (siehe unten). QR-Code: [EPC-QR-Code](QR-Code) bei Rechnungen; beim Kassenbon der QR-Code der TSE (siehe [Kasse und TSE](Kasse-und-TSE)).
+
+## Leistungsdatum und letzte Änderung
+
+Jede Rechnung muss das Datum der Lieferung oder Leistung nennen (§ 14 Abs. 4 Nr. 6 UStG). Ein Beleg hat dafür drei getrennte Daten:
+
+| Feld im Beleg | Bedeutung | Vorlagenfeld |
+|---|---|---|
+| **Belegdatum** | Datum der Rechnung (des Angebots …) | `item.dateadded` |
+| **Leistungsdatum** | Datum der Lieferung oder Leistung, änderbar. Leer: das Belegdatum (wird beim Speichern eingetragen). Bleibt beim Öffnen unverändert. In der E-Rechnung BT-72. | `item.servicedate` (bzw. `item.datetodo`) |
+| **Zuletzt geändert** | wann der Beleg zuletzt gespeichert wurde; wird automatisch gesetzt, nicht änderbar | `item.datelastupdated` |
+
+Die Demo-Vorlagen für Rechnung, Gutschrift, Abschlags- und Anzahlungsrechnung (auch die Kleinunternehmer-Rechnung) zeigen „Leistungsdatum“ unter „Datum“. Unveränderte Demo-Vorlagen älterer Versionen werden beim Anmelden ersetzt; geänderte Vorlagen bleiben, dort `<item.servicedate>` selbst einfügen.
 
 ## MwSt. je Steuersatz (§ 14 Abs. 4 Nr. 8 UStG)
 

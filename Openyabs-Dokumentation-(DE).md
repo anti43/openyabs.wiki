@@ -25,6 +25,8 @@ Themen
 
 - [Datenbank: H2, Derby, Verbindungen und Sicherung](Datenbank)
 - [E-Rechnung: XRechnung und ZUGFeRD](E-Rechnung)
+- [Kleinunternehmerregelung (§ 19 UStG)](Kleinunternehmer)
+- [Datenschutz (DSGVO) und Aufbewahrungspflichten](Datenschutz-DSGVO)
 - [Journal: EÜR, Übersicht und Export für den Steuerberater](Journal)
 - [SEPA-Lastschrift](SEPA-Lastschrift)
 - [Kontaktliste: Bearbeitungsmodus und Prüfung für E-Rechnungen](Kontaktliste)

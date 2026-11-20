@@ -24,7 +24,7 @@ beim **Einzel- und Serienversand per E-Mail** zu beachten ist.
   - Rechnungen an Privatpersonen (B2C),
   - Kleinbetragsrechnungen bis 250 € brutto,
   - Fahrausweise.
-- **Kleinunternehmer:** Kleinunternehmer (§ 19 UStG) müssen E-Rechnungen empfangen, aber keine ausstellen.
+- **Kleinunternehmer:** Kleinunternehmer (§ 19 UStG) müssen E-Rechnungen empfangen, aber keine ausstellen. Sie dürfen es aber; siehe [Kleinunternehmerregelung](Kleinunternehmer).
 - **Öffentliche Auftraggeber (B2G):** Sie verlangen schon länger XRechnungen und dafür eine **Leitweg-ID**. Sie nehmen Rechnungen meist über Portale (z.B. ZRE, OZG-RE) oder Peppol entgegen. Ob eine E-Mail an den Auftraggeber genügt, bitte dort erfragen.
 - **Maßgeblich und Aufbewahrung:** Rechtlich maßgeblich ist der **strukturierte Teil** (das XML). Bei ZUGFeRD müssen PDF und XML inhaltlich übereinstimmen. E-Rechnungen sind im Originalformat aufzubewahren (GoBD, derzeit 8 Jahre für Buchungsbelege).
 
@@ -50,13 +50,14 @@ Angebote, Aufträge, Lieferscheine usw. werden immer als PDF versendet.
 - **Verkäufer:** *Werkzeuge > Einstellungen > Firmeninformation*. Pflichtfelder für E-Rechnungen sind dort mit `*` markiert.
   - Firma oder Name, Straße, PLZ, Ort, Land
   - Telefon und E-Mail (Kontaktdaten des Verkäufers, BR-DE-5/6/7)
-  - **USt-IdNr.** mit Ländercode, z.B. `DE123456789`. Eine Steuernummer allein genügt **nicht** (BR-CO-26). Steht die USt-IdNr. versehentlich im Feld „Steuernummer“, wird sie trotzdem erkannt.
+  - **USt-IdNr.** mit Ländercode, z.B. `DE123456789`, **oder** – ohne USt-IdNr., z.B. als Kleinunternehmer – die **Steuernummer** (`schemeID="FC"`; sie dient dann auch als Verkäuferkennung BT-29, BR-CO-26). Steht die USt-IdNr. versehentlich im Feld „Steuernummer“, wird sie trotzdem erkannt.
   - **IBAN** (wird geprüft), BIC optional
 - **Bankkonto, auf das der Kunde zahlt:** Weitere Konten unter *Firmeninformation > Weitere Bankkonten…* (Bezeichnung, IBAN, BIC, Bank). Im Kontakt, Reiter „E-Rechnung“, Feld „Zahlung an Konto“, wird das Konto des Kunden gewählt; „Standard“ ist das Konto aus den Feldern IBAN/BIC der Firmeninformation. Dieses Konto steht in der E-Rechnung und in den Vorlagen (`item.paymentiban`, `item.paymentbic`, `item.paymentbank`, `item.paymentaccountname`).
 - **Skonto:**
   - **Einstellen:** beim Kontakt (Reiter „E-Rechnung“, Prozent und Tage), sonst der Standard aus der Firmeninformation („Skonto %“, „Skonto Tage“).
   - **In der E-Rechnung:** in der von XRechnung verlangten Form `#SKONTO#TAGE=10#PROZENT=2.00#` in den Zahlungsbedingungen (geprüft mit dem offiziellen Validator).
   - **In Vorlagen:** `item.skontopercent`, `item.skontodays`, `item.skontodate`, `item.skontoamount` (Skontobetrag vom Brutto) und `item.skontopayamount` (Zahlbetrag mit Skonto). Ohne Skonto bleiben diese Felder leer.
+- **Leistungsdatum (BT-72):** das Feld „Leistungsdatum“ der Rechnung; ist es leer, das Rechnungsdatum. Siehe [Vorlagen](Vorlagen#leistungsdatum-und-letzte-änderung).
 - **Käufer:** Rechnungsadresse des Kontakts (Firma/Name, Straße, PLZ, Ort, Land) und die **E-Mail-Adresse des Kontakts**, die in der E-Rechnung Pflicht ist (PEPPOL-EN16931-R010).
   - **USt-IdNr. des Kunden** (Feld „UST-ID“): nur eine gültige USt-IdNr. wird übernommen. Eine Steuernummer ist für den Käufer in EN 16931 nicht vorgesehen und wird weggelassen. YaBS weist darauf hin.
   - **Leitweg-ID / Käuferreferenz** (Reiter „E-Rechnung“ beim Kontakt): Pflicht für öffentliche Auftraggeber. Ist sie leer, wird die Kundennummer verwendet (sonst die Rechnungsnummer).
@@ -141,7 +142,7 @@ Im Journal Rechnungen markieren und per E-Mail versenden:
   - Das **Protokoll am Ende** (Fenster „Fertig“) listet jede übersprungene Rechnung mit Rechnungsnummer, Format und Grund.
   - Danach die Daten korrigieren und nur diese Rechnungen erneut senden.
 - **Häufige Gründe, wenn viele Rechnungen übersprungen werden:**
-  - eine fehlende USt-IdNr. in der Firmeninformation (betrifft *alle* E-Rechnungen),
+  - eine fehlende USt-IdNr. bzw. Steuernummer in der Firmeninformation (betrifft *alle* E-Rechnungen),
   - fehlende E-Mail-Adressen oder Adressen bei einzelnen Kunden.
 - **Dauer:**
   - Die Prüfung mit dem offiziellen Validator dauert pro E-Rechnung etwa 1–3 Sekunden.
@@ -193,7 +194,7 @@ E-Rechnung (XML bzw. ZUGFeRD) das maßgebliche Dokument.
 
 1. **Firmeninformation vervollständigen:**
    - alle `*`-Felder,
-   - USt-IdNr. mit `DE`,
+   - USt-IdNr. mit `DE` (ohne USt-IdNr.: die Steuernummer),
    - gültige IBAN,
    - Bcc an ein Archivpostfach für die Aufbewahrung (Benutzereinstellungen, Bereich E-Mail).
 

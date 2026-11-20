@@ -30,7 +30,7 @@ Unter **Einstellungen › Plugins › Vereinsverwaltung (e.V.)** (je Datenbank g
 - **SEPA Gläubiger-ID**, **Zuständiges Finanzamt**, **Steuernummer des Vereins**.
 - **Art des Bescheids (§ 63 Abs. 5 AO):** *Freistellungsbescheid / KSt-Anlage (5 Jahre)* oder *Feststellungsbescheid nach § 60a AO (3 Jahre)*, **Bescheiddatum (`TT.MM.JJJJ`)**, **Veranlagungszeitraum**, **Begünstigter Zweck laut Satzung (§ 52 AO)**.
 - **Mitgliedsbeiträge sind steuerlich abzugsfähig** (Standard: aus, da Sport-/Freizeitvereine nach § 10b Abs. 1 S. 8 EStG ausgeschlossen sind).
-- **Kleinunternehmerregelung aktiv (§ 19 UStG):** berücksichtigt die seit 01.01.2025 geltenden Grenzen (`25.000 EUR` Vorjahr / `100.000 EUR` laufendes Jahr).
+- **Kleinunternehmerregelung aktiv (§ 19 UStG):** dieselbe Einstellung wie in der Firmeninformation (Rechnungshinweis, E-Rechnung, Warnung bei den Grenzen `25.000 EUR` Vorjahr / `100.000 EUR` laufendes Jahr); siehe [Kleinunternehmerregelung](Kleinunternehmer).
 - **Vereinsrechnungen & Zuwendungsbestätigungen beim Speichern prüfen** (nicht-blockierender Hinweisdialog).
 
 ## Befehle im Menü *Plugins*

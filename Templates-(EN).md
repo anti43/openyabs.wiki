@@ -1,6 +1,7 @@
 # Templates: demo templates and all fields (EN)
 
 - New installations import **18 demo templates** (one per template type, named "Demo - <type>") with a dummy logo, assigned to the administrator for all groups. The demo invoice ("Demo - Rechnung", with logo placeholder and the [QR code](QR-code-(EN)) `QRCode.img`) is the administrator's invoice template; users without an invoice template get it at their first login.
+- **Small business:** there is also "Demo - Rechnung Kleinunternehmer": no VAT column or VAT table, with the note `<companyinfo.smallbusinessnote>` (§ 19 UStG) and the QR code. If "small business" is chosen at the first start (the default), it is the assigned invoice template and the regular demo invoice is imported but not assigned – otherwise the other way round. See [Small business VAT exemption](Small-business-VAT-exemption-(EN)).
 - Each demo template ends with a page **"Verfügbare Felder"** listing every field of its type with a ready-to-copy placeholder; delete the page in your own template.
 - Image fields: `QRCode.img` (GiroCode on invoices), `TSEQRCode.img` (TSE QR code on receipts).
 - Regenerate with `python3 tools/templates/gen.py .` (output `src/main/resources/extra/templates/demo-XX.odt` and the download copies in `tools/templates/`).
@@ -70,6 +71,7 @@ The current demo templates for download – e.g. for existing installations (the
 | Template | Type no. | Column format | VAT per rate | QR code | Download |
 |---|---|---|---|---|---|
 | Invoice | 0 | `1,2,4,5,7,6` | yes | yes | [Demo-00-Rechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-00-Rechnung.odt) |
+| Invoice small business (no VAT) | 0 | `1,2,4,5,6` | – | yes | [Demo-00-Rechnung-Kleinunternehmer.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-00-Rechnung-Kleinunternehmer.odt) |
 | Order | 1 | `1,2,4,5,7,6` | yes | – | [Demo-01-Auftrag.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-01-Auftrag.odt) |
 | Offer | 2 | `1,2,4,5,7,6` | yes | – | [Demo-02-Angebot.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-02-Angebot.odt) |
 | Delivery note | 3 | `1,2,4,5,7,6` | yes | – | [Demo-03-Lieferschein.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-03-Lieferschein.odt) |
@@ -90,6 +92,18 @@ The current demo templates for download – e.g. for existing installations (the
 | Receipt (cash register) | 0 | `2,4,7,9` | – | TSE | [Kassenbon.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Kassenbon.odt) |
 
 **To use one:** *Template manager › Import*, choose the file, enter the type as **kind** and the column format from the table as **format**, then assign it to the user (and group). "VAT per rate": a table with one row per tax rate below the totals. QR code: [EPC QR code](QR-code-(EN)) on invoices; on the receipt the TSE QR code (see [Cash register and TSE](Cash-register-and-TSE-(EN))).
+
+## Service date and last change
+
+Every invoice must state the date of the supply or service (§ 14 Abs. 4 Nr. 6 UStG). A document has three separate dates:
+
+| Field in the document | Meaning | Template field |
+|---|---|---|
+| **Document date** | the date of the invoice (offer, …) | `item.dateadded` |
+| **Service date** | date of the supply or service, editable. Empty: the document date (filled in when saved). Not changed when the document is opened. BT-72 in e-invoices. | `item.servicedate` (or `item.datetodo`) |
+| **Last changed** | when the document was saved last; set automatically, not editable | `item.datelastupdated` |
+
+The demo templates of invoice, credit note, part payment and deposit invoice (also the small business invoice) show "Leistungsdatum" below "Datum". Unchanged demo templates of older versions are replaced at login; changed templates stay – add `<item.servicedate>` there yourself.
 
 ## VAT per tax rate (§ 14 Abs. 4 Nr. 8 UStG)
 

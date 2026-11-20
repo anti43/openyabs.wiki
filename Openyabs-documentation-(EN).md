@@ -16,6 +16,8 @@ Topics
 - [Database: H2, Derby, connections and backup](Database-(EN))
 - E-invoicing (XRechnung / ZUGFeRD): German only – [E-Rechnung](E-Rechnung)
 - [Journal: EÜR, overview and export for the tax adviser](Journal-(EN))
+- [Small business VAT exemption (Kleinunternehmer)](Small-business-VAT-exemption-(EN))
+- [Data protection (GDPR) and retention duties](Data-protection-GDPR-(EN))
 - [SEPA direct debit](SEPA-direct-debit-(EN))
 - [Contact list: edit mode and e-invoice check](Contact-list-(EN))
 - [EPC QR code (GiroCode) on invoices](QR-code-(EN))
