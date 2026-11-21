@@ -28,6 +28,7 @@ Themen
 - [Kleinunternehmerregelung (§ 19 UStG)](Kleinunternehmer)
 - [Datenschutz (DSGVO) und Aufbewahrungspflichten](Datenschutz-DSGVO)
 - [Journal: EÜR, Übersicht und Export für den Steuerberater](Journal)
+- [Rechnung zurückziehen oder stornieren](Rechnung-stornieren)
 - [SEPA-Lastschrift](SEPA-Lastschrift)
 - [Kontaktliste: Bearbeitungsmodus und Prüfung für E-Rechnungen](Kontaktliste)
 - [EPC-QR-Code (GiroCode) auf Rechnungen](QR-Code)

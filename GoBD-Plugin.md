@@ -14,7 +14,7 @@ Das GoBD-Plugin (ID `groovy.gobd-compliance`, Version 2.0) ergänzt YaBS um tech
 * **Kein neuer Ausdruck festgeschriebener Belege:** Drucken, PDF, Vorschau und E-Rechnung öffnen bei festgeschriebenen Rechnungen die archivierte Datei, statt eine neue zu erzeugen.
 * **Stammdaten- und Positions-Snapshots** zum Zeitpunkt der Festschreibung.
 * **SHA-256-Hash-Ketten** über Festschreibungen, Einnahmen, Eingangsbelege und das Audit-Log: `SHA256(Datensatz ‖ "\n" ‖ vorheriger Hash)`, Startwert 64 Nullen. Der Datensatz enthält den SHA-256 der Archivdatei **und** die steuerrelevanten Daten (Nummer, Datum, Kontakt, Beträge, Steuer, Positionen); die Prüfung findet so auch Änderungen direkt in der Datenbank. Ältere Festschreibungen (vor Version 2 der Kette) bleiben mit `SHA256(Datei-Bytes ‖ vorheriger Hash)` prüfbar.
-* **Stornorechnungen statt Bearbeitung** – Nummer im eigenen Nummernformat *Stornorechnung* (siehe unten).
+* **Stornorechnungen statt Bearbeitung** – Nummer im eigenen Nummernformat *Stornorechnung* (siehe unten; Schritt für Schritt: [Rechnung stornieren](Rechnung-stornieren)).
 * **Eingangsbelege zu Ausgaben** und **E-Rechnungen als Einnahmen** (ZUGFeRD / XRechnung), byte-identisch archiviert mit `SHA256SUMS`.
 * **Prüferzugriff:** Z1-Prüferansicht in YaBS (nur lesend) und Z3-Export für IDEA (GDPdU).
 

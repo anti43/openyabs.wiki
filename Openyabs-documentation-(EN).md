@@ -16,6 +16,7 @@ Topics
 - [Database: H2, Derby, connections and backup](Database-(EN))
 - E-invoicing (XRechnung / ZUGFeRD): German only – [E-Rechnung](E-Rechnung)
 - [Journal: EÜR, overview and export for the tax adviser](Journal-(EN))
+- [Withdrawing or cancelling an invoice](Cancelling-an-invoice-(EN))
 - [Small business VAT exemption (Kleinunternehmer)](Small-business-VAT-exemption-(EN))
 - [Data protection (GDPR) and retention duties](Data-protection-GDPR-(EN))
 - [SEPA direct debit](SEPA-direct-debit-(EN))

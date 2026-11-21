@@ -14,7 +14,7 @@ The GoBD plugin (id `groovy.gobd-compliance`, version 2.0) adds technical safegu
 * **No new print of finalized documents:** print, PDF, preview and e-invoice open the archived file of a finalized invoice instead of creating a new one.
 * **Snapshots** of master data and positions at the time of finalizing.
 * **SHA-256 hash chains** over finalized documents, income, receipts and the audit log: `SHA256(record ‖ "\n" ‖ previous hash)`, starting with 64 zeros. The record holds the SHA-256 of the archived file **and** the tax relevant data (number, dates, contact, amounts, tax, positions), so the check also finds changes made directly in the database. Older locks (before version 2 of the chain) are still checked with `SHA256(file bytes ‖ previous hash)`.
-* **Cancellation invoices instead of editing** – numbered in a number format of their own, *Cancellation invoice* (see below).
+* **Cancellation invoices instead of editing** – numbered in a number format of their own, *Cancellation invoice* (see below; step by step: [Cancelling an invoice](Cancelling-an-invoice-(EN))).
 * **Receipts of expenses** and **e-invoices as income** (ZUGFeRD / XRechnung), archived byte-identical with `SHA256SUMS`.
 * **Auditor access:** the Z1 auditor view in YaBS (read only) and the Z3 export for IDEA (GDPdU).
 
