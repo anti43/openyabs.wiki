@@ -1,4 +1,4 @@
-*English: [GoBD plugin](GoBD-plugin-(EN))* · Hintergrund: [Ist YaBS GoBD-konforme Software?](Ist-Yabs-GoBD-konforme-Software%3F)
+*English: [GoBD plugin](GoBD-plugin-(EN))* · Hintergrund: [Ist YaBS GoBD-konforme Software?](Ist-Yabs-GoBD-konforme-Software)
 
 # GoBD-Konformitäts-Plugin
 

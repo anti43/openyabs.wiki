@@ -11,7 +11,7 @@
 - [Kleinunternehmer](Kleinunternehmer)
 - [Datenschutz (DSGVO)](Datenschutz-DSGVO)
 - [Journal](Journal)
-- [GoBD](Ist-Yabs-GoBD-konforme-Software%3F)
+- [GoBD](Ist-Yabs-GoBD-konforme-Software)
 - [SEPA-Lastschrift](SEPA-Lastschrift)
 - [Kontaktliste](Kontaktliste)
 - [QR-Code](QR-Code)
