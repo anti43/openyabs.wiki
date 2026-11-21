@@ -52,7 +52,7 @@ Die aktuellen Demo-Vorlagen zum Herunterladen – z. B. für bestehende Installa
 | Anzahlungsrechnung | 22 | `1,2,4,5,7,6` | ja | ja | [Demo-22-Anzahlungsrechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-22-Anzahlungsrechnung.odt) |
 | Kassenbon (Kasse) | 0 | `2,4,7,9` | – | TSE | [Kassenbon.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Kassenbon.odt) |
 
-**Einbinden:** *Vorlagen-Manager › Importieren*, die Datei wählen, als **Art** den Typ und als **Format** das Spaltenformat aus der Tabelle eintragen, dann dem Benutzer (und der Gruppe) zuweisen. „MwSt. je Satz“: Tabelle mit einer Zeile je Steuersatz unter den Summen (siehe unten). QR-Code: [EPC-QR-Code](QR-Code) bei Rechnungen; beim Kassenbon der QR-Code der TSE (siehe [Kasse und TSE](Kasse-und-TSE)).
+**Einbinden:** *Vorlagen-Manager › Importieren*, die Datei wählen, als **Art** den Typ und als **Format** das Spaltenformat aus der Tabelle eintragen, dann dem Benutzer (und der Gruppe) zuweisen. „MwSt. je Satz“: Tabelle mit einer Zeile je Steuersatz unter den Summen (siehe unten). QR-Code: [EPC-QR-Code](QR-Code) bei Rechnungen; beim Kassenbon der QR-Code der TSE (siehe [Kasse und TSE](Kasse-und-TSE)). Alle Demo-Vorlagen außer dem Journal enthalten zudem rechts neben der Überschrift den **Code-39-Barcode** (`Barcode.img`) der jeweiligen Dokument- bzw. Datensatznummer (`cnumber`).
 
 ## Leistungsdatum und letzte Änderung
 
@@ -153,10 +153,13 @@ In der Vorlage: `<item.property.gruss>`.
 
 | Bildname | Inhalt |
 |---|---|
+| `Barcode.img` (oder `Code39.img`) | Code-39-Barcode der Dokument- bzw. Datensatznummer (`cnumber`, z. B. `item.cnumber`, `contact.cnumber`, `product.cnumber`, `reminder.item.cnumber`) mit Klartextzeile darunter |
 | `QRCode.img` | EPC-QR-Code (GiroCode) auf Rechnungen – siehe [QR-Code](QR-Code) |
 | `TSEQRCode.img` | QR-Code der TSE-Daten auf dem Kassenbon – siehe [Kasse und TSE](Kasse-und-TSE) |
 
-Den Namen vergibt man in LibreOffice unter *Bild › Eigenschaften › Optionen › Name*. Ohne Daten wird das Bild entfernt.
+Den Namen vergibt man in LibreOffice unter *Bild › Eigenschaften › Optionen › Name* (die im Dokument eingestellte Rahmengröße bleibt erhalten, z. B. `5,0 × 1,0 cm` für den Barcode). Ohne Daten – oder wenn die Nummer nicht in Code 39 darstellbar ist – wird das Bild entfernt.
+
+**Code-39-Hinweise:** Unterstützt werden `0–9`, `A–Z`, `-`, `.`, Leerzeichen, `$`, `/`, `+`, `%` bis 80 Zeichen; Kleinbuchstaben werden automatisch in Großbuchstaben umgewandelt, Start-/Stoppzeichen (`*`) ergänzt YaBS automatisch. Alle Demo-Vorlagen (außer dem Journal) enthalten `Barcode.img` bereits rechts neben der Überschrift.
 
 ## Demo-Vorlagen neu erzeugen
 
@@ -166,4 +169,4 @@ Die Vorlagen werden aus der deutschen Standardvorlage `src/main/resources/extra/
 python3 tools/templates/gen.py .
 ```
 
-Ergebnis: `src/main/resources/extra/templates/demo-XX.odt` (XX = Typ-Nr.) und die Kopien zum Herunterladen in `tools/templates/` (siehe oben). Logo: `tools/templates/logo.png`. Danach neu bauen; bestehende Installationen importieren die Vorlagen nicht automatisch (Vorlagen-Manager › Importieren).
+Ergebnis: `src/main/resources/extra/templates/demo-XX.odt` (XX = Typ-Nr.) und die Kopien zum Herunterladen in `tools/templates/` (siehe oben). Logo: `tools/templates/logo.png`, Barcode-Platzhalter: `tools/templates/barcode.png`. Danach neu bauen; bestehende Installationen importieren die Vorlagen nicht automatisch (Vorlagen-Manager › Importieren).

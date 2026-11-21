@@ -3,7 +3,7 @@
 - New installations import **18 demo templates** (one per template type, named "Demo - <type>") with a dummy logo, assigned to the administrator for all groups. The demo invoice ("Demo - Rechnung", with logo placeholder and the [QR code](QR-code-(EN)) `QRCode.img`) is the administrator's invoice template; users without an invoice template get it at their first login.
 - **Small business:** there is also "Demo - Rechnung Kleinunternehmer": no VAT column or VAT table, with the note `<companyinfo.smallbusinessnote>` (§ 19 UStG) and the QR code. If "small business" is chosen at the first start (the default), it is the assigned invoice template and the regular demo invoice is imported but not assigned – otherwise the other way round. See [Small business VAT exemption](Small-business-VAT-exemption-(EN)).
 - Each demo template ends with a page **"Verfügbare Felder"** listing every field of its type with a ready-to-copy placeholder; delete the page in your own template.
-- Image fields: `QRCode.img` (GiroCode on invoices), `TSEQRCode.img` (TSE QR code on receipts).
+- Image fields: `Barcode.img` / `Code39.img` (Code 39 barcode of the document/record `cnumber`, included in all demo templates except the journal), `QRCode.img` (GiroCode on invoices), `TSEQRCode.img` (TSE QR code on receipts).
 - Regenerate with `python3 tools/templates/gen.py .` (output `src/main/resources/extra/templates/demo-XX.odt` and the download copies in `tools/templates/`).
 - Position tables are tables named `xtable1`; their columns follow the format of the template: 1 pos., 2 quantity, 3 unit, 4 text, 5 unit price net, 6 total net, 7 tax rate, 8 tax amount, 9 total gross, 10 link, 11 short name, 12 discount %, 13 total net after discount. The document templates use `1,2,4,5,7,6`: the **tax rate of each position** before the total.
 
@@ -91,7 +91,7 @@ The current demo templates for download – e.g. for existing installations (the
 | Deposit invoice | 22 | `1,2,4,5,7,6` | yes | yes | [Demo-22-Anzahlungsrechnung.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Demo-22-Anzahlungsrechnung.odt) |
 | Receipt (cash register) | 0 | `2,4,7,9` | – | TSE | [Kassenbon.odt](https://github.com/anti43/openyabs/raw/master/tools/templates/Kassenbon.odt) |
 
-**To use one:** *Template manager › Import*, choose the file, enter the type as **kind** and the column format from the table as **format**, then assign it to the user (and group). "VAT per rate": a table with one row per tax rate below the totals. QR code: [EPC QR code](QR-code-(EN)) on invoices; on the receipt the TSE QR code (see [Cash register and TSE](Cash-register-and-TSE-(EN))).
+**To use one:** *Template manager › Import*, choose the file, enter the type as **kind** and the column format from the table as **format**, then assign it to the user (and group). "VAT per rate": a table with one row per tax rate below the totals. QR code: [EPC QR code](QR-code-(EN)) on invoices; on the receipt the TSE QR code (see [Cash register and TSE](Cash-register-and-TSE-(EN))). All demo templates except the journal also include the **Code 39 barcode** (`Barcode.img`) of the document/record number (`cnumber`) next to the heading.
 
 ## Service date and last change
 
@@ -130,6 +130,18 @@ If an invoice has positions with different tax rates (e.g. 19 % and 7 %), the ne
 **Fixed fields** (for templates with a fixed layout): `item.vatgroup1.rate`, `item.vatgroup1.netf`, `item.vatgroup1.vatf`, `item.vatgroup1.grossf` … and `item.vatgroup2.*`, `item.vatgroup3.*` (same names as above), plus `item.vatgroupcount` (number of rates) and `item.hasmultipletaxrates` (`true` / `false`).
 
 **Older templates** keep working: `item.tax` (the rate; with several rates the lowest one), `item.taxgroup1`, `item.taxgroupvalue1` … and `item.taxgroups` (text with all rates) stay as they were. Templates already imported, and their column format, are not changed; import the new demo templates in the template manager.
+
+## Images in templates
+
+| Image name | Content |
+|---|---|
+| `Barcode.img` (or `Code39.img`) | Code 39 barcode of the document/record number (`cnumber`, e.g. `item.cnumber`, `contact.cnumber`, `product.cnumber`, `reminder.item.cnumber`) with human-readable text below |
+| `QRCode.img` | EPC QR code (GiroCode) on invoices – see [QR code](QR-code-(EN)) |
+| `TSEQRCode.img` | TSE QR code on receipts – see [Cash register and TSE](Cash-register-and-TSE-(EN)) |
+
+Set the name in LibreOffice under *Image › Properties › Options › Name* (the frame size set in the template is preserved, e.g. `5.0 × 1.0 cm` for the barcode). If there is no data – or if `cnumber` contains characters outside Code 39 – the placeholder image is removed automatically.
+
+**Code 39 notes:** supports `0–9`, `A–Z`, `-`, `.`, space, `$`, `/`, `+`, `%` up to 80 characters; lowercase letters are converted to uppercase and start/stop delimiters (`*`) are added automatically. All demo templates except the journal already include `Barcode.img` on the heading row.
 
 ---
 
