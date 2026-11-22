@@ -17,10 +17,10 @@ OpenYaBS keeps country-specific and industry-specific requirements strictly outs
 ## Installing a Plugin
 
 1. Open OpenYaBS and go to **Settings › Plugins**.
-2. Click **Import plugin** and choose the `.jar` or `.groovy` file.
+2. Click **Import Java plugin…** (for `.jar`) or **Import Groovy plugin…** (for `.groovy`), or drag and drop the file directly onto the page.
 3. The plugin starts immediately and registers its commands under the **Plugins** menu and any settings page under **Settings › Plugins**.
 
 ## Building Your Own Plugins & Scripts
 
-- [Writing plugins (Java and Groovy)](Writing-plugins-(EN)) – `ExtensionContext` hooks including `addTemplateFields` and the plugin i18n API (`addTranslationBundle` / `tr`)
+- [Writing plugins (Java and Groovy)](Writing-plugins-(EN)) – complete `ExtensionContext` API reference, Groovy vs. Java comparison, practical examples, unit testing, and starter prompts for AI coding agents
 - [Scripts (Script manager)](Scripts-(EN))
