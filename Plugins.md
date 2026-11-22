@@ -10,6 +10,7 @@ OpenYaBS hält länderspezifische und branchenspezifische Anforderungen bewusst 
 | --- | --- | --- |
 | [DATEV-Export](DATEV-Export) | `datev.jar` | DATEV-Buchungsstapel (EXTF 700, Version 13, CSV) für SKR03/SKR04 inkl. Steuerberater-ZIP |
 | [GoBD-Plugin](GoBD-Plugin) | `gobd-compliance.jar` | GoBD-Festschreibung, Prüfprotokoll und Nachvollziehbarkeit (siehe auch [Ist YaBS GoBD-konform?](Ist-Yabs-GoBD-konforme-Software)) |
+| [Handwerker-Plugin](Handwerker-Plugin) | `handwerk.jar` | Baustellen, § 35a/§ 14b/§ 13b/§ 48b-Compliance, VOB/B & BGB, GAEB DA XML / GAEB 90 / CSV-LV, DATANORM 4/5, Aufmaß und Regieberichte |
 | [Heilpraktiker-Plugin](Heilpraktiker-Plugin) | `heilpraktiker.jar` | Offizieller GebüH-85/2002-Katalog (144 Ziffern), ICD-10-GM, PKV/Beihilfe-Prüfung, § 4 Nr. 14 UStG und Rechnungsvorlage |
 | [Kfz-Werkstatt-Plugin](Kfz-Werkstatt-Plugin) | `workshop.jar` | Fahrzeugverwaltung, Werkstattaufträge, Arbeitswerte (AW), Reifeneinlagerung (§ 688 BGB), HU/AU-Termine und DE/EN-Vorlagen |
 | [Vereinsverwaltung-Plugin (e.V.)](Vereinsverwaltung-Plugin) | `verein.jar` | Mitgliederverwaltung, jährlicher SEPA-Beitragslauf, BMF-Zuwendungsbestätigungen (§ 10b EStG) und 4-Sphären-Auswertung (Stand 2026) |

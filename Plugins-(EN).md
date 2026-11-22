@@ -13,6 +13,7 @@ OpenYaBS keeps country-specific and industry-specific requirements strictly outs
 | [DATEV export](DATEV-export-(EN)) | `datev.jar` | German DATEV Buchungsstapel (EXTF 700, v13, CSV) for SKR03/SKR04 and tax-adviser ZIP integration |
 | [GoBD plugin](GoBD-plugin-(EN)) | `gobd-compliance.jar` | German GoBD immutability, audit trail, and compliance checks |
 | [Heilpraktiker plugin](Heilpraktiker-plugin-(EN)) | `heilpraktiker.jar` | German GebüH 85/2002 catalog (144 codes), ICD-10-GM, PKV/Beihilfe validation, § 4 Nr. 14 UStG, and `.fodt` template |
+| [Skilled trades plugin](Skilled-trades-plugin-(EN)) | `handwerk.jar` | Construction sites, § 35a/§ 14b/§ 13b/§ 48b compliance, VOB/B & BGB retention/warranty, GAEB DA XML / GAEB 90 / CSV BoQs, DATANORM 4/5, site measurements, and time sheets |
 
 ## Installing a Plugin
 

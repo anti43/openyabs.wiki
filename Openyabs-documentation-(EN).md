@@ -36,5 +36,6 @@ Scripts and plugins
   - [DATEV export (Buchungsstapel, EXTF)](DATEV-export-(EN))
   - [GoBD plugin](GoBD-plugin-(EN))
   - [Heilpraktiker plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-plugin-(EN))
+  - [Skilled trades plugin (sites, § 35a/§ 13b/§ 48b, VOB/B, GAEB, DATANORM)](Skilled-trades-plugin-(EN))
 - [Writing plugins (Groovy and Java)](Writing-plugins-(EN))
 - [Scripts (Script manager)](Scripts-(EN))

@@ -27,6 +27,7 @@
 - [Plugins (Übersicht)](Plugins)
 - [DATEV-Export](DATEV-Export)
 - [GoBD-Plugin](GoBD-Plugin)
+- [Handwerker-Plugin](Handwerker-Plugin)
 - [Heilpraktiker-Plugin](Heilpraktiker-Plugin)
 - [Kfz-Werkstatt-Plugin](Kfz-Werkstatt-Plugin)
 - [Vereinsverwaltung-Plugin](Vereinsverwaltung-Plugin)
@@ -57,4 +58,5 @@
 - [DATEV export](DATEV-export-(EN))
 - [GoBD plugin](GoBD-plugin-(EN))
 - [Heilpraktiker plugin](Heilpraktiker-plugin-(EN))
+- [Skilled trades plugin](Skilled-trades-plugin-(EN))
 - [Writing plugins](Writing-plugins-(EN))

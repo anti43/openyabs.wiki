@@ -48,6 +48,7 @@ Skripte und Plugins
 - [Plugins (Übersicht)](Plugins)
   - [DATEV-Export (Buchungsstapel, EXTF)](DATEV-Export)
   - [GoBD-Plugin](GoBD-Plugin)
+  - [Handwerker-Plugin (Baustellen, § 35a/§ 13b/§ 48b, VOB/B, GAEB, DATANORM)](Handwerker-Plugin)
   - [Heilpraktiker-Plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-Plugin)
   - [Kfz-Werkstatt-Plugin (Fahrzeuge, AW, Reifeneinlagerung)](Kfz-Werkstatt-Plugin)
   - [Vereinsverwaltung-Plugin (e.V., SEPA, Spenden, 4 Sphären)](Vereinsverwaltung-Plugin)
