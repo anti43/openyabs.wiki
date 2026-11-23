@@ -107,6 +107,19 @@ The demo templates of invoice, credit note, part payment and deposit invoice (al
 
 **Credit note / invoice correction:** `<item.correctedinvoice>` is the reference to the corrected invoice ("Invoice R-0042 of 04.11.2026", empty without one), separately `<item.correctedinvoicenumber>` and `<item.correctedinvoicedate>`. The demo credit note has the heading "Rechnungskorrektur" (in German VAT law a "Gutschrift" is a self-billed invoice, § 14 Abs. 2 Satz 2 UStG) and shows "Zu Rechnung" below the service date. Unchanged demo templates of older versions are replaced at login; changed templates stay – add `<item.servicedate>` there yourself.
 
+## Peppol-ID and EORI number
+
+For e-invoices (EN 16931 `BT-34` / `BT-49`) and EU customs clearance, the Peppol-ID and EORI number of your company and the contact are available as template fields:
+
+| Field | Meaning | Where to enter |
+|---|---|---|
+| `<companyinfo.peppolid>` | Seller Peppol-ID (`BT-34`, format `<EAS-scheme>:<id>`, validated against CEF EAS `BR-CL-25`) | *Company Info › E-Invoice* (`companyinfo.peppolid`) |
+| `<companyinfo.eori>` | Seller EORI number (Union Customs Code Annex 12-01 `a2 + an..15`, e.g. `DE123456789012345`) | *Company Info › Tax* next to VAT ID (`companyinfo.eori`) |
+| `<item.contact.peppolid>` / `<contact.peppolid>` | Buyer Peppol-ID (`BT-49`, in documents / contact sheet) | Contact › *E-Invoice* tab / *Payment* card (property `peppol-id`, with optional per-invoice `peppol-id` override) |
+| `<item.contact.eori>` / `<contact.eori>` | Buyer EORI number (in documents / contact sheet) | Contact › *EORI number* next to VAT ID (property `eori`) |
+
+The default and demo invoice templates display the company EORI (`Tabelle2`) and customer EORI (`Tabelle4`). In XRechnung XML and ZUGFeRD PDF, Peppol-IDs are written to `<ram:URIUniversalCommunication><ram:URIID schemeID="...">` (falling back to `schemeID="EM"` + email when empty, while preserving the contact email in `DefinedTradeContact`), and EORI numbers are emitted as EN 16931 customs notes (`BG-1` / `BT-21 = CUS`, `BT-22`).
+
 ## VAT per tax rate (§ 14 Abs. 4 Nr. 8 UStG)
 
 If an invoice has positions with different tax rates (e.g. 19 % and 7 %), the net and the tax amount must be stated **per rate**. YaBS calculates the tax per rate on the sum of the net amounts and rounds once – exactly like the e-invoice (ZUGFeRD / XRechnung, `ApplicableTradeTax`), so the PDF and the XML match to the cent. The document demo templates show this table below the totals.

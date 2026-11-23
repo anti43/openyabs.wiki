@@ -68,6 +68,19 @@ Die Demo-Vorlagen für Rechnung, Gutschrift, Abschlags- und Anzahlungsrechnung (
 
 **Gutschrift / Rechnungskorrektur:** `<item.correctedinvoice>` ist der Bezug auf die korrigierte Rechnung („Rechnung Nr. R-0042 vom 04.11.2026“, leer ohne Bezug), einzeln `<item.correctedinvoicenumber>` und `<item.correctedinvoicedate>`. Die Demo-Gutschrift trägt die Überschrift „Rechnungskorrektur“ (eine „Gutschrift“ im Sinne des UStG ist die Abrechnung durch den Leistungsempfänger, § 14 Abs. 2 Satz 2 UStG) und zeigt „Zu Rechnung“ unter dem Leistungsdatum. Unveränderte Demo-Vorlagen älterer Versionen werden beim Anmelden ersetzt; geänderte Vorlagen bleiben, dort `<item.servicedate>` selbst einfügen.
 
+## Peppol-ID und EORI-Nummer
+
+Für E-Rechnungen (EN 16931 `BT-34` / `BT-49`) und die Zollabwicklung mit Drittländern stehen die Peppol-ID und die EORI-Nummer der eigenen Firma sowie des Kontakts auch als feste Vorlagenfelder zur Verfügung:
+
+| Feld | Bedeutung | Wo einzutragen |
+|---|---|---|
+| `<companyinfo.peppolid>` | Peppol-ID des Verkäufers (`BT-34`, Format `<EAS>:<Kennung>`) | *Firmeninformation › E-Rechnung* (`companyinfo.peppolid`) |
+| `<companyinfo.eori>` | EORI-Nummer des Verkäufers (Format `a2 + an..15`, z. B. `DE123456789012345`) | *Firmeninformation › Steuern* (`companyinfo.eori`) |
+| `<item.contact.peppolid>` / `<contact.peppolid>` | Peppol-ID des Käufers (`BT-49`, in Belegen bzw. im Kontaktdatenblatt) | Kontakt › Reiter *E-Rechnung* / Karte *Zahlung* (Eigenschaft `peppol-id`, optional am Beleg überschreibbar) |
+| `<item.contact.eori>` / `<contact.eori>` | EORI-Nummer des Kunden (in Belegen bzw. im Kontaktdatenblatt) | Kontakt › Feld *EORI-Nummer* neben der USt-IdNr. (Eigenschaft `eori`) |
+
+Die Standard- und Demo-Rechnungsvorlagen zeigen die EORI-Nummer der Firma (`Tabelle2`) und des Kunden (`Tabelle4`) automatisch an. In E-Rechnungen (XRechnung / ZUGFeRD) werden die Peppol-IDs als elektronische Adressen (`URIUniversalCommunication` mit `schemeID`) und vorhandene EORI-Nummern als EN-16931-Zollvermerk (`BG-1` / `BT-21 = CUS`) ausgegeben; siehe [E-Rechnung](E-Rechnung).
+
 ## MwSt. je Steuersatz (§ 14 Abs. 4 Nr. 8 UStG)
 
 Enthält eine Rechnung Positionen mit verschiedenen Steuersätzen (z. B. 19 % und 7 %), müssen Nettobetrag und Steuerbetrag **je Steuersatz** ausgewiesen werden. Die Steuer wird je Satz auf die Summe der Nettobeträge gerechnet und einmal gerundet – genau wie in der E-Rechnung (ZUGFeRD / XRechnung, `ApplicableTradeTax`), so stimmen PDF und XML auf den Cent überein.
