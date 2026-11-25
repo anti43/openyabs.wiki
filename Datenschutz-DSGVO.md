@@ -26,7 +26,7 @@ Kunden können verlangen, dass ihre Daten gelöscht werden (Art. 17 DSGVO) oder 
 **Mit aufzubewahrenden Belegen:** der Kontakt kann nicht gelöscht werden. Ein Dialog zeigt:
 
 - **Wird jetzt gelöscht:** Telefon, Fax, E-Mail, Website, Notizen, Bankverbindung, Gespräche, Dateien, Termine, Webshop-Verknüpfungen und eigene Felder des Kontakts, nicht angenommene Angebote und Rechnungsentwürfe.
-- **Bleibt unverändert und gesperrt:** Name, Kundennummer, Anschriften und USt-IdNr. sowie alle aufzubewahrenden Belege, jeweils mit dem Ende ihrer Frist. Erhalten bleiben auch die Angaben, die für den erneuten Druck der Belege gebraucht werden (Leitweg-ID, Peppol-ID, EORI-Nummer, Skonto, Zahlungskonto).
+- **Bleibt unverändert und gesperrt:** Name, Kundennummer, Anschriften und USt-IdNr. sowie alle aufzubewahrenden Belege, jeweils mit dem Ende ihrer Frist. Erhalten bleiben auch die Angaben, die für den erneuten Druck der Belege gebraucht werden (Leitweg-ID, Peppol-ID, EORI-Nummer, Incoterms, Währung, Skonto, Zahlungskonto).
 - **Offene Rechnungen** (ausgestellt, weder bezahlt noch storniert): erst die Zahlung buchen oder stornieren. Eine offene Forderung ist ein Grund, die Daten zu behalten (Art. 17 Abs. 3 lit. e). Bis dahin ist „Sperren“ nicht möglich.
 
 Schaltflächen:

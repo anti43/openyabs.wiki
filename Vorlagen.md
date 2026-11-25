@@ -79,7 +79,24 @@ Für E-Rechnungen (EN 16931 `BT-34` / `BT-49`) und die Zollabwicklung mit Drittl
 | `<item.contact.peppolid>` / `<contact.peppolid>` | Peppol-ID des Käufers (`BT-49`, in Belegen bzw. im Kontaktdatenblatt) | Kontakt › Reiter *E-Rechnung* / Karte *Zahlung* (Eigenschaft `peppol-id`, optional am Beleg überschreibbar) |
 | `<item.contact.eori>` / `<contact.eori>` | EORI-Nummer des Kunden (in Belegen bzw. im Kontaktdatenblatt) | Kontakt › Feld *EORI-Nummer* neben der USt-IdNr. (Eigenschaft `eori`) |
 
-Die Standard- und Demo-Rechnungsvorlagen zeigen die EORI-Nummer der Firma (`Tabelle2`) und des Kunden (`Tabelle4`) automatisch an. In E-Rechnungen (XRechnung / ZUGFeRD) werden die Peppol-IDs als elektronische Adressen (`URIUniversalCommunication` mit `schemeID`) und vorhandene EORI-Nummern als EN-16931-Zollvermerk (`BG-1` / `BT-21 = CUS`) ausgegeben; siehe [E-Rechnung](E-Rechnung).
+Die Standard- und Demo-Rechnungsvorlagen zeigen die EORI-Nummer der Firma (`Tabelle2`) sowie die Kunden-USt-IdNr. und EORI-Nummer (`<item.contact.taxnumber> <item.contact.eori>`, `Tabelle4`, Art. 226 Abs. 4 MwStSystRL / § 14a UStG) automatisch an. In E-Rechnungen (XRechnung / ZUGFeRD) werden die Peppol-IDs als elektronische Adressen (`URIUniversalCommunication` mit `schemeID`) und vorhandene EORI-Nummern als EN-16931-Zollvermerk (`BG-1` / `BT-21 = CUS`) ausgegeben; siehe [E-Rechnung](E-Rechnung).
+
+## Außenhandel, Zoll & Handelsrechnung
+
+Für den Export in Drittländer und die Zollabwicklung stehen zusätzliche Beleg- und Artikelfelder sowie eine zweisprachige Handelsrechnung (`Demo-00-Handelsrechnung-Export.odt` / `demo-00-commercial.odt`) zur Verfügung:
+
+| Feld | Bedeutung | Wo einzutragen |
+|---|---|---|
+| `<item.currency>` | ISO-4217-Währungscode (`BT-5`, z. B. `EUR`, `CHF`, `USD`) | Beleg-Eigenschaft `currency`, sonst Währungs-Auswahl am Kontakt (`bankcurrency`) oder Kontakt-Eigenschaft `currency`, Fallback `EUR` |
+| `<item.incoterms>` | Incoterms® + benannter Ort (z. B. `DAP Zürich`) | Eigenschaft `incoterms` am Beleg oder Kontakt |
+| `<item.netweight>` | Gesamt-Eigenmasse (kg); ohne Überschreibung automatisch aus den verknüpften Produktgewichten summiert | Beleg-Eigenschaft `netweight` (optional) |
+| `<item.grossweight>` | Gesamt-Rohmasse (kg) | Beleg-Eigenschaft `grossweight` |
+| `<item.packages>` | Anzahl / Art der Packstücke | Beleg-Eigenschaft `packages` |
+| `<product.hscode>` | Zolltarifnummer / HS-Code (`BT-158`, 4–11 Ziffern) | Produkt (moderne Ansicht › *Einordnung*) |
+| `<product.origincountry>` | Ursprungsland (`BT-159`, ISO-3166-Alpha-2) | Produkt (moderne Ansicht › *Einordnung*) |
+| `<product.netweight>` | Eigenmasse pro Einheit (kg) | Produkt (moderne Ansicht › *Einordnung*) |
+
+In der Positionstabelle (`xtable1`) stehen zusätzlich die Spalten **14** (*Zolltarifnr. (HS-Code)*), **15** (*Ursprungsland*) und **16** (*Eigenmasse (kg)* der Position = Stückgewicht × Menge) im Vorlagen-Manager zur Auswahl.
 
 ## MwSt. je Steuersatz (§ 14 Abs. 4 Nr. 8 UStG)
 

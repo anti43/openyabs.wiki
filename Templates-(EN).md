@@ -118,7 +118,24 @@ For e-invoices (EN 16931 `BT-34` / `BT-49`) and EU customs clearance, the Peppol
 | `<item.contact.peppolid>` / `<contact.peppolid>` | Buyer Peppol-ID (`BT-49`, in documents / contact sheet) | Contact › *E-Invoice* tab / *Payment* card (property `peppol-id`, with optional per-invoice `peppol-id` override) |
 | `<item.contact.eori>` / `<contact.eori>` | Buyer EORI number (in documents / contact sheet) | Contact › *EORI number* next to VAT ID (property `eori`) |
 
-The default and demo invoice templates display the company EORI (`Tabelle2`) and customer EORI (`Tabelle4`). In XRechnung XML and ZUGFeRD PDF, Peppol-IDs are written to `<ram:URIUniversalCommunication><ram:URIID schemeID="...">` (falling back to `schemeID="EM"` + email when empty, while preserving the contact email in `DefinedTradeContact`), and EORI numbers are emitted as EN 16931 customs notes (`BG-1` / `BT-21 = CUS`, `BT-22`).
+The default and demo invoice templates display the company EORI (`Tabelle2`) and customer VAT ID & EORI (`<item.contact.taxnumber> <item.contact.eori>`, `Tabelle4`, Art. 226(4) VAT Directive / § 14a UStG). In XRechnung XML and ZUGFeRD PDF, Peppol-IDs are written to `<ram:URIUniversalCommunication><ram:URIID schemeID="...">` (falling back to `schemeID="EM"` + email when empty, while preserving the contact email in `DefinedTradeContact`), and EORI numbers are emitted as EN 16931 customs notes (`BG-1` / `BT-21 = CUS`, `BT-22`).
+
+## Cross-border trade, customs & commercial invoice
+
+For extra-EU exports and customs clearance, additional invoice and product fields as well as a bilingual commercial invoice template (`Demo-00-Handelsrechnung-Export.odt` / `demo-00-commercial.odt`) are available:
+
+| Field | Meaning | Where to enter |
+|---|---|---|
+| `<item.currency>` | ISO 4217 currency code (`BT-5`, e.g. `EUR`, `CHF`, `USD`) | Invoice property `currency`, else contact currency dropdown (`bankcurrency`) or contact property `currency`, fallback `EUR` |
+| `<item.incoterms>` | Incoterms® + named place (e.g. `DAP Zürich`) | Property `incoterms` on invoice or contact |
+| `<item.netweight>` | Total net weight (kg); automatically summed from linked product weights if not overridden | Invoice property `netweight` (optional) |
+| `<item.grossweight>` | Total gross weight (kg) | Invoice property `grossweight` |
+| `<item.packages>` | Package count / description | Invoice property `packages` |
+| `<product.hscode>` | HS / CN tariff code (`BT-158`, 4–11 digits) | Product (modern view › *Classification*) |
+| `<product.origincountry>` | Country of origin (`BT-159`, ISO 3166 alpha-2) | Product (modern view › *Classification*) |
+| `<product.netweight>` | Net weight per unit (kg) | Product (modern view › *Classification*) |
+
+In the position table (`xtable1`), columns **14** (*HS / Tariff code*), **15** (*Country of origin*), and **16** (*Net weight (kg)* per line = unit weight × quantity) are available in the template manager.
 
 ## VAT per tax rate (§ 14 Abs. 4 Nr. 8 UStG)
 

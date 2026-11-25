@@ -52,7 +52,9 @@ The journal of a contact (*History*) has the outgoing documents of the contact o
   - `zusammenfassung.txt` – period, filters, EÜR totals, amounts by tax rate, open items, the e-invoice check and what is not included (German),
   - `belege/` – the archived receipts of expenses and income (original files, also received e-invoices),
   - `e-rechnungen/` – the XRechnung XML of the outgoing invoices to contacts with e-invoice (made from the current document data; the originals sent are in the archive, e.g. [GoBD plugin](GoBD-plugin-(EN))),
+  - `zm.csv` – automatically included when intra-EU supplies are present (EC Sales List, § 18a UStG),
   - `datev/` – when the [DATEV export plugin](DATEV-export-(EN)) is active, the DATEV posting batch (`EXTF_Buchungsstapel_….csv`).
+- **EC Sales List / Zusammenfassende Meldung (§ 18a UStG, CSV):** aggregates intra-community supplies of goods (VAT category `K` → indicator `L` / ELSTER `0`) and EU B2B reverse-charge services (category `AE` → indicator `S` / ELSTER `1`) grouped by customer EU VAT ID. Credit notes reduce the assessment base; amounts are also rounded down to whole euros (§ 18a Abs. 7 UStG, UTF-8 with BOM). Missing, invalid, or non-EU VAT IDs are reported as warnings.
 - **DATEV-Buchungsstapel (CSV):** when the [DATEV export plugin](DATEV-export-(EN)) is installed, direct EXTF export with pre-export validation.
 - **CSV file (Excel, semicolon)** and **HTML file:** the table as shown (sorted, searched, column order).
 - **Template (PDF/ODT):** the journal template ([Templates](Templates-(EN))); new fields `journal.profitgrosvalue`, `journal.openreceivables`, `journal.openpayables`.

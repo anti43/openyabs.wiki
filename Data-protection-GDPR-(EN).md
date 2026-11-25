@@ -26,7 +26,7 @@ Customers can ask for their data to be erased (Art. 17 GDPR) or for a copy (Art.
 **With documents to keep:** the contact can not be deleted. A dialog shows:
 
 - **Deleted now:** phone, fax, email, website, notes, bank details, conversations, files, appointments, web shop links and own fields of the contact, offers not accepted and draft invoices.
-- **Kept unchanged and blocked:** name, customer number, addresses and VAT ID, and all documents that must be kept, each with the end of its period. The data needed to print the documents again also stays (Leitweg-ID, Peppol-ID, EORI number, Skonto, payment account).
+- **Kept unchanged and blocked:** name, customer number, addresses and VAT ID, and all documents that must be kept, each with the end of its period. The data needed to print the documents again also stays (Leitweg-ID, Peppol-ID, EORI number, Incoterms, currency, Skonto, payment account).
 - **Open invoices** (issued, neither paid nor cancelled): book the payment or cancel them first. An open claim is a reason to keep the data (Art. 17 Abs. 3 lit. e). Until then, blocking is not possible.
 
 Buttons:

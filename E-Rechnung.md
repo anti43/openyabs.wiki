@@ -76,10 +76,14 @@ Angebote, Aufträge, Lieferscheine usw. werden immer als PDF versendet.
   Wer das Zahlungsziel als Text in Vorlagen pro Kundengruppe hinterlegt, trägt die Tage dort zusätzlich ein. So passen PDF-Text und E-Rechnung zusammen.
 
   Das Zahlungsziel des Kunden lässt sich auch im Reiter „E-Rechnung“ einstellen (dasselbe Feld wie „Zahlungsbedingung“). In Vorlagen stehen `item.paymentdays`, `item.paymentduedate` und `item.paymentterms` („Zahlbar bis 29.11.2026“ bzw. „Zahlbar sofort ohne Abzug“) zur Verfügung, damit Text und E-Rechnung automatisch übereinstimmen.
+- **Währung (`BT-5`, `<ram:InvoiceCurrencyCode>`):** wird in dieser Reihenfolge ermittelt: 1. Beleg-Eigenschaft `currency`, 2. Währung am Kontakt (`bankcurrency`, in der modernen Kontaktansicht als Auswahlliste mit 18 ISO-4217-Währungen), 3. Kontakt-Eigenschaft `currency`, sonst `EUR`. Vorlagenfeld: `<item.currency>`.
+- **Abweichende Lieferadresse (`BG-13`, `<ram:ShipToTradeParty>`):** hat der Kontakt eine Lieferadresse, die von der Rechnungsadresse abweicht, wird sie automatisch als Lieferanschrift in XRechnung und ZUGFeRD übernommen.
 - **Positionen:**
   - Textzeilen und Zeilen mit Menge 0 werden übersprungen.
   - Rabatte werden als Positionsnachlass übertragen.
   - Einheiten werden auf UN/ECE-Codes abgebildet: `Stk` → C62, `Std.` → HUR, `pauschal` → LS usw. Unbekannte Einheiten werden C62.
+  - **Zolldaten am Produkt (`BT-158` / `BT-159`):** Zolltarifnummer / HS-Code (`hscode`, 4–11 Ziffern) wird als `<ram:DesignatedProductClassification><ram:ClassCode listID="HS">` und das Ursprungsland (`origincountry`, ISO-3166-Alpha-2) als `<ram:OriginTradeCountry><ram:ID>` ausgegeben (Eingabe in der modernen Produktansicht unter *Einordnung*). Bei Auslandsrechnungen mit reinen Freitext-Positionen ohne verknüpftes Produkt erscheint beim Speichern ein Hinweis (nicht bei Reverse-Charge-Dienstleistungen `AE`).
+- **Zoll- und Ausfuhrangaben (`BT-21 = CUS`):** Incoterms® (Eigenschaft `incoterms` an Beleg oder Kontakt) sowie `netweight`, `grossweight` und `packages` am Beleg werden als EN-16931-Zollvermerke (`CUS`) in die E-Rechnung übernommen.
 - **0 % USt.:** Positionen ohne Umsatzsteuer erhalten die Kategorie „E“ (steuerbefreit) mit dem Befreiungsgrund aus der Benutzereigenschaft `companyinfo.taxexemptionreason`. Dafür gibt es in der Firmeninformation noch kein eigenes Feld. Ohne diese Eigenschaft lautet der Grund „Umsatzsteuerbefreit“. Für Kleinunternehmer kann hier z.B. „Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG“ eingetragen werden.
 
 ### Berechnung der Beträge
