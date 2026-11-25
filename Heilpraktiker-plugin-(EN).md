@@ -4,6 +4,8 @@ Deutsch: [Heilpraktiker-Plugin (DE)](Heilpraktiker-Plugin)
 
 The **Heilpraktiker plugin** (`heilpraktiker.jar`) adds support for German non-medical practitioners (*Heilpraktiker*) while keeping all country-specific and medical billing rules strictly outside OpenYaBS core.
 
+![Heilpraktiker & GebüH settings with § 1 HeilprG, § 4 Nr. 14 UStG, GebüH validation, and AES-256-GCM SOAP note encryption](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-heilpraktiker.png)
+
 ## Overview
 
 - **Official GebüH 85/2002 catalog:** All **144 official fee-schedule entries** across 27 groups (codes `1`–`39.13`; unassigned codes `12.3`, `12.6`, `39.3` are omitted) with official min/max fees and a one-click 0 % VAT service importer.

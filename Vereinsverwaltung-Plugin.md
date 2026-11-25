@@ -4,6 +4,8 @@ English: [Association plugin (EN)](Association-plugin-(EN)) · Übersicht: [Plug
 
 Das **Vereinsverwaltung-Plugin** (`verein.jar`) erweitert OpenYaBS für deutsche gemeinnützige Vereine (e.V.) um Mitgliederverwaltung, jährlichen SEPA-Beitragslauf, BMF-konforme Zuwendungsbestätigungen (§ 10b EStG / § 50 EStDV) und eine 4-Sphären-Auswertung – vollständig in **Deutsch und Englisch** über die Plugin-Übersetzungs-API (`ExtensionContext.tr`), ohne den OpenYaBS-Kern zu verändern.
 
+![4-Sphären-Auswertung des Vereinsverwaltung-Plugins mit steuerlichen Grenzen und CSV-Export](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-verein.png)
+
 ## Funktionen im Überblick
 
 - **Mitglieder- & SEPA-Daten am Kontakt:** Mitgliedsnummer, Status (`Aktiv`, `Jugend`, `Familie`, `Passiv (beitragsfrei)`, `Ehrenmitglied (beitragsfrei)`, `Ausgetreten`), Beitrags-Artikelnummer (z. B. `BEITRAG-AKTIV`), Eintritts- und Austrittsdatum, SEPA-Mandatsreferenz & Unterschriftsdatum sowie Notizen.

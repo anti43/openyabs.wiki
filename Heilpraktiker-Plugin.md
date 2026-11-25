@@ -4,6 +4,8 @@ English: [Heilpraktiker plugin (EN)](Heilpraktiker-plugin-(EN))
 
 Das **Heilpraktiker-Plugin** (`heilpraktiker.jar`) erweitert OpenYaBS um die für deutsche Heilpraktikerpraxen relevanten Funktionen – vollständig gekapselt als Plugin, ohne den OpenYaBS-Kern mit länderspezifischen oder medizinischen Regeln zu belasten.
 
+![Heilpraktiker- & GebüH-Einstellungen mit § 1 HeilprG, § 4 Nr. 14 UStG, GebüH-Prüfung und AES-256-GCM-Verschlüsselung für SOAP-Notizen](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-heilpraktiker.png)
+
 ## Funktionen im Überblick
 
 - **Offizieller GebüH-85/2002-Katalog:** Alle **144 offiziellen Ziffern** in 27 Leistungsgruppen (Ziffern `1`–`39.13`; die unbelegten Ziffern `12.3`, `12.6`, `39.3` sind nicht enthalten) mit Mindestsatz und Höchstsatz, per Ein-Klick-Import als steuerfreie Leistungen (`0 % USt`) anlegbar.

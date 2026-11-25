@@ -6,6 +6,8 @@
 
 Neue Installationen bringen **18 Demo-Vorlagen** mit – eine je Vorlagenart, mit Platzhalter-Logo („Ihr Logo – Musterfirma GmbH“). Sie werden beim Einrichten importiert und dem Administrator für **Alle Gruppen** zugewiesen; im Vorlagen-Manager heißen sie „Demo - <Art>“.
 
+![Vorlagen-Manager mit allen Demo-Vorlagen, direkter Bearbeitung in LibreOffice, Spaltenauswahl der Positionstabelle und Platzhalter-Übersicht](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/templates.png)
+
 | Art (Typ-Nr.) | Inhalt |
 |---|---|
 | Rechnung (0), Auftrag (1), Angebot (2), Lieferschein (3), Auftragsbestätigung (4), Vertrag (11), Serienbrief (13), Gutschrift (20), Abschlagsrechnung (21), Anzahlungsrechnung (22) | Beleg mit Positionstabelle und Summen; Felder `item.*`, `item.contact.*`, `companyinfo.*` |

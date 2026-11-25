@@ -4,6 +4,8 @@ Deutsch: [Journal](Journal)
 
 The journal (*Journal* in the toolbar) shows all documents, income, expenses and payments received of a period – for the German cash-basis profit statement (EÜR), the VAT return, as an overview and for handing over to the tax adviser. Every change of a filter reloads the journal (in the background); *Reload* reloads by hand, *Filters* hides the filters to give the table more room.
 
+![The redesigned Journal with separate income and expense filters, totals, VAT balance, breakdown by tax rate, and export](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/journal.png)
+
 ## Period and view
 
 - **Period:** from – to, or one click on *This month*, *Last month*, *This quarter*, *Last quarter*, *This year*, *Last year*.

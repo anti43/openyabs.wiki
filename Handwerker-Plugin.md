@@ -4,6 +4,8 @@ English: [Skilled Trades Plugin (EN)](Skilled-trades-plugin-(EN)) · Übersicht:
 
 Das **Handwerker-Plugin** (`handwerk.jar`) erweitert OpenYaBS um Baustellenverwaltung, deutsche und europäische Handwerks-Compliance (§ 35a EStG, § 14b UStG, § 13b UStG, § 48b EStG, VOB/B & BGB), ein formatneutrales Leistungsverzeichnis-Modul (GAEB DA XML, GAEB 90, CSV), DATANORM-4.0/5.0-Artikelimport, Aufmaß-Formelrechner, Regieberichte sowie 5 vorgefertigte `.fodt`-Dokumentvorlagen. Das Plugin passt sich automatisch an **Deutsch und Englisch** an (`ExtensionContext.tr`) und hält sämtliche Branchenlogik außerhalb des OpenYaBS-Kerns.
 
+![Handwerker-Übersicht mit aktiven Baustellen, Freistellungsbescheinigungen (§ 13b / § 48b), Gewährleistungen und Wartungsplan](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-handwerk.png)
+
 ## Funktionen
 
 - **Baustellenverwaltung (1:n pro Kontakt):** Projektnummer, Objektname, Baustellenadresse, Vertragsart (**BGB** oder **VOB/B**), Sicherheitseinbehalt (Prozentsatz & Brutto-/Netto-Basis), Abnahmedatum, automatische Gewährleistungsfrist (**4 Jahre** nach VOB/B § 13 Abs. 4 oder **5 Jahre** nach BGB § 634a), Wartungsintervall und Archivierungsstatus. Belege speichern einen unveränderlichen Adress-Snapshot.

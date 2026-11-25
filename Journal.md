@@ -4,6 +4,8 @@ English: [Journal (EN)](Journal-(EN))
 
 Das Journal (*Journal* in der Werkzeugleiste) zeigt alle Belege, Einnahmen, Ausgaben und Zahlungseingänge eines Zeitraums – für die Einnahmen-Überschuss-Rechnung (EÜR), die Umsatzsteuer-Voranmeldung, als Übersicht und für die Übergabe an den Steuerberater. Jede Änderung eines Filters lädt das Journal neu (im Hintergrund); *Aktualisieren* lädt es von Hand, *Filter* blendet die Filter aus, damit die Tabelle mehr Platz hat.
 
+![Das neu gestaltete Journal mit getrennten Filtern für Einnahmen und Ausgaben, Summen, USt-Saldo, Aufschlüsselung nach Steuersatz und Export](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/journal.png)
+
 ## Zeitraum und Ansicht
 
 - **Zeitraum:** von – bis, oder ein Klick auf *Dieser Monat*, *Vormonat*, *Dieses Quartal*, *Vorquartal*, *Dieses Jahr*, *Vorjahr*.

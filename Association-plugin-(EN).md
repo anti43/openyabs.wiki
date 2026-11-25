@@ -4,6 +4,8 @@ Deutsch: [Vereinsverwaltung-Plugin (DE)](Vereinsverwaltung-Plugin) · Overview: 
 
 The **Association (e.V.) plugin** (`verein.jar`) adds German non-profit association management to OpenYaBS — member tiers, annual SEPA dues batch runs, official BMF donation receipts (§ 10b EStG / § 50 EStDV), and 4-sphere tax reporting aligned with **2026 German non-profit tax law** (*Steueränderungsgesetz 2025*). It adapts automatically to **English and German** via `ExtensionContext.tr` with zero changes to OpenYaBS core.
 
+![Association 4-sphere tax summary with 2026 legal thresholds and CSV export](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-verein.png)
+
 ## Features
 
 - **Member & SEPA metadata on contacts:** Member number, status (`Active`, `Youth`, `Family`, `Passive (dues-exempt)`, `Honorary member`, `Exited`), dues tier SKU (e.g. `BEITRAG-AKTIV`), join/exit dates, SEPA mandate reference & signature date, and notes.

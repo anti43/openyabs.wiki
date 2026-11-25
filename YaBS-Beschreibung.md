@@ -8,7 +8,7 @@ Frei und Open Source (GPL v3) · Windows, Linux und macOS · Keine Cloud, kein A
 
 > **Umstieg von Fakturama 2?** Ihre Daten kommen mit wenigen Klicks mit: *Datei › Import › Fakturama 2*, die `Database.script` von Fakturama auswählen, fertig. Kontakte, Artikel, Rechnungen und alle anderen Belege, Ausgaben und Steuersätze werden mit Belegnummern und Datum übernommen – Fakturama selbst bleibt unverändert. [Mehr](#import-export-und-umstieg-von-anderer-software)
 
-![Ein Auftrag in YaBS: Kunde, Belegdaten und Termine in Kacheln, darunter die Positionen mit Netto, MwSt. und Gesamt](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/invoice.png)
+![Eine Rechnung in YaBS: Kunde, Belegdaten und Termine in Kacheln, darunter die Positionen mit E-Rechnung, Netto, MwSt. und Gesamt](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/invoice.png)
 
 ---
 

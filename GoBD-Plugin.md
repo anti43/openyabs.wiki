@@ -6,6 +6,8 @@ Das GoBD-Plugin (ID `groovy.gobd-compliance`, Version 2.0) ergänzt YaBS um tech
 
 > Ein Plugin allein macht die Buchführung nicht GoBD-konform: Dazu gehören auch Datensicherung, Zugriffsschutz und die betriebliche Verfahrensdokumentation (siehe [Organisatorische Hinweise](#organisatorische-hinweise)). Diese Seite ersetzt keine steuerliche oder rechtliche Beratung.
 
+![GoBD Z1-Prüferansicht mit 4 Reitern (Ausgangsrechnungen, ZUGFeRD-Einnahmen, Ausgaben und GoBD Audit-Protokoll)](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-gobd.png)
+
 ## Funktionen im Überblick
 
 * **Festschreibung beim Export:** Wird eine Rechnung, Gutschrift, Anzahlungs- oder Abschlagsrechnung als **PDF**, **ZUGFeRD** oder **XRechnung** erzeugt, schreibt das Plugin sie automatisch fest (abschaltbar). Aufträge, Angebote und Bestätigungen sind nie betroffen.

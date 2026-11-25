@@ -4,6 +4,8 @@ English: [Car repair shop plugin (EN)](Car-repair-shop-plugin-(EN)) · Übersich
 
 Das **Kfz-Werkstatt-Plugin** (`workshop.jar`) erweitert OpenYaBS um Fahrzeugverwaltung, Werkstattaufträge, Arbeitswerte (AW), Reifeneinlagerung, HU/AU-Erinnerungen und passende Dokumentvorlagen – vollständig in **Deutsch und Englisch** über die neue Plugin-Übersetzungs-API (`ExtensionContext.tr`), ohne den OpenYaBS-Kern mit branchenspezifischer Logik zu belasten.
 
+![Kfz-Werkstatt-Übersicht mit fälligen HU/AU-Terminen und Reifeneinlagerung](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-workshop.png)
+
 ## Funktionen im Überblick
 
 - **Fahrzeugverwaltung (1:n pro Kunde):** Mehrere Fahrzeuge je Kontakt mit Kennzeichen, FIN/VIN (17-stellig nach ISO 3779), Hersteller/Modell/Typ, optionaler HSN/TSN, Erstzulassung, aktuellem Kilometerstand inkl. Einheit (`km`/`mi`), nächstem HU/AU- bzw. MOT-Termin (Monat/Jahr oder taggenau), Reifengröße, Aktiv-/Archiv-Status (*verkauft/abgemeldet*) und Notizen.

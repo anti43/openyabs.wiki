@@ -1,5 +1,7 @@
 # Templates: demo templates and all fields (EN)
 
+![Template Manager with bundled demo templates, direct LibreOffice editing, position-table column picker, and placeholder browser](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/templates.png)
+
 - New installations import **18 demo templates** (one per template type, named "Demo - <type>") with a dummy logo, assigned to the administrator for all groups. The demo invoice ("Demo - Rechnung", with logo placeholder and the [QR code](QR-code-(EN)) `QRCode.img`) is the administrator's invoice template; users without an invoice template get it at their first login.
 - **Small business:** there is also "Demo - Rechnung Kleinunternehmer": no VAT column or VAT table, with the note `<companyinfo.smallbusinessnote>` (§ 19 UStG) and the QR code. If "small business" is chosen at the first start (the default), it is the assigned invoice template and the regular demo invoice is imported but not assigned – otherwise the other way round. See [Small business VAT exemption](Small-business-VAT-exemption-(EN)).
 - Each demo template ends with a page **"Verfügbare Felder"** listing every field of its type with a ready-to-copy placeholder; delete the page in your own template.

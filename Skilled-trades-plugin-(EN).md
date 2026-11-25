@@ -4,6 +4,8 @@ Deutsch: [Handwerker-Plugin (DE)](Handwerker-Plugin) · Overview: [Plugins (EN)]
 
 The **Skilled Trades and Construction plugin** (`handwerk.jar`) extends OpenYaBS with construction site management, German and European trades compliance (§ 35a EStG, § 14b UStG, § 13b UStG, § 48b EStG, VOB/B and BGB), a format-neutral Bill of Quantities (BoQ) engine (GAEB DA XML, GAEB 90, CSV), DATANORM 4.0/5.0 catalog import, a site measurement formula evaluator, time and material sheets, and 5 ready-to-use `.fodt` templates. It adapts automatically to **English and German** (`ExtensionContext.tr`) while keeping all industry logic strictly outside OpenYaBS core.
 
+![Skilled Trades overview showing active construction sites, tax certificates (§ 13b / § 48b), warranties & retentions, and maintenance schedule](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-handwerk.png)
+
 ## Features
 
 - **Construction Site Management (1-to-many per contact):** Project number, site name, site address, contract type (**BGB** or **VOB/B**), retention percentage and basis (`GROSS`/`NET`), acceptance date, automatic warranty calculation (**4 years** under VOB/B § 13 Abs. 4 or **5 years** under BGB § 634a), maintenance due date, and Active/Archived status. Documents capture an immutable site address snapshot.

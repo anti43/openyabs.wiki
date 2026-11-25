@@ -6,6 +6,8 @@ The GoBD plugin (id `groovy.gobd-compliance`, version 2.0) adds technical safegu
 
 > A plugin alone does not make bookkeeping GoBD compliant: backups, access control and the company's procedure documentation are needed too (see [Organisational notes](#organisational-notes)). This page is no tax or legal advice.
 
+![GoBD Z1 read-only auditor view with 4 tabs (outgoing invoices, ZUGFeRD income, expenses, and GoBD audit log)](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-gobd.png)
+
 ## Features
 
 * **Finalizing on export:** when an invoice, credit note, deposit or part payment invoice is created as **PDF**, **ZUGFeRD** or **XRechnung**, the plugin finalizes it (*festschreiben*, can be switched off). Orders, offers and confirmations are never affected.

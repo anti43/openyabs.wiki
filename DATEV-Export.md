@@ -4,6 +4,8 @@ English: [DATEV export (EN)](DATEV-export-(EN))
 
 Das **DATEV-Export-Plugin** (`datev.jar`) erzeugt aus dem [Journal](Journal) eine DATEV-Importdatei im Format **DATEV-Format Buchungsstapel (EXTF, Header-Version 700, Formatkategorie 21, Formatversion 13, CSV)** für den direkten Import in DATEV Kanzlei-Rechnungswesen oder DATEV Unternehmen online.
 
+![DATEV-Export-Einstellungen mit SKR03/SKR04, EU-/Export-Erlöskonten und Steuersatz-Zuordnung](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-datev.png)
+
 ## Installation
 
 1. `datev.jar` aus dem Ordner `plugins/` der OpenYaBS-Distribution (bzw. `openyabs-plugins-<version>.zip`) unter **Einstellungen › Plugins › Plugin importieren** einbinden.

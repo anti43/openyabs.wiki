@@ -4,6 +4,8 @@ Deutsch: [Kfz-Werkstatt-Plugin (DE)](Kfz-Werkstatt-Plugin) · Overview: [Plugins
 
 The **Car Repair Shop plugin** (`workshop.jar`) adds vehicle management, repair order/invoice integration, labor units (*AW*), tire storage, inspection reminders, and ready-to-use document templates to OpenYaBS. It adapts automatically to **English and German** via the core plugin i18n API (`ExtensionContext.tr`), keeping all automotive logic strictly outside OpenYaBS core.
 
+![Car Repair Shop overview showing upcoming HU/AU inspections and tire storage](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-workshop.png)
+
 ## Features
 
 - **Vehicle Management (1-to-many per contact):** License plate, 17-character ISO 3779 VIN (without enforcing the North American 9th-digit checksum so EU VINs validate cleanly), make/model/variant, optional regional ID (e.g. German HSN/TSN), first registration, current mileage with per-reading unit (`km`/`mi`), next mandatory inspection due (`YYYY-MM` for DE HU/AU or `YYYY-MM-DD` for UK MOT), tire size, Active/Archived status (*sold/deregistered*), and notes.

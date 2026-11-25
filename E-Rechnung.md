@@ -32,6 +32,8 @@ beim **Einzel- und Serienversand per E-Mail** zu beachten ist.
 
 ## 2. Was YaBS erstellt
 
+![Rechnungsansicht in YaBS mit Positionstabelle, exakter MwSt.-Berechnung und Schaltfläche E-Rechnung](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/invoice.png)
+
 | Format | Datei | Geeignet für |
 |---|---|---|
 | **ZUGFeRD** (Profil EN16931) | PDF/A-3 mit eingebettetem XML | Kunden, die ein lesbares PDF *und* eine E-Rechnung wollen. In der Regel die beste Wahl für B2B. |

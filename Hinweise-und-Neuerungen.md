@@ -28,9 +28,15 @@ Kontakt-, Produkt- und Belegansicht (Angebote, Aufträge, Rechnungen, Anzahlunge
 
 In der modernen Ansicht stehen die Einstellungen des Reiters *E-Rechnung* (Versand, Leitweg-ID, Konto, Zahlungsziel, Skonto) in der Karte **Zahlung**; Haupt- und weitere Adressen (Rechnungs-/Lieferadressen) sind in der Karte **Anschrift** zusammengefasst. In der Vorgangsliste zeigt die Spalte **Inhalt** die Positionen jedes Angebots, Auftrags, jeder Rechnung bzw. Tätigkeitsliste in einer Zeile; der Filter durchsucht sie mit.
 
+![Moderne Kontaktansicht mit Karten für Name, Anschrift inkl. Lieferadresse, Kommunikation und Vorgangsliste](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/contact.png)
+
 In der modernen Produktansicht stehen alle Daten ohne Reiter in Karten (Allgemein, Preise, Einordnung, Beschreibung, Hersteller und Lieferanten, Lager, Staffelpreise, Bild und Dateien). Einkaufspreis, Aufschlag %, Verkaufspreis und Bruttopreis rechnen sich beim Tippen gegenseitig aus.
 
 **Preis kalkulieren und runden (Karte Preise):** Verkaufspreis (netto) = EK × (1 + Aufschlag %), Bruttopreis = Verkaufspreis × MwSt. Mit **Bruttopreis runden** wird der Bruttopreis auf einen Preisschild-Preis gerundet – *volle Beträge (x,00)*, *x,99*, *x,95* oder *x,90* (zum nächstliegenden Preis) – und der Verkaufspreis netto daraus zurückgerechnet. Beispiel: EK 65,00 €, Aufschlag 119 %, 19 % MwSt.: brutto 169,40 € → gerundet 169,00 € bzw. 168,99 €. Der Bruttopreis lässt sich auch direkt eintippen; Verkaufspreis und Aufschlag passen sich an. Der Verkaufspreis wird mit bis zu 4 Nachkommastellen gespeichert (9,99 € / 1,19 = 8,395 €), damit auf der Rechnung wieder genau der Bruttopreis herauskommt. Die gewählte Rundung merkt sich YaBS pro Benutzer. Das Produktbild erscheint im Kopf. Unten stehen die Angebote, Aufträge, Rechnungen und Gutschriften mit diesem Produkt (Kontakt, Menge, Netto der Position, Positionstext) samt Summe.
+
+![Moderne Produktansicht mit Kalkulation, EAN/Referenz, Zolldaten und verknüpften Belegen](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/product.png)
+
+![Lagerverwaltung mit Barcode-Scanner, Datenimport, Zugang/Abgang und Inventur](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/stock.png)
 
 Alle Aktionen zum ganzen Datensatz stehen in einer Befehlsleiste oben (Speichern hervorgehoben, Löschen rechts abgesetzt, Seltenes unter *Mehr*). Tastenkürzel, solange der Fokus in der Ansicht ist:
 
