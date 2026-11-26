@@ -57,7 +57,7 @@ Im Journal eines Kontakts (*Verlauf*) gibt es nur die Ausgangsbelege des Kontakt
   - `zm.csv` – bei vorhandenen innergemeinschaftlichen Umsätzen automatisch die Zusammenfassende Meldung (§ 18a UStG),
   - `datev/` – bei aktivem [DATEV-Export-Plugin](DATEV-Export) zusätzlich der DATEV-Buchungsstapel (`EXTF_Buchungsstapel_….csv`).
 - **Zusammenfassende Meldung (ZM, § 18a UStG, CSV):** fasst innergemeinschaftliche Warenlieferungen (Steuerkategorie `K` → Kennzeichen `L` / ELSTER `0`) und innergemeinschaftliche B2B-Dienstleistungen mit Reverse Charge (Kategorie `AE` → Kennzeichen `S` / ELSTER `1`) je USt-IdNr. des Kunden zusammen. Gutschriften mindern die Bemessungsgrundlage; Beträge werden zusätzlich auf volle Euro abgerundet (§ 18a Abs. 7 UStG, UTF-8 mit BOM). Fehlende, ungültige oder Nicht-EU-USt-IdNr. werden als Hinweis gemeldet.
-- **DATEV-Buchungsstapel (CSV):** bei installiertem [DATEV-Export-Plugin](DATEV-Export) direkter EXTF-Export mit Vorabprüfung.
+- **DATEV-Exporte** (bei installiertem [DATEV-Export-Plugin](DATEV-Export)): **DATEV-Buchungsstapel (CSV)** (EXTF 700, v13 mit Vorschau-, Prüf- und GoBD-Exportprotokoll), **DATEV-Stammdaten Debitoren/Kreditoren (CSV)** (EXTF 700, Kat. 16, v5) sowie **DATEV-Belegpaket (ZIP, XML-Schnittstelle online 6.0)** mit Originalbelegen / E-Rechnungen.
 - **CSV-Datei (Excel, Semikolon)** und **HTML-Datei:** die Tabelle wie angezeigt (sortiert, gesucht, Spaltenreihenfolge).
 - **Vorlage (PDF/ODT):** die Journal-Vorlage ([Vorlagen](Vorlagen)); neue Felder `journal.profitgrosvalue`, `journal.openreceivables`, `journal.openpayables`.
 - **Drucker.**

@@ -57,7 +57,7 @@ The journal of a contact (*History*) has the outgoing documents of the contact o
   - `zm.csv` – automatically included when intra-EU supplies are present (EC Sales List, § 18a UStG),
   - `datev/` – when the [DATEV export plugin](DATEV-export-(EN)) is active, the DATEV posting batch (`EXTF_Buchungsstapel_….csv`).
 - **EC Sales List / Zusammenfassende Meldung (§ 18a UStG, CSV):** aggregates intra-community supplies of goods (VAT category `K` → indicator `L` / ELSTER `0`) and EU B2B reverse-charge services (category `AE` → indicator `S` / ELSTER `1`) grouped by customer EU VAT ID. Credit notes reduce the assessment base; amounts are also rounded down to whole euros (§ 18a Abs. 7 UStG, UTF-8 with BOM). Missing, invalid, or non-EU VAT IDs are reported as warnings.
-- **DATEV-Buchungsstapel (CSV):** when the [DATEV export plugin](DATEV-export-(EN)) is installed, direct EXTF export with pre-export validation.
+- **DATEV exports** (when the [DATEV export plugin](DATEV-export-(EN)) is installed): **DATEV-Buchungsstapel (CSV)** (EXTF 700, v13 with preview, validation, and GoBD export log), **DATEV-Stammdaten Debitoren/Kreditoren (CSV)** (EXTF 700, cat. 16, v5), and **DATEV-Belegpaket (ZIP, XML-Schnittstelle online 6.0)** with original PDFs / e-invoices.
 - **CSV file (Excel, semicolon)** and **HTML file:** the table as shown (sorted, searched, column order).
 - **Template (PDF/ODT):** the journal template ([Templates](Templates-(EN))); new fields `journal.profitgrosvalue`, `journal.openreceivables`, `journal.openpayables`.
 - **Printer.**
