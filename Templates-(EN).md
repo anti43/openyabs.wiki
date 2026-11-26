@@ -1,5 +1,7 @@
 # Templates: demo templates and all fields (EN)
 
+> **Complete field list:** For a full reference of **all built-in template fields** with short descriptions (documents, position table `xtable1`, contacts & addresses, company info, products, reminders, journal, POS/TSE, images & plugins), see the dedicated page: **[All Template Fields (Complete Reference)](Template-fields-(EN))**.
+
 ![Template Manager with bundled demo templates, direct LibreOffice editing, position-table column picker, and placeholder browser](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/templates.png)
 
 - New installations import **18 demo templates** (one per template type, named "Demo - <type>") with a dummy logo, assigned to the administrator for all groups. The demo invoice ("Demo - Rechnung", with logo placeholder and the [QR code](QR-code-(EN)) `QRCode.img`) is the administrator's invoice template; users without an invoice template get it at their first login.

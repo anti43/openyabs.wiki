@@ -20,6 +20,7 @@
 - [Shopify](Shopify)
 - [Kasse und TSE](Kasse-und-TSE)
 - [Vorlagen](Vorlagen)
+- [Vorlagenfelder (alle)](Vorlagen-Felder)
 - [Spaltendefinition](Spaltendefinition)
 - [Skripte](Skripte)
 
@@ -49,6 +50,7 @@
 - [Shopify](Shopify-(EN))
 - [Cash register and TSE](Cash-register-and-TSE-(EN))
 - [Templates](Templates-(EN))
+- [Template fields (all)](Template-fields-(EN))
 - [Scripts](Scripts-(EN))
 
 **Plugins (EN)**

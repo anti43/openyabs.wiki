@@ -2,6 +2,8 @@
 
 *English: [Templates-(EN)](Templates-(EN))*
 
+> **Vollständige Feldliste:** Eine komplette Übersicht **aller festen Vorlagenfelder** mit Kurzbeschreibung (Belege, Positionstabelle `xtable1`, Kontakte & Adressen, Firma, Artikel, Mahnungen, Journal, Kasse/TSE, Bilder & Plugins) steht auf der eigenen Referenzseite: **[Alle Vorlagenfelder (vollständige Referenz)](Vorlagen-Felder)**.
+
 ## Demo-Vorlagen
 
 Neue Installationen bringen **18 Demo-Vorlagen** mit – eine je Vorlagenart, mit Platzhalter-Logo („Ihr Logo – Musterfirma GmbH“). Sie werden beim Einrichten importiert und dem Administrator für **Alle Gruppen** zugewiesen; im Vorlagen-Manager heißen sie „Demo - <Art>“.
