@@ -64,6 +64,10 @@ Aufruf über **Journal › Exportieren › DATEV-Belegpaket (ZIP – Unternehmen
   - je Rechnung/Gutschrift eine Belegsatzdatei (`accountsReceivableLedger`, `Rechnungsdaten_RA_….xml` bzw. `Rechnungskorrektur_RAK_….xml`) mit identischer Steuersatz-, Konten- und BU-Schlüssel-Zuordnung wie im Buchungsstapel sowie Rechnungs-, Leistungs- und (bei bezahlten Rechnungen) Zahlungsdatum,
   - je Beleg die zugehörige Originaldatei: bevorzugt das **archivierte Original** (PDF, ZUGFeRD oder XRechnung, z. B. aus dem [GoBD-Plugin](GoBD-Plugin)); für E-Rechnungskunden ohne Archivdatei die erzeugte **XRechnung-XML** (niemals ein abweichendes zweites „Original“).
 - **Prüfung & DATEV-Grenzen:** Der Vorschau- und Prüfdialog zeigt Summen (Netto, USt, Brutto), die Tabs *Belege*, *Nicht exportiert* und *Hinweise* (inkl. SKR03/SKR04-Konsistenzprüfung) sowie einen direkten Zugriff auf *Einstellungen…*. Dateien über 20 MB (DATEV-Limit) werden gemeldet; Pakete über dem DATEV-Beleglimit oder über 100 MB erzeugen einen entsprechenden Hinweis bzw. blockieren das Schreiben.
+- **Bereits exportierte Belege:** Jeder gespeicherte Beleg wird im **Exportprotokoll** vermerkt (Belegnummer, Art, Rechnungsdatum sowie Bruttobetrag, Zahlungsdatum und Storno-Status, wie DATEV sie erhalten hat). DATEV erkennt einen zweiten Import desselben Belegs nicht als Dublette. Deshalb zeigt der Prüfdialog Belege aus früheren Paketen im Reiter *Bereits exportiert* (mit Exportzeitpunkt und Datei):
+  - **unverändert:** Nach *Speichern …* fragt OpenYaBS, ob diese Belege weggelassen oder trotzdem exportiert werden sollen.
+  - **geändert** (z. B. inzwischen bezahlt, Betrag korrigiert, storniert): Der Beleg wird mit dem neuen Stand exportiert; den früher importierten Beleg in DATEV löschen bzw. ersetzen.
+  - Das Protokoll des Belegpakets ist vom Protokoll des Buchungsstapels getrennt: Ein Beleg im Paket und seine Buchung im Stapel sind keine Dublette.
 - **Hinweis:** Das Paket ist nach den offiziellen Musterdateien und XSD-Schemata von DATEV (Version 6.0) aufgebaut, aber nicht von DATEV zertifiziert – den ersten Import bitte gemeinsam mit der Steuerberatung prüfen.
 
 ## 2. DATEV-Buchungsstapel (EXTF-CSV – Kanzlei-Rechnungswesen)
@@ -83,7 +87,7 @@ Aufruf über **Journal › Exportieren › DATEV-Buchungsstapel (EXTF-CSV – Ka
   - **Fremdwährungen:** Fremdwährungsbuchungen exportieren `WKZ Umsatz`, `Kurs`, `Basis-Umsatz` und `WKZ Basis-Umsatz` (Spalten 3–6) gemäß EXTF-Spezifikation.
 - **GoBD-Nachvollziehbarkeit & Exportprotokoll:**
   - Jede Buchungszeile enthält eine deterministische **Buchungs-GUID** (Spalte 103) sowie – sofern vorhanden – **Beleglink** (Spalte 20, BEDI-UUID) und **Beleginfo** zur eindeutigen Zuordnung zum Originalbeleg.
-  - Jeder gespeicherte Stapel wird im **Exportprotokoll** (mit Dateiname, Zeitraum, Zeilenzahl, SHA-256-Prüfsumme und exportierten Buchungsschlüsseln) vermerkt. Bei einem erneuten Export bereits übertragener Buchungszeilen warnt der Dialog vor einem möglichen **Doppelimport**.
+  - Jeder gespeicherte Stapel wird im **Exportprotokoll** (mit Dateiname, Zeitraum, Zeilenzahl, SHA-256-Prüfsumme und exportierten Buchungsschlüsseln) vermerkt. Bei einem erneuten Export bereits übertragener Buchungszeilen warnt der Dialog vor einem möglichen **Doppelimport**. Bei überlappenden Zeiträumen werden genau die bereits exportierten Zeilen gemeldet (z. B. die Teilzahlung vom 05.02. beim Export Februar–März nach dem Export Februar). Zwei Teilzahlungen einer Rechnung am selben Tag erhalten eigene Buchungs-GUIDs.
 - **Paket für den Steuerberater (ZIP):** Ist das Plugin aktiv, wird der Buchungsstapel automatisch unter `datev/EXTF_Buchungsstapel_<JJJJMMTT>_<JJJJMMTT>.csv` in das Steuerberater-ZIP aufgenommen.
 
 ## 3. DATEV-Stammdaten Debitoren/Kreditoren (EXTF-CSV – Kanzlei-Rechnungswesen)

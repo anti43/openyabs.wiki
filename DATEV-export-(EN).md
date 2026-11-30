@@ -64,6 +64,10 @@ Available via **Journal › Export › DATEV-Belegpaket (ZIP – Unternehmen onl
   - one ledger XML file per invoice/credit note (`accountsReceivableLedger`, `Rechnungsdaten_RA_….xml` / `Rechnungskorrektur_RAK_….xml`) with the exact same tax-rate split, revenue accounts, and BU keys as the booking batch, plus invoice date, service date, and (when paid) payment date,
   - one document file per invoice: prefers the **archived original** (PDF, ZUGFeRD, or XRechnung, e.g. archived by the [GoBD plugin](GoBD-plugin-(EN))); for e-invoice customers without an archived original, includes the generated **XRechnung XML** (never a second diverging "original").
 - **Validation & DATEV limits:** uses the preview and validation dialog (net/VAT/gross totals, *Belege*, *Not exported*, and *Notes* tabs including SKR03/SKR04 consistency checks, plus a direct *Settings…* button). Files over 20 MB (DATEV limit) are reported; packages exceeding DATEV's document count limit or 100 MB trigger warnings or block export.
+- **Documents exported before:** every saved document is recorded in the **export audit log** (number, type, invoice date, and the gross amount, payment date and cancellation status DATEV received). DATEV does not recognise a second import of the same document as a duplicate, so the review dialog lists documents of earlier packages in the *Bereits exportiert* (already exported) tab, with export time and file:
+  - **unchanged:** after *Speichern …* OpenYaBS asks whether to leave them out or export them anyway.
+  - **changed** (e.g. paid since, amount corrected, cancelled): the document is exported with its new state; delete or replace the previously imported document in DATEV.
+  - The log of the document package is separate from the log of the booking batch: a document in the package and its booking in the batch are no duplicate.
 - **Note:** built according to the official DATEV sample files and XSD schemas (v6.0), not certified by DATEV – please review the first import together with your tax adviser.
 
 ## 2. DATEV booking batch (EXTF-CSV – Kanzlei-Rechnungswesen)
@@ -83,7 +87,7 @@ Available via **Journal › Export › DATEV-Buchungsstapel (EXTF-CSV – Kanzle
   - **Foreign currencies:** exports `WKZ Umsatz`, `Kurs`, `Basis-Umsatz`, and `WKZ Basis-Umsatz` (columns 3–6) per the EXTF specification.
 - **GoBD traceability & export audit log:**
   - Every booking line carries a deterministic **Buchungs-GUID** (column 103) and, when available, a **Beleglink** (column 20, BEDI UUID) and **Beleginfo** linking back to the original document.
-  - Completed exports are recorded in the **export audit log** (file name, period, line count, SHA-256 checksum, and exported line keys). Re-exporting previously exported booking lines triggers a duplicate-import warning in the dialog.
+  - Completed exports are recorded in the **export audit log** (file name, period, line count, SHA-256 checksum, and exported line keys). Re-exporting previously exported booking lines triggers a duplicate-import warning in the dialog. With overlapping periods exactly the lines exported before are reported (e.g. the part payment of February 5 when exporting February–March after February). Two part payments of one invoice on the same day get their own Buchungs-GUIDs.
 - **Tax-adviser ZIP package:** while the plugin is active, the booking batch CSV is automatically added under `datev/EXTF_Buchungsstapel_<YYYYMMDD>_<YYYYMMDD>.csv` (when error-free).
 
 ## 3. DATEV master data Debitoren/Kreditoren (EXTF-CSV – Kanzlei-Rechnungswesen)
