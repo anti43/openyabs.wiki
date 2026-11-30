@@ -116,7 +116,7 @@ Stornorechnungen haben in *Systemsteuerung › Formate* ein eigenes Nummernforma
 
 ## Einnahmen aus E-Rechnungen
 
-* *Plugins › GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren* (oder der Überwachungsordner) liest Rechnungsnummer (BT-1), Ausstellungsdatum (BT-2), Fälligkeit (BT-9), Partner, Netto (BT-109), Brutto (BT-112) und Steuersatz (BT-119) und legt eine festgeschriebene Einnahme an. Fehlen Pflichtfelder, wird abgelehnt.
+* Der E-Rechnungs-Import von YaBS (Import-Schaltflächen, Drag & Drop oder der E-Rechnungs-Ordner unter *Einstellungen › Ordner*) liest Rechnungsnummer (BT-1), Ausstellungsdatum (BT-2), Fälligkeit (BT-9), Partner, Netto (BT-109), Brutto (BT-112) und Steuersatz (BT-119) und legt eine festgeschriebene Einnahme an. Fehlen Pflichtfelder, wird abgelehnt.
 * Die Originaldatei wird nach `<Archivordner>/einnahmen/<Jahr>/` mit `SHA256SUMS` und eigener Hash-Kette (`gobd_income_lock`) archiviert.
 * Dubletten (gleiche Datei oder gleiche Belegnummer) werden abgelehnt.
 * In der Einnahmen-Ansicht ohne Beleg verknüpft **„ZUGFeRD / Beleg verknüpfen“** eine Datei mit der vorhandenen Einnahme.
@@ -131,7 +131,7 @@ YaBS wird oft jahrelang ohne das Plugin genutzt, oder das Plugin wird ausgeschal
 * **Während das Plugin läuft**, folgt es jedem Speichern. Ändert jemand einen versiegelten Altbestand-Datensatz (z. B. eine alte, nie festgeschriebene Rechnung), wird das nicht verhindert, aber mit altem Inhalt protokolliert (`SEALED_RECORD_CHANGED`). Für neue Belege gilt die Festschreibung.
 * Jede Versiegelung ist ein Glied einer eigenen Hash-Kette (`gobd_seal`) und ein Eintrag im Audit-Log, mit Zeitraum ohne Plugin, Anzahlen und einem Hash über den gesamten Bestand. Das geschieht bei jedem Start erneut, beliebig oft.
 * Start und Stopp des Plugins stehen im Audit-Log: `PLUGIN_STARTED` mit Version, Benutzer und Einstellungen (Archivordner, Festschreibung beim Export, Einnahmen-Import), `PLUGIN_STOPPED`. Endete die vorige Sitzung ohne Stopp (Absturz), vermerkt der nächste Start das.
-* **GoBD: 3. Archiv-Integritaet pruefen** prüft auch die Kette der Versiegelungen und meldet Datensätze, die seit der letzten Versiegelung außerhalb des Plugins geändert wurden. **GoBD: 9. Bestand jetzt versiegeln** versiegelt sofort.
+* **Archiv-Integrität prüfen** in der Übersicht (*Plugins › GoBD: 3. Übersicht*) prüft auch die Kette der Versiegelungen und meldet Datensätze, die seit der letzten Versiegelung außerhalb des Plugins geändert wurden. **Bestandsrechnungen jetzt versiegeln** versiegelt sofort.
 
 In der Verfahrensdokumentation festhalten: seit wann das Plugin aktiv ist (erste Versiegelung) und dass Datensätze aus der Zeit davor ab diesem Zeitpunkt geschützt sind. Ohne Gewähr – im Zweifel mit der Steuerberatung abstimmen.
 
@@ -141,13 +141,16 @@ Im Menü **Plugins** und in **Alles durchsuchen** (`Umschalt Umschalt`):
 
 1. **GoBD: 1. Beleg festschreiben** – wählt eine noch nicht festgeschriebene Rechnung.
 2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – erzeugt eine festgeschriebene Stornorechnung (Gutschrift mit denselben, positiven Beträgen; die Art mindert), setzt den Originalbeleg auf `CANCELLED` und verweist über `cancels_document_id` darauf. Die stornierte Rechnung ist auch der Bezug der Stornorechnung auf dem Beleg (`<item.correctedinvoice>`) und in der E-Rechnung (Typ 381, BT-25/BT-26).
-3. **GoBD: 3. Archiv-Integritaet pruefen** – prüft im Hintergrund alle Archivdateien, die Hash-Ketten der Rechnungen und Einnahmen gegen Archiv **und** Datenbank sowie die Kette des Audit-Logs; gemeldet werden alle Probleme, nicht nur das erste.
-4. **GoBD: 4. Betriebspruefer-Export (Z3 / IDEA ZIP)** – siehe unten.
-5. **GoBD: 5. Pruefer-Ansicht oeffnen (Z1 Read-Only Tab)** – vier Tabs (Ausgangsrechnungen & Stornos, importierte Einnahmen, Ausgaben & Eingangsbelege, Audit-Protokoll) mit Jahresfilter; ein Doppelklick öffnet den Originalbeleg.
-6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – nimmt noch nicht verkettete Belege zu Ausgaben und Einnahmen in die Ketten `gobd_receipt` / `gobd_revenue_receipt` auf und prüft Eingangs- und Einnahmenbelege gegen Datenbank, Hash-Kette und `SHA256SUMS`.
-7. **GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren**.
-8. **GoBD: 8. Audit-Log als Textdatei oeffnen** – schreibt das vollständige Audit-Log (alle Jahre) als UTF-8-Textdatei nach `<Archivordner>/audit-log/` und öffnet sie im Texteditor des Systems (auch über die Schaltfläche „Audit-Log als Textdatei“ in der Prüfer-Ansicht). Eine Zeile je Eintrag (`;`-getrennt) mit `prev_hash` / `row_hash`; Kopfzeilen erklären die Berechnung, am Ende stehen Kettenende und Prüfergebnis. So lässt sich die Kette auch außerhalb von YaBS nachrechnen.
-9. **GoBD: 9. Bestand jetzt versiegeln** – versiegelt den Bestand sofort und meldet, was ohne das Plugin geändert oder gelöscht wurde (siehe oben).
+3. **GoBD: 3. Übersicht (Bestand versiegeln, Prüfungen, Prüferansicht)** – öffnet die GoBD-Übersicht:
+   * **Stand:** Anzahl der Ausgangsbelege, davon festgeschrieben, als Bestand versiegelt (z. B. Rechnungen aus der Zeit vor dem Plugin) und weder noch (Entwürfe, noch nicht exportierte oder ohne Plugin angelegte Rechnungen), dazu die letzte Versiegelung mit Anzahlen und Änderungen ohne Plugin.
+   * **Bestandsrechnungen jetzt versiegeln** – versiegelt den Bestand sofort und meldet, was ohne das Plugin geändert oder gelöscht wurde (siehe oben).
+   * **Archiv-Integrität prüfen** – prüft im Hintergrund alle Archivdateien, die Hash-Ketten der Rechnungen und Einnahmen gegen Archiv **und** Datenbank sowie die Kette des Audit-Logs; gemeldet werden alle Probleme, nicht nur das erste.
+   * **Eingangsbelege prüfen** – nimmt noch nicht verkettete Belege zu Ausgaben und Einnahmen in die Ketten `gobd_receipt` / `gobd_revenue_receipt` auf und prüft Eingangs- und Einnahmenbelege gegen Datenbank, Hash-Kette und `SHA256SUMS`.
+   * **Betriebsprüfer-Export (Z3)** – siehe unten.
+   * **Einstellungen …** – das GoBD-Setup (auch unter *Einstellungen › Plugins*).
+   * Darunter die **Z1-Prüferansicht** (nur lesend): vier Tabs (Ausgangsrechnungen & Stornos, importierte Einnahmen, Ausgaben & Eingangsbelege, Audit-Protokoll) mit Jahresfilter; ein Doppelklick öffnet den Originalbeleg. **Audit-Log als Textdatei** schreibt das vollständige Audit-Log (alle Jahre) als UTF-8-Textdatei nach `<Archivordner>/audit-log/` und öffnet sie im Texteditor des Systems. Eine Zeile je Eintrag (`;`-getrennt) mit `prev_hash` / `row_hash`.
+
+![GoBD-Übersicht mit Stand der Festschreibung und Bestandsversiegelung, Schaltflächen und Z1-Prüferansicht](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-gobd-overview.png)
 
 Die Suche findet festgeschriebene Belege und Einnahmen über ihre Nummer; ein Klick öffnet den Originalbeleg.
 

@@ -116,7 +116,7 @@ Cancellation invoices have a number format of their own in *Control panel › Fo
 
 ## Income from e-invoices
 
-* *Plugins › GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren* (or the watch folder) reads invoice number (BT-1), issue date (BT-2), due date (BT-9), partner, net (BT-109), gross (BT-112) and tax rate (BT-119) and creates finalized income. Without the mandatory fields the file is refused.
+* The e-invoice import of YaBS (import buttons, drag and drop or the e-invoice folder under *Settings › Folders*) reads invoice number (BT-1), issue date (BT-2), due date (BT-9), partner, net (BT-109), gross (BT-112) and tax rate (BT-119) and creates finalized income. Without the mandatory fields the file is refused.
 * The original goes to `<archive folder>/einnahmen/<year>/` with `SHA256SUMS` and a hash chain of its own (`gobd_income_lock`).
 * Duplicates (same file or same number) are refused.
 * In the income view without a receipt, **"ZUGFeRD / Beleg verknuepfen"** links a file to the existing income.
@@ -131,7 +131,7 @@ YaBS is often used for years without the plugin, or the plugin is switched off a
 * **While the plugin runs**, it follows every save. If a sealed older record is changed (e.g. an old invoice that was never finalized), this is not blocked but logged with the old content (`SEALED_RECORD_CHANGED`). New documents are protected by finalizing.
 * Every seal is a link of a hash chain of its own (`gobd_seal`) and an entry of the audit log, with the time without the plugin, the numbers and a hash over all existing data. This happens again at every start, any number of times.
 * Start and stop of the plugin are in the audit log: `PLUGIN_STARTED` with version, user and settings (archive folder, finalizing on export, income import), `PLUGIN_STOPPED`. If the session before ended without a stop (crash), the next start says so.
-* **GoBD: 3. Archiv-Integritaet pruefen** also checks the chain of the seals and reports records changed outside the plugin since the last seal. **GoBD: 9. Bestand jetzt versiegeln** seals at once.
+* **Archiv-Integrität prüfen** (check archive integrity) in the overview (*Plugins › GoBD: 3. Übersicht*) also checks the chain of the seals and reports records changed outside the plugin since the last seal. **Bestandsrechnungen jetzt versiegeln** (seal the inventory now) seals at once.
 
 Record in the procedure documentation (Verfahrensdokumentation) since when the plugin is active (first seal) and that records from before are protected from that point on. No warranty – ask your tax advisor if in doubt.
 
@@ -141,13 +141,16 @@ In the menu **Plugins** and in **Search anything** (`Shift Shift`):
 
 1. **GoBD: 1. Beleg festschreiben** – choose an invoice that is not finalized yet.
 2. **GoBD: 2. Beleg stornieren (Stornorechnung)** – creates a finalized cancellation invoice (a credit note with the same, positive amounts; the type reduces), sets the original to `CANCELLED` and links it via `cancels_document_id`. The cancelled invoice is also the reference of the cancellation invoice on the document (`<item.correctedinvoice>`) and in the e-invoice (type 381, BT-25/BT-26).
-3. **GoBD: 3. Archiv-Integritaet pruefen** – checks in the background all archived files, the hash chains of invoices and income against the archive **and** the database, and the chain of the audit log; it reports all problems, not only the first.
-4. **GoBD: 4. Betriebspruefer-Export (Z3 / IDEA ZIP)** – see below.
-5. **GoBD: 5. Pruefer-Ansicht oeffnen (Z1 Read-Only Tab)** – four tabs (invoices and cancellations, imported income, expenses and receipts, audit log) with a year filter; a double click opens the original.
-6. **GoBD: 6. Eingangsbelege pruefen (SHA256SUMS)** – adds receipts of expenses and income not chained yet to the chains `gobd_receipt` / `gobd_revenue_receipt` and checks receipts and income originals against the database, the hash chain and `SHA256SUMS`.
-7. **GoBD: 7. ZUGFeRD / XRechnung als Einnahme importieren**.
-8. **GoBD: 8. Audit-Log als Textdatei oeffnen** – writes the complete audit log (all years) as a UTF-8 text file to `<archive folder>/audit-log/` and opens it in the system's text editor (also the button "Audit-Log als Textdatei" in the auditor view). One line per entry (separated by `;`) with `prev_hash` / `row_hash`; the header lines explain the computation, the end shows the end of the chain and the result of the check. So the chain can be recomputed outside YaBS too.
-9. **GoBD: 9. Bestand jetzt versiegeln** – seals the existing data at once and reports what was changed or deleted without the plugin (see above).
+3. **GoBD: 3. Übersicht (Bestand versiegeln, Prüfungen, Prüferansicht)** – opens the GoBD overview:
+   * **State:** number of outgoing documents, of them finalized, sealed as inventory (e.g. invoices from before the plugin) and neither (drafts, not yet exported or created without the plugin), and the last seal with its numbers and changes without the plugin.
+   * **Bestandsrechnungen jetzt versiegeln** – seals the existing data at once and reports what was changed or deleted without the plugin (see above).
+   * **Archiv-Integrität prüfen** – checks in the background all archived files, the hash chains of invoices and income against the archive **and** the database, and the chain of the audit log; all problems are reported, not only the first.
+   * **Eingangsbelege prüfen** – adds receipts of expenses and income not chained yet to the chains `gobd_receipt` / `gobd_revenue_receipt` and checks receipts against the database, the hash chain and `SHA256SUMS`.
+   * **Betriebsprüfer-Export (Z3)** – see below.
+   * **Einstellungen …** – the GoBD setup (also under *Settings › Plugins*).
+   * Below, the **Z1 auditor view** (read-only): four tabs (invoices and cancellations, imported income, expenses and receipts, audit log) with a year filter; a double click opens the original. **Audit-Log als Textdatei** writes the complete audit log (all years) as a UTF-8 text file to `<archive folder>/audit-log/` and opens it in the system's text editor. One line per entry (`;`-separated) with `prev_hash` / `row_hash`.
+
+![GoBD overview with the state of finalizing and the inventory seal, buttons and the Z1 auditor view](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-gobd-overview.png)
 
 The search finds finalized documents and income by number; a click opens the original.
 
