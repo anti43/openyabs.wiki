@@ -13,6 +13,7 @@ OpenYaBS keeps country-specific and industry-specific requirements strictly outs
 | [DATEV export](DATEV-export-(EN)) | `datev.jar` | German DATEV booking batch (EXTF 700, v13), debtor/creditor master data (Cat. 16, v5), and document package (XML-Schnittstelle online 6.0) for SKR03/SKR04 plus tax-adviser ZIP integration |
 | [GoBD plugin](GoBD-plugin-(EN)) | `gobd-compliance.jar` | German GoBD immutability, audit trail, and compliance checks |
 | [Heilpraktiker plugin](Heilpraktiker-plugin-(EN)) | `heilpraktiker.jar` | German GebüH 85/2002 catalog (144 codes), ICD-10-GM, PKV/Beihilfe validation, § 4 Nr. 14 UStG, and `.fodt` template |
+| [Short-term employment plugin](Short-term-employment-plugin-(EN)) | `openyabs-kurzfristige-beschaeftigung.jar` | German short-term employment: 70-day limit, minimum wage, flat tax, U1/U2/U3, payslip, time sheet, GoBD archive, hand-over to SV-Meldeportal, ELSTER and DATEV |
 | [Skilled trades plugin](Skilled-trades-plugin-(EN)) | `handwerk.jar` | Construction sites, § 35a/§ 14b/§ 13b/§ 48b compliance, VOB/B & BGB retention/warranty, GAEB DA XML / GAEB 90 / CSV BoQs, DATANORM 4/5, site measurements, and time sheets |
 
 ## Installing a Plugin

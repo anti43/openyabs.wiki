@@ -51,6 +51,7 @@ Skripte und Plugins
   - [Handwerker-Plugin (Baustellen, § 35a/§ 13b/§ 48b, VOB/B, GAEB, DATANORM)](Handwerker-Plugin)
   - [Heilpraktiker-Plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-Plugin)
   - [Kfz-Werkstatt-Plugin (Fahrzeuge, AW, Reifeneinlagerung)](Kfz-Werkstatt-Plugin)
+  - [Kurzfristige Beschäftigung (Aushilfen, Pauschalsteuer, SV-Meldeportal, ELSTER, DATEV)](Kurzfristige-Beschaeftigung-Plugin)
   - [Vereinsverwaltung-Plugin (e.V., SEPA, Spenden, 4 Sphären)](Vereinsverwaltung-Plugin)
   - [ScriptOnSavePlugin](ScriptOnSavePlugin)
 - [Plugins schreiben (Groovy und Java)](Plugins-schreiben)

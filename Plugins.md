@@ -13,6 +13,7 @@ OpenYaBS hält länderspezifische und branchenspezifische Anforderungen bewusst 
 | [Handwerker-Plugin](Handwerker-Plugin) | `handwerk.jar` | Baustellen, § 35a/§ 14b/§ 13b/§ 48b-Compliance, VOB/B & BGB, GAEB DA XML / GAEB 90 / CSV-LV, DATANORM 4/5, Aufmaß und Regieberichte |
 | [Heilpraktiker-Plugin](Heilpraktiker-Plugin) | `heilpraktiker.jar` | Offizieller GebüH-85/2002-Katalog (144 Ziffern), ICD-10-GM, PKV/Beihilfe-Prüfung, § 4 Nr. 14 UStG und Rechnungsvorlage |
 | [Kfz-Werkstatt-Plugin](Kfz-Werkstatt-Plugin) | `workshop.jar` | Fahrzeugverwaltung, Werkstattaufträge, Arbeitswerte (AW), Reifeneinlagerung (§ 688 BGB), HU/AU-Termine und DE/EN-Vorlagen |
+| [Kurzfristige Beschäftigung](Kurzfristige-Beschaeftigung-Plugin) | `openyabs-kurzfristige-beschaeftigung.jar` | Aushilfen (kurzfristige Beschäftigung): 70-Tage-Grenze, Mindestlohn, Pauschalsteuer, U1/U2/U3, Entgeltabrechnung, Arbeitszeitnachweis, GoBD-Archiv, Übergabe an SV-Meldeportal, ELSTER und DATEV |
 | [Vereinsverwaltung-Plugin (e.V.)](Vereinsverwaltung-Plugin) | `verein.jar` | Mitgliederverwaltung, jährlicher SEPA-Beitragslauf, BMF-Zuwendungsbestätigungen (§ 10b EStG) und 4-Sphären-Auswertung (Stand 2026) |
 | [ScriptOnSavePlugin](ScriptOnSavePlugin) | – | Ausführen eigener Skripte beim Speichern von Datensätzen |
 
