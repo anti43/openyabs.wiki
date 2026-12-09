@@ -52,6 +52,7 @@ Skripte und Plugins
   - [Heilpraktiker-Plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-Plugin)
   - [Kfz-Werkstatt-Plugin (Fahrzeuge, AW, Reifeneinlagerung)](Kfz-Werkstatt-Plugin)
   - [Kurzfristige Beschäftigung (Aushilfen, Pauschalsteuer, SV-Meldeportal, ELSTER, DATEV)](Kurzfristige-Beschaeftigung-Plugin)
+    - [Schritt für Schritt mit Bildern](Kurzfristige-Beschaeftigung-Schritt-fuer-Schritt)
   - [Vereinsverwaltung-Plugin (e.V., SEPA, Spenden, 4 Sphären)](Vereinsverwaltung-Plugin)
   - [ScriptOnSavePlugin](ScriptOnSavePlugin)
 - [Plugins schreiben (Groovy und Java)](Plugins-schreiben)

@@ -4,6 +4,10 @@
 
 Das Plugin **openyabs-kurzfristige-beschaeftigung** (ID `org.openyabs.kurzfristig`) verwaltet Aushilfen in **kurzfristiger Beschäftigung** (Sozialversicherung): Stammdaten, Verträge, tägliche Arbeitszeiten, Monatsabrechnung mit Pauschalsteuer von 25 %, Entgeltunterlagen nach GoBD und Beitragsverfahrensverordnung (BVV) sowie die Übergabe an **SV-Meldeportal**, **Mein ELSTER** und **DATEV**. Es liegt YaBS als **`plugins/openyabs-kurzfristige-beschaeftigung.jar`** bei ([Quelltext](https://github.com/anti43/openyabs/tree/master/plugins/kurzfristig)).
 
+![Arbeitsoberfläche des Plugins mit Kennzahlen und dem Reiter Beschäftigte](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/kurzfristig-uebersicht.png)
+
+Den Arbeitsablauf mit Bildern aller Ansichten und Assistenten zeigt **[Kurzfristige Beschäftigung – Schritt für Schritt](Kurzfristige-Beschaeftigung-Schritt-fuer-Schritt)**.
+
 > **Hinweis:** YaBS ist kein Rechtsanwalt und kein Steuerberater. Die Prüfungen und Berechnungen des Plugins sind Arbeitshilfen ohne Gewähr und ersetzen keine Rechts- oder Steuerberatung. Prüfen Sie die Ergebnisse eigenverantwortlich und klären Sie Zweifelsfälle mit Ihrer Steuerberatung oder der Minijob-Zentrale.
 >
 > Das Plugin übermittelt selbst nichts an Sozialversicherung oder Finanzamt (keine zertifizierte Meldeschnittstelle). Es berechnet und bereitet auf; Meldungen, Beitragsnachweis und Lohnsteuer-Anmeldung erfassen Sie im SV-Meldeportal bzw. in Mein ELSTER. Die individuelle Lohnsteuer nach ELStAM berechnet das Plugin nicht, sie wird aus einer geprüften Lohnsteuerberechnung übernommen.

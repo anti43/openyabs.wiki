@@ -37,6 +37,7 @@ Scripts and plugins
   - [GoBD plugin](GoBD-plugin-(EN))
   - [Heilpraktiker plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-plugin-(EN))
   - [Short-term employment plugin (temporary staff, flat tax, SV-Meldeportal, ELSTER, DATEV)](Short-term-employment-plugin-(EN))
+    - [Step by step with screenshots](Short-term-employment-step-by-step-(EN))
   - [Skilled trades plugin (sites, § 35a/§ 13b/§ 48b, VOB/B, GAEB, DATANORM)](Skilled-trades-plugin-(EN))
 - [Writing plugins (Groovy and Java)](Writing-plugins-(EN))
 - [Scripts (Script manager)](Scripts-(EN))

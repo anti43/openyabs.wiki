@@ -4,6 +4,10 @@
 
 The plugin **openyabs-kurzfristige-beschaeftigung** (ID `org.openyabs.kurzfristig`) manages temporary staff in German **short-term employment** (kurzfristige Beschäftigung): master data, contracts, daily working times, monthly payroll with the 25 % flat-rate wage tax, payroll records kept according to GoBD and the Beitragsverfahrensverordnung (BVV), and the hand-over to the **SV-Meldeportal**, **Mein ELSTER** and **DATEV**. It ships with YaBS as **`plugins/openyabs-kurzfristige-beschaeftigung.jar`** ([source](https://github.com/anti43/openyabs/tree/master/plugins/kurzfristig)). The user interface is German.
 
+![Workbench of the plugin with key figures and the employees tab](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/kurzfristig-uebersicht.png)
+
+The workflow with screenshots of every view and assistant is shown in **[Short-term employment – step by step](Short-term-employment-step-by-step-(EN))**.
+
 > **Note:** YaBS is not a lawyer or tax adviser. The checks and calculations of the plugin are aids without warranty and no legal or tax advice. Check the results yourself and clarify doubtful cases with your tax adviser or the Minijob-Zentrale.
 >
 > The plugin does not transmit anything to social insurance or tax authorities (no certified reporting interface). It calculates and prepares; registrations, the contribution statement and the wage tax return are entered by you in the SV-Meldeportal and Mein ELSTER. Individual wage tax by ELStAM is not calculated; it is taken from a certified wage tax calculation.
