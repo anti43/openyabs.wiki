@@ -47,7 +47,7 @@ Ein gesperrter Kontakt ist in der Kontaktansicht rot markiert („Gesperrt (DSGV
 
 ## Datenauskunft (Art. 15, Art. 20)
 
-*Kontakt öffnen > Personenbezogene Daten exportieren …* schreibt alles, was über die Person gespeichert ist, in eine ZIP-Datei:
+*Kontakt öffnen > Mehr ▾ > Personenbezogene Daten exportieren …* schreibt alles, was über die Person gespeichert ist, in eine ZIP-Datei:
 
 - je Datenart eine JSON-Datei: Kontakt, Anschriften, Belege, Positionen, Zahlungen, Mahnungen, Einnahmen, Gespräche, Tätigkeitslisten, Bestellungen, Termine, eigene Felder;
 - die Dateien des Kontakts (`files/`);

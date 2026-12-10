@@ -47,7 +47,7 @@ A blocked contact is marked red in the contact view ("Blocked (GDPR)"). No new d
 
 ## Right of access (Art. 15, Art. 20)
 
-*Open the contact > Export personal data…* writes everything stored about the person to a ZIP file:
+*Open the contact > More ▾ > Export personal data…* writes everything stored about the person to a ZIP file:
 
 - one JSON file per kind of data: contact, addresses, documents, positions, payments, reminders, income, conversations, activity lists, purchase orders, appointments, own fields;
 - the files of the contact (`files/`);
