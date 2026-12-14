@@ -19,6 +19,8 @@ YaBS nutzt Apache Derby 10.17.1.0, das Java 21 voraussetzt.
 
 Vor jedem Update empfiehlt sich eine Kopie des Datenbankordners.
 
+- **Linux-Snap-Paket ([Snap Store](https://snapcraft.io/openyabs)):** Installation unter Linux (`amd64` / `arm64`, inkl. OpenJDK 21 und automatischer Updates) über `sudo snap install openyabs`. Die eingebettete H2-Datenbank, Einstellungen (`settings0.yabs`), Sicherungen, Belege und Plugins liegen dauerhaft in `~/snap/openyabs/common/openyabs` (`$SNAP_USER_COMMON`) und überstehen Snap-Aktualisierungen ohne Duplizierung; exportierte Dokumente speichert YaBS standardmäßig unter `~/Dokumente/Openyabs`. Optional für USB-Laufwerke (`/media`, `/mnt`): `sudo snap connect openyabs:removable-media`.
+
 ## Moderne Ansichten für Kontakte, Produkte und Belege (Vorschau)
 
 Kontakt-, Produkt- und Belegansicht (Angebote, Aufträge, Rechnungen, Anzahlungen, Abschlagsrechnungen, Gutschriften) gibt es zusätzlich in einem modernen, skalierenden Layout (Kopfzeile mit Name und Rollen, Daten in Karten, die sich je nach Fensterbreite auf 1–3 Spalten verteilen, Vorgänge darunter). Alle Funktionen der klassischen Ansicht sind enthalten.

@@ -11,7 +11,7 @@
 | **MySQL / MariaDB** | Server für mehrere Arbeitsplätze (Einrichtungsassistent › „Auf einem Datenbank-Server“ › MySQL / MariaDB, Adresse `host:3306`). |
 | **PostgreSQL** | Server für mehrere Arbeitsplätze (Einrichtungsassistent › „Auf einem Datenbank-Server“ › PostgreSQL, Adresse `host:5432`). |
 
-**Wo liegt die Datenbank?** Neue Installationen schlagen `<Benutzerordner>/.yabs/h2` vor (Windows `C:\Users\<Name>\.yabs\h2`, Linux `/home/<name>/.yabs/h2`, macOS `/Users/<name>/.yabs/h2`); der Ordner kann im Einrichtungsassistenten mit *Ändern …* gewählt werden. Der Programmordner `~/.yabs` (Einstellungen, Cache, Sicherungen) lässt sich mit `-appdir <Ordner>` ändern.
+**Wo liegt die Datenbank?** Neue Installationen schlagen `<Benutzerordner>/.yabs/h2` vor (Windows `C:\Users\<Name>\.yabs\h2`, Linux `/home/<name>/.yabs/h2`, macOS `/Users/<name>/.yabs/h2`; unter Snap: `~/snap/openyabs/common/openyabs/h2` – bleibt über Snap-Updates hinweg erhalten); der Ordner kann im Einrichtungsassistenten mit *Ändern …* gewählt werden. Der Programmordner `~/.yabs` (Einstellungen, Cache, Sicherungen) lässt sich mit `-appdir <Ordner>` ändern.
 
 ### H2 im Detail
 
@@ -63,7 +63,7 @@ java -jar openyabs.jar -devmode
 - **Vorhandene hinzufügen …:** eine vorhandene H2-Datei (`.mv.db`) oder einen Derby-Ordner wählen – Art und Name werden erkannt. Es wird nichts angelegt oder geändert. (MySQL-Verbindungen werden angezeigt und funktionieren, können hier aber vorerst nicht neu hinzugefügt werden.)
 - **Umbenennen**, **Entfernen** (nur der Eintrag; die Datenbankdateien bleiben).
 
-Die Verbindungen stehen in der Einstellungsdatei `~/.yabs/settings<Version>.yabs`.
+Die Verbindungen stehen in der Einstellungsdatei `~/.yabs/settings<Version>.yabs` (unter Snap: `~/snap/openyabs/common/openyabs/settings<Version>.yabs`).
 
 ## Zip-Sicherung und Wiederherstellen
 

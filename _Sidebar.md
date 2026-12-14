@@ -1,4 +1,5 @@
-**[Download installation packages here!](https://github.com/anti43/openyabs/releases)**
+**[Download installation packages here!](https://github.com/anti43/openyabs/releases)**  
+**[Install via Snap Store](https://snapcraft.io/openyabs)**
 
 **[Home](Home)**
 

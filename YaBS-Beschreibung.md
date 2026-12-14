@@ -222,9 +222,12 @@ YaBS läuft auf **Windows, Linux und macOS**.
 | System | Paket | Installation |
 |---|---|---|
 | **Windows** | `.msi` | Per Doppelklick installieren |
+| **Linux (Snap Store)** | Snap (`amd64`, `arm64`) | `sudo snap install openyabs` ([Snap Store](https://snapcraft.io/openyabs), automatische Updates) |
 | **Debian, Ubuntu, Linux Mint** | `.deb` | `sudo apt install ./yabs_*.deb` |
 | **Fedora, openSUSE, RHEL** | `.rpm` | `sudo dnf install ./yabs-*.rpm` |
 | **macOS (Apple Silicon `arm64`, Intel `x86_64`)** | `.dmg` | Öffnen und in *Programme* ziehen (beim ersten Start Rechtsklick › *Öffnen*) |
+
+**Hinweis zum Snap-Paket:** Die Snap-Version bringt Java 21 (OpenJDK 21) mit und wird automatisch über `snapd` aktualisiert (`openyabs` über das Anwendungsmenü oder im Terminal starten). Die eingebettete H2-Datenbank, Einstellungen (`settings0.yabs`), Sicherungen, Belege und Plugins liegen dauerhaft unter `~/snap/openyabs/common/openyabs` (`$SNAP_USER_COMMON`) und bleiben bei Snap-Updates ohne Duplizierung erhalten; exportierte Belege und E-Rechnungen speichert YaBS regulär unter `~/Dokumente/Openyabs`. Für direkten Zugriff auf Wechseldatenträger (USB-Sticks unter `/media` oder `/mnt`) optional `sudo snap connect openyabs:removable-media` ausführen.
 
 **Plattformunabhängiges ZIP** (benötigt **Java 21** oder neuer, z. B. von [adoptium.net](https://adoptium.net)): Entpacken und `yabs.bat` (Windows) oder `yabs.sh` (Linux/macOS) ausführen – oder `java -jar openyabs.jar`.
 
