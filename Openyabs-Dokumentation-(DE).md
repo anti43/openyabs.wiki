@@ -47,6 +47,7 @@ Skripte und Plugins
 
 - [Plugins (Übersicht)](Plugins)
   - [DATEV-Export (Buchungsstapel, EXTF)](DATEV-Export)
+  - [Demodaten-Plugin (Beispieldaten mit Produktbildern und E-Rechnung)](Demodaten-Plugin)
   - [GoBD-Plugin](GoBD-Plugin)
   - [Handwerker-Plugin (Baustellen, § 35a/§ 13b/§ 48b, VOB/B, GAEB, DATANORM)](Handwerker-Plugin)
   - [Heilpraktiker-Plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-Plugin)

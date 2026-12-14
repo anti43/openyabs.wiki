@@ -34,6 +34,7 @@ Scripts and plugins
   - [Association plugin (e.V., SEPA dues, BMF donation receipts, 4 spheres)](Association-plugin-(EN))
   - [Car repair shop plugin (vehicles, labor units, tire storage)](Car-repair-shop-plugin-(EN))
   - [DATEV export (Buchungsstapel, EXTF)](DATEV-export-(EN))
+  - [Demo data plugin (sample data with product images and e-invoice)](Demo-data-plugin-(EN))
   - [GoBD plugin](GoBD-plugin-(EN))
   - [Heilpraktiker plugin (GebüH 85/2002, ICD-10, § 4 Nr. 14 UStG)](Heilpraktiker-plugin-(EN))
   - [Short-term employment plugin (temporary staff, flat tax, SV-Meldeportal, ELSTER, DATEV)](Short-term-employment-plugin-(EN))

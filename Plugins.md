@@ -9,6 +9,7 @@ OpenYaBS hält länderspezifische und branchenspezifische Anforderungen bewusst 
 | Plugin | JAR | Beschreibung |
 | --- | --- | --- |
 | [DATEV-Export](DATEV-Export) | `datev.jar` | DATEV-Buchungsstapel (EXTF 700, v13), Stammdaten Debitoren/Kreditoren (Kat. 16, v5) und Belegpaket (XML-Schnittstelle online 6.0) für SKR03/SKR04 inkl. Steuerberater-ZIP |
+| [Demodaten-Plugin](Demodaten-Plugin) | `demodaten.jar` | Beispielkunden, Artikel mit Produktbildern, Rechnungen (eine davon als ZUGFeRD-E-Rechnung per Mail), Angebot, Ausgaben und Mailvorlage zum Ausprobieren, für Schulungen und Screenshots |
 | [GoBD-Plugin](GoBD-Plugin) | `gobd-compliance.jar` | GoBD-Festschreibung, Prüfprotokoll und Nachvollziehbarkeit (siehe auch [Ist YaBS GoBD-konform?](Ist-Yabs-GoBD-konforme-Software)) |
 | [Handwerker-Plugin](Handwerker-Plugin) | `handwerk.jar` | Baustellen, § 35a/§ 14b/§ 13b/§ 48b-Compliance, VOB/B & BGB, GAEB DA XML / GAEB 90 / CSV-LV, DATANORM 4/5, Aufmaß und Regieberichte |
 | [Heilpraktiker-Plugin](Heilpraktiker-Plugin) | `heilpraktiker.jar` | Offizieller GebüH-85/2002-Katalog (144 Ziffern), ICD-10-GM, PKV/Beihilfe-Prüfung, § 4 Nr. 14 UStG und Rechnungsvorlage |

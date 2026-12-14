@@ -27,6 +27,7 @@
 **Plugins (DE)**
 - [Plugins (Übersicht)](Plugins)
 - [DATEV-Export](DATEV-Export)
+- [Demodaten-Plugin](Demodaten-Plugin)
 - [GoBD-Plugin](GoBD-Plugin)
 - [Handwerker-Plugin](Handwerker-Plugin)
 - [Heilpraktiker-Plugin](Heilpraktiker-Plugin)
@@ -60,6 +61,7 @@
 - [Association plugin (e.V.)](Association-plugin-(EN))
 - [Car repair shop plugin](Car-repair-shop-plugin-(EN))
 - [DATEV export](DATEV-export-(EN))
+- [Demo data plugin](Demo-data-plugin-(EN))
 - [GoBD plugin](GoBD-plugin-(EN))
 - [Heilpraktiker plugin](Heilpraktiker-plugin-(EN))
 - [Short-term employment plugin](Short-term-employment-plugin-(EN))
