@@ -97,6 +97,8 @@ The current demo templates for download – e.g. for existing installations (the
 
 **To use one:** *Template manager › Import*, choose the file, enter the type as **kind** and the column format from the table as **format**, then assign it to the user (and group). "VAT per rate": a table with one row per tax rate below the totals. QR code: [EPC QR code](QR-code-(EN)) on invoices; on the receipt the TSE QR code (see [Cash register and TSE](Cash-register-and-TSE-(EN))). All demo templates except the journal also include the **Code 39 barcode** (`Barcode.img`) of the document/record number (`cnumber`) next to the heading.
 
+**File formats:** You can import LibreOffice/OpenDocument text documents (`.odt`) and text templates (`.ott`), one by one or several at once in a `.zip` file; *Replace file* accepts both as well. An `.ott` is converted into an `.odt` document on import (only the file type in the package changes, the content stays the same) and stored that way: editing in LibreOffice and *Download* then give an `.odt`. Word files (`.docx`) are not supported – open them in LibreOffice and save as `.odt`.
+
 ## Service date and last change
 
 Every invoice must state the date of the supply or service (§ 14 Abs. 4 Nr. 6 UStG). A document has three separate dates:

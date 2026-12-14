@@ -58,6 +58,8 @@ Die aktuellen Demo-Vorlagen zum Herunterladen – z. B. für bestehende Installa
 
 **Einbinden:** *Vorlagen-Manager › Importieren*, die Datei wählen, als **Art** den Typ und als **Format** das Spaltenformat aus der Tabelle eintragen, dann dem Benutzer (und der Gruppe) zuweisen. „MwSt. je Satz“: Tabelle mit einer Zeile je Steuersatz unter den Summen (siehe unten). QR-Code: [EPC-QR-Code](QR-Code) bei Rechnungen; beim Kassenbon der QR-Code der TSE (siehe [Kasse und TSE](Kasse-und-TSE)). Alle Demo-Vorlagen außer dem Journal enthalten zudem rechts neben der Überschrift den **Code-39-Barcode** (`Barcode.img`) der jeweiligen Dokument- bzw. Datensatznummer (`cnumber`).
 
+**Dateiformate:** Importiert werden LibreOffice-/OpenDocument-Textdokumente (`.odt`) und Textvorlagen (`.ott`), einzeln oder mehrere zugleich in einer `.zip`-Datei; auch *Datei ersetzen* nimmt beide an. Eine `.ott` wird beim Import in ein `.odt`-Dokument umgewandelt (nur der Dateityp im Paket ändert sich, der Inhalt bleibt gleich) und so gespeichert: Bearbeiten in LibreOffice und *Herunterladen* liefern danach eine `.odt`. Word-Dateien (`.docx`) werden nicht unterstützt – in LibreOffice öffnen und als `.odt` speichern.
+
 ## Leistungsdatum und letzte Änderung
 
 Jede Rechnung muss das Datum der Lieferung oder Leistung nennen (§ 14 Abs. 4 Nr. 6 UStG). Ein Beleg hat dafür drei getrennte Daten:
