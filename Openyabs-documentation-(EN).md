@@ -25,6 +25,8 @@ Topics
 - [File name defaults](File-name-defaults-(EN))
 - [Shopify: import orders](Shopify-(EN))
 - [Cash register and TSE](Cash-register-and-TSE-(EN))
+- [Warehouse (locations, movements, history, material per order)](Warehouse-(EN))
+- [Sales statistics (sales per product, stocktaking audit)](Sales-statistics-(EN))
 - [Templates: demo templates and all fields](Templates-(EN))
 
 Scripts and plugins

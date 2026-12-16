@@ -2,9 +2,36 @@
 
 Deutsch: [Handwerker-Plugin (DE)](Handwerker-Plugin) · Overview: [Plugins (EN)](Plugins-(EN))
 
-The **Skilled Trades and Construction plugin** (`handwerk.jar`) extends OpenYaBS with construction site management, German and European trades compliance (§ 35a EStG, § 14b UStG, § 13b UStG, § 48b EStG, VOB/B and BGB), a format-neutral Bill of Quantities (BoQ) engine (GAEB DA XML, GAEB 90, CSV), DATANORM 4.0/5.0 catalog import, a site measurement formula evaluator, time and material sheets, and 5 ready-to-use `.fodt` templates. It adapts automatically to **English and German** (`ExtensionContext.tr`) while keeping all industry logic strictly outside OpenYaBS core.
+The **Skilled Trades and Construction plugin** (`handwerk.jar`) extends OpenYaBS with construction site management, German and European trades compliance (§ 35a EStG, § 14b UStG, § 13b UStG, § 48b EStG, VOB/B and BGB), a format-neutral Bill of Quantities (BoQ) engine (GAEB DA XML, GAEB 90, CSV), DATANORM 4.0/5.0 catalog import, a site measurement formula evaluator, time and material sheets, and 7 ready-to-use `.fodt` templates. It adapts automatically to **English and German** (`ExtensionContext.tr`) while keeping all industry logic strictly outside OpenYaBS core.
 
-![Skilled Trades overview showing active construction sites, tax certificates (§ 13b / § 48b), warranties & retentions, and maintenance schedule](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-handwerk.png)
+![Trades start page: projects with stage, customer, documents and open hours, deadlines and details](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/plugin-handwerk.png)
+
+## Getting started: from project to invoice
+
+After installation the menu **Plugins › Skilled Trades & Construction** has the entry **Projects & deadlines**. It opens the *Trades* start page. As long as there is no project it explains the four steps and offers **Create the first project …**:
+
+![Start page without projects](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-start-en.png)
+
+1. **Create a project:** **New project …** (on the start page, in the contact banner or in the *Plugins* menu) starts the assistant with three steps:
+   - *Customer:* search an existing contact (name, company, city or customer number) or create a **New customer**. The **kind of customer** (private, commercial, construction business with reverse charge, public client) sets the defaults.
+   - *Site:* project no. (suggested per year, e.g. `2026-004`), name, address (optionally the customer's), contract BGB or VOB/B, retention.
+   - *First document:* offer, order, invoice or *Only create the site*; subject and options (§ 35a labor share and § 14b notice for private customers, reverse charge for construction businesses are preset). A summary shows what will be created.
+2. **Write the offer:** the document opens with customer and assigned site; enter the items as usual or import a bill of quantities (GAEB) via **More ▾ › BoQ / GAEB**.
+3. **On site:** in the order, the *Trades* bar on top: **Measurements**, **Time Sheets** (hours, travel) and material from the [warehouse](Warehouse-(EN)).
+4. **Invoice:** create the invoice via *Create* in the document or on the start page (**New document ▾**); take over open time sheets and material. The plugin computes labor share, reverse charge and retention.
+
+![Assistant “New project”: choose the customer](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-wizard-1-en.png)
+
+![Assistant “New project”: first document with summary](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-wizard-3-en.png)
+
+### The start page
+
+- The start page opens **when YaBS starts** (switch it off with *Open on start* at the top right).
+- **Tiles:** running projects (offered / ordered), open time-sheet hours, maintenance due and expired or soon expiring certificates. A click shows the list.
+- **Projects:** project no., site, customer, city, **stage** (New, Offer, Ordered, Invoice open, Paid), number of documents and open hours; switch *Running* / *Archived* and search. A click shows the details on the right: customer (link), documents (links), site data and the actions **New document ▾** (offer, order, invoice with the site assigned), **Edit site …** and **Archive** / **Resume**. Double click opens the newest document, right click shows the actions.
+- **Warranty & retention**, **Maintenance**, **Certificates:** the deadlines; double click opens site, document or contact.
+
+![Start page with projects and details](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-hub-en.png)
 
 ## Features
 
@@ -19,13 +46,19 @@ The **Skilled Trades and Construction plugin** (`handwerk.jar`) extends OpenYaBS
   - **GAEB 90:** Legacy fixed-width import (`.D81`, `.D83`, `.D86`) and bid export (`.D84`).
   - **Pan-European CSV BoQ:** Generic semicolon/comma CSV BoQ import and bid export (supporting German decimal commas) for spreadsheet-based tenders across Europe (e.g. France DPGF/BPU, UK NRM 2, Italy Computo Metrico).
 - **DATANORM 4.0 and 5.0 Wholesaler Import:** Parses `DATANORM.001`–`.999`, `DATPREIS.001`, `.RAB`, and `.WRG` (`V`, `A`, `B`, `T`, `P`, `R`, `S` records), including cent-integer price decoding, price-unit divisors (`0`=/1 through `3`=/1000), discount groups, and configurable sales markup into OpenYaBS Products.
-- **Site Measurements (Aufmaß) and Time Sheets (Regieberichte):** Safe arithmetic formula evaluator (e.g. `2 * (4,50 + 3,20) * 2,60 - 1,20 * 2,10`) with direct quantity transfer to document positions, plus worker time/travel logging with one-click transfer of unbilled sheets to invoice lines.
-- **4-Tab Overview, Search, and GDPR:** Dedicated overview dashboard (Active Sites, Tax Certificates, Warranties and Retentions, Maintenance Schedule), **Search anything** (`Shift Shift`) integration, and GDPR `PrivacyContributor` support (Art. 15/20 JSON export and cascade deletion).
+- **Site Measurements (Aufmaß) and Time Sheets (Stundenzettel):** Safe arithmetic formula evaluator (e.g. `2 * (4,50 + 3,20) * 2,60 - 1,20 * 2,10`) with quantity transfer to the document positions and a printable measurement sheet (see [Measurements](#measurements-aufmaß)), plus worker time/travel logging with one-click transfer of unbilled sheets to invoice lines.
+- **Start page, assistant, search and GDPR:** start page with projects (stage, documents, open hours) and the *New project* assistant; deadlines for tax certificates, warranties and retentions, maintenance; **Search anything** (`Shift Shift`) integration, and GDPR `PrivacyContributor` support (Art. 15/20 JSON export and cascade deletion).
 
 ## Installation
 
 1. Import `handwerk.jar` from the `plugins/` folder of the OpenYaBS distribution (or `openyabs-plugins-<version>.zip`) via **Settings › Plugins › Import Java plugin…**.
 2. On startup, the plugin automatically creates its cross-database tables (`trades_schema_version`, `trades_contact_meta`, `trades_sites`, `trades_item_meta`, `trades_line_cost_type`, `trades_boq_documents`, `trades_boq_positions`, `trades_measurements`, `trades_time_sheets`) on H2, Derby, MySQL/MariaDB, or PostgreSQL.
+3. On its first start on a database, the plugin also sets up everything it needs, once and in the background: the 7 document templates (with the measurement sheet), the 0 % tax rate for § 13b (`AE / VATEX-EU-AE`) and the standard services (`HW-MEISTER`, `HW-GESELLE`, `HW-AZUBI`, `HW-ANFAHRT`, `HW-MASCHINE`, `HW-WARTUNG`, `HW-KLEINMAT`) the § 35a split recognises. Anything that exists stays as it is. Then the plugin asks once whether the invoice template *Trades - Invoice (EN)* (German interface: *Handwerk - Rechnung (DE)*) should **replace** your current invoice template:
+   - **Replace:** invoices are made with the trades template from now on; the previous invoice templates are kept but no longer assigned to the user (assign them again under **Settings › Templates**).
+   - **In addition:** all trades templates (except the measurement sheet) are assigned; YaBS asks on every export which template to use.
+   - **Not now:** change nothing. The question can be asked again at any time in the plugin setup with **Use the trades invoice template …**.
+
+   ![Use the trades templates?](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-vorlagen-frage-en.png)
 
 ## Settings
 
@@ -39,17 +72,51 @@ Configured per database under **Settings › Plugins › Skilled Trades & Constr
 
 ## Commands and Workflow
 
-Seven commands are available under the **Plugins** menu:
+These commands, among others, are available under the **Plugins** menu:
 
 1. **Trades: Import BoQ / GAEB (.X83, .D83, .CSV)** – imports a Bill of Quantities as positions into the open offer, order, or invoice.
 2. **Trades: Export Priced BoQ / GAEB Bid (.X84, .D84, .CSV)** – exports updated unit prices and bidder texts as a priced bid file.
 3. **Trades: Import DATANORM 4.0 / 5.0 Catalog** – imports one or more wholesaler DATANORM files into Products.
-4. **Trades: Open Skilled Trades Overview** – opens the 4-tab dashboard for sites, expiring certificates, warranties/retentions, and maintenance.
+4. **Trades: Projects & deadlines** – opens the start page (projects, warranty/retention, maintenance, certificates); **Trades: New project …** starts the assistant (see [Getting started](#getting-started-from-project-to-invoice)).
 5. **Trades: Import Starter Services & § 13b Tax Rate** – creates starter trades services (`HW-MEISTER`, `HW-GESELLE`, `HW-AZUBI`, `HW-ANFAHRT`, `HW-MASCHINE`, `HW-WARTUNG`, `HW-KLEINMAT`) and the `0% AE / VATEX-EU-AE` Reverse Charge tax rate.
 6. **Trades: Validate Current Document** – runs all compliance and BoQ completeness checks on the open document.
-7. **Trades: Export Document Templates (.fodt)** – exports all 5 bundled LibreOffice templates (trades invoice DE/EN, final invoice DE, acceptance protocol DE, time sheet DE).
+7. **Trades: Export Document Templates (.fodt)** – exports all 7 bundled LibreOffice templates (trades invoice DE/EN, final invoice DE, acceptance protocol DE, time sheet DE, measurement sheet DE/EN).
 
-Contact views display a banner with **Sites & Tax Certificates**; offer/order/invoice views display a banner with **Site & Compliance**, **§ 35a Split**, **BoQ / GAEB**, **Measurements**, **Time Sheets**, and **Check**.
+Contact views display a banner with **New project …**, **Sites & Tax Certificates** and **Trades overview**; offer/order/invoice views display a banner with the site, key figures and open material; there **Site & Options**, **Time Sheets**, **Measurements** and under **More ▾** **BoQ / GAEB**, **Labor/Material Split**, **Check** and **Book material for this order**.
+
+## Measurements (Aufmaß)
+
+The measurement records what was measured on site and turns it into the quantities of the document positions. Open it in the document via **Measurements** in the *Trades* bar.
+
+- **Left:** the positions of the document with unit, quantity *In document*, *Measured* total and *Difference* (green ✓ = matches, orange = differs).
+- **Right:** the measured places of the selected position. A new line: *Place / part* (e.g. “living room north wall”) and *Formula*, e.g. `2*(4.50+3.20)*2.60 - 1.20*2.10` (wall minus door). The result shows while typing; **Enter** or **Add** saves the line. Unit and position number come from the position.
+- Allowed: numbers, `+ - * /` and brackets, comma or point; `×` and `·` work too.
+- Double-click *Place* or *Formula* to change it; **Delete** (or Del) removes the selected lines, **Assign ▾** moves them to another position. Lines from older versions without a position are listed under *Without position* and can be assigned this way.
+- **Apply quantities** lists all changed quantities (old → new) and, after confirming, writes the measured totals into the positions; the document totals are recalculated.
+- **Measurement sheet …** fills the YaBS template **Trades - Measurement sheet (EN)** (with a German interface **Handwerk - Aufmaßblatt (DE)**) and opens it as PDF to print, save or send: company header, client, site, per position the lines with formula and result and the total, then signature lines for contractor and client.
+- The template is created with the other trades templates in the plugin setup under **Import document templates** (if it is missing, *Measurement sheet …* creates it the first time). It is assigned to no user, so exporting an order doesn't ask for the template. Change it like any template under **Settings › Templates** in LibreOffice; its table `xtable1` has the columns *Pos. · Place / part · Formula · Result* (format `1,2,3,4`).
+- Without LibreOffice, or when the template can't be filled, the sheet is printed directly.
+
+![Measurements](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-aufmass-en.png)
+
+![Measurement sheet from the template](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-aufmassblatt-en.png)
+
+## Site & options
+
+**Site & Options** in the document sets the site the document belongs to (its address is copied into the document), the notes it carries (§ 35a labour share, cash payment, § 14b retention notice, § 13b reverse charge) and the retention (percent, basis, release date, bond).
+
+![Site & options](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-optionen-en.png)
+
+## Material from the warehouse
+
+The plugin uses the [warehouse](Warehouse-(EN)) of YaBS: material taken from the warehouse for an order (order number on the withdrawal) shows
+
+- in the **banner** of the order and of the invoice made from it as *n material item(s) from the warehouse not billed* with **Take over** (as document lines, like *Create ▾ › Take material from the warehouse*). **More ▾ › Book material for this order …** opens the dialog [Book material](Warehouse-(EN)#booking-material-for-an-order): book several products with quantity and location for the order at once, optionally added as positions right away;
+- in the **time sheets** under *Material from the warehouse* (date, product, quantity, location, note, billed). **Take over open reports and material** takes hours, travel and material in one step.
+
+![Banner in an order](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-banner-en.png)
+
+![Time sheets with material from the warehouse](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/handwerk-material-en.png)
 
 ## Template Placeholders (`[hw.*]`)
 
@@ -69,6 +136,7 @@ Contact views display a banner with **Sites & Tax Certificates**; offer/order/in
 | `[hw.acceptanceDate]` / `[hw.warrantyYears]` / `[hw.warrantyUntil]` / `[hw.maintenanceDue]` | Acceptance date, warranty period/expiry & next maintenance |
 | `[hw.boqFormat]` / `[hw.boqProject]` / `[hw.boqLabel]` / `[hw.boqSummary]` | BoQ/GAEB metadata & position summary |
 | `[hw.measurementsSummary]` | Formatted site measurement summary |
+| `[hw.measurementDate]` | Date of the measurement sheet (only in the *Measurement sheet* template) |
 | `[hw.timeSheetsSummary]` / `[hw.totalHours]` | Time sheet breakdown & total hours |
 
 ## See also

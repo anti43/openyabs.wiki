@@ -35,6 +35,8 @@ Themen
 - [Dateinamengrundeinstellung](Dateinamengrundeinstellung)
 - [Shopify: Bestellungen übernehmen](Shopify)
 - [Kasse und TSE (KassenSichV)](Kasse-und-TSE)
+- [Lager (Lagerorte, Buchungen, Verlauf, Material je Auftrag)](Lager)
+- [Verkaufsstatistik (Verkäufe je Artikel, Inventur-Abgleich)](Verkaufsstatistik)
 
 Template Doku
 ===
