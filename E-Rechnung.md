@@ -83,10 +83,45 @@ Angebote, Aufträge, Lieferscheine usw. werden immer als PDF versendet.
 - **Positionen:**
   - Textzeilen und Zeilen mit Menge 0 werden übersprungen.
   - Rabatte werden als Positionsnachlass übertragen.
-  - Einheiten werden auf UN/ECE-Codes abgebildet: `Stk` → C62, `Std.` → HUR, `pauschal` → LS usw. Unbekannte Einheiten werden C62.
+  - Einheiten werden auf UN/ECE-Codes abgebildet (siehe [Unterstützte Einheiten](#unterstützte-einheiten-unece-recommendation-2021)). Unbekannte Einheiten werden zu `C62` (Stück).
   - **Zolldaten am Produkt (`BT-158` / `BT-159`):** Zolltarifnummer / HS-Code (`hscode`, 4–11 Ziffern) wird als `<ram:DesignatedProductClassification><ram:ClassCode listID="HS">` und das Ursprungsland (`origincountry`, ISO-3166-Alpha-2) als `<ram:OriginTradeCountry><ram:ID>` ausgegeben (Eingabe in der modernen Produktansicht unter *Einordnung*). Bei Auslandsrechnungen mit reinen Freitext-Positionen ohne verknüpftes Produkt erscheint beim Speichern ein Hinweis (nicht bei Reverse-Charge-Dienstleistungen `AE`).
 - **Zoll- und Ausfuhrangaben (`BT-21 = CUS`):** Incoterms® (Eigenschaft `incoterms` an Beleg oder Kontakt) sowie `netweight`, `grossweight` und `packages` am Beleg werden als EN-16931-Zollvermerke (`CUS`) in die E-Rechnung übernommen.
 - **0 % USt.:** Positionen ohne Umsatzsteuer erhalten die Kategorie „E“ (steuerbefreit) mit dem Befreiungsgrund aus der Benutzereigenschaft `companyinfo.taxexemptionreason`. Dafür gibt es in der Firmeninformation noch kein eigenes Feld. Ohne diese Eigenschaft lautet der Grund „Umsatzsteuerbefreit“. Für Kleinunternehmer kann hier z.B. „Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG“ eingetragen werden.
+
+### Unterstützte Einheiten (UN/ECE Recommendation 20/21)
+
+YaBS übersetzt die in den Positionen eingetragenen Einheiten (Groß-/Kleinschreibung egal) automatisch in den passenden **UN/ECE Recommendation 20**-Code.
+
+> **Hinweis (Agrar-Einheiten `ha` / Hektar):** Ein Fehler bei der Zuordnung von Hektar (`ha` → `HAR`, zuvor fälschlich als `C62` exportiert) ist seit **Version 2.0.39** behoben.
+
+| Kategorie | Eingabe in YaBS (Auswahl) | UN/ECE-Code |
+|---|---|---|
+| **Stück / Einheit** | `Stk`, `Stk.`, `Stück`, `Stueck`, `St`, `St.`, `pcs`, `pc`, `piece`, `pieces`, `x`, `Einheit`, `unit` | `C62` |
+| **Zeit** | `h`, `Std`, `Std.`, `Stunde`, `Stunden`, `hour`, `hours`, `hr`, `hrs` | `HUR` |
+| | `min`, `min.`, `Minute`, `Minuten`, `minutes` | `MIN` |
+| | `Tag`, `Tage`, `day`, `days`, `d`, `PT`, `Personentag`, `Personentage` | `DAY` |
+| | `Woche`, `Wochen`, `week`, `weeks` | `WEE` |
+| | `Monat`, `Monate`, `month`, `months`, `mon` | `MON` |
+| | `Jahr`, `Jahre`, `year`, `years` | `ANN` |
+| **Gewicht** | `kg` | `KGM` |
+| | `g` | `GRM` |
+| | `t` | `TNE` |
+| | `dt`, `dz`, `Dezitonne`, `Doppelzentner` | `DTN` |
+| **Länge** | `m` / `km` / `cm` / `mm` | `MTR` / `KMT` / `CMT` / `MMT` |
+| **Fläche** | `m2`, `m²`, `qm` | `MTK` |
+| | `ha`, `Hektar`, `hectare`, `hectares` | `HAR` |
+| | `a`, `ar`, `are` | `ARE` |
+| | `km2`, `km²`, `qkm` | `KMK` |
+| **Volumen** | `m3`, `m³`, `cbm` | `MTQ` |
+| | `l`, `Liter` | `LTR` |
+| **Energie** | `kWh` | `KWH` |
+| **Pauschale / Gebinde** | `pauschal`, `psch`, `psch.`, `pausch.`, `Pauschale`, `lump sum`, `flat` | `LS` |
+| | `Set`, `Sets`, `Satz` | `SET` |
+| | `Paar`, `pair` | `PR` |
+| | `Pack`, `Packung`, `pkg`, `Paket` | `PK` |
+
+- **Direkte UN/ECE-Codes:** Standardcodes nach UN/ECE Recommendation 20/21 (z. B. `C62`, `H87`, `EA`, `HAR`, `ARE`, `KGM`, `MTR`, `LTR`, `KWH`, `MWH`, `XPK`, `XBX`, `XPL`, `E48` usw.) werden direkt übernommen, wenn sie genau so eingetragen sind.
+- **Unbekannte Einheiten:** Nicht erkannte Bezeichnungen fallen auf `C62` (Stück) zurück.
 
 ### Berechnung der Beträge
 
