@@ -46,12 +46,12 @@ Alle Aktionen zum ganzen Datensatz stehen in einer Befehlsleiste oben: Suche, *S
 
 ![Befehlsleiste einer Rechnung mit geöffnetem Menü Ausgabe: E-Mail, Drucken, Vorschau, PDF und ODT mit Tastenkürzeln](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/invoice-output-menu-de.png)
 
-![Menü Mehr einer Rechnung: Mit Auftragsbestätigung drucken, Als Kopie speichern, Ablage, Sperren, Tastenkürzel und Löschen](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/invoice-more-menu-de.png)
+![Menü Mehr einer Rechnung: Mit Auftragsbestätigung drucken, Kopie anlegen, Ablage, Sperren, Tastenkürzel und Löschen](https://raw.githubusercontent.com/wiki/anti43/openyabs/images/invoice-more-menu-de.png)
 
 | Kürzel | Aktion |
 |---|---|
 | Strg+S | Speichern |
-| Strg+Umschalt+S | Als neu speichern |
+| Strg+Umschalt+S | Kopie anlegen |
 | Strg+R | Änderungen verwerfen |
 | Strg+P / Strg+Umschalt+P | Drucken / PDF |
 | Strg+Alt+P | Vorschau |
@@ -66,7 +66,7 @@ Alle Aktionen zum ganzen Datensatz stehen in einer Befehlsleiste oben: Suche, *S
 
 **Löschen** fragt mit einer Liste nach, was mitgelöscht wird: was in den Papierkorb geht (beim Kontakt auch alle Angebote, Aufträge, Rechnungen, Gutschriften und deren Positionen), was endgültig gelöscht wird (gespeicherte Einstellungen wie Leitweg-ID und Zahlungsbedingungen, Staffelpreise eines Produkts) und was erhalten bleibt (Adressen, Dateien, Tätigkeitslisten, Positionen mit dem Produkt). *Abbrechen* ist vorgewählt.
 
-**Alle Tastenkürzel** zeigt *Hilfe > Tastenkürzel* (Strg+F1); die Kürzel des Menüs werden dort direkt aus dem Menü gelesen. Im Hauptmenü: *Beenden* Strg+Q, *Als neu speichern* Strg+Umschalt+S, *Kopieren* in die Ablage Strg+C und *Einfügen* Strg+V (in Textfeldern und Tabellen: Text kopieren/einfügen), *Alle Registerkarten schließen* Strg+Umschalt+W, Log-Konsole Strg+L.
+**Alle Tastenkürzel** zeigt *Hilfe > Tastenkürzel* (Strg+F1); die Kürzel des Menüs werden dort direkt aus dem Menü gelesen. Im Hauptmenü: *Beenden* Strg+Q, *Kopie anlegen* Strg+Umschalt+S, *Kopieren* in die Ablage Strg+C und *Einfügen* Strg+V (in Textfeldern und Tabellen: Text kopieren/einfügen), *Alle Registerkarten schließen* Strg+Umschalt+W, Log-Konsole Strg+L.
 
 In der modernen Belegansicht stehen Kunde, Belegdaten, Termine, Freitext, Dateien und Eigenschaften in Karten, die Positionen mit den Summen (Netto − Rabatt + Steuer = **Gesamt**) bilden den Hauptbereich. Die Kopfzeile zeigt Belegart, Nummer und Name, den Kunden und das Datum (der Status steht im Feld *Status*). In der Leiste über den Positionen fasst *Erstellen ▾* Lieferschein und Auftragsbestätigung sowie Auftrag, Rechnung, Abschlagsrechnung, Gutschrift, Storno, Mahnung und wiederkehrende Rechnung zusammen; daneben E-Rechnung, Vergleich mit dem Auftrag und referenzierte Belege. *Als bezahlt markieren* steht in der Befehlsleiste oben, *Mit Auftragsbestätigung drucken* unter *Mehr ▾*. Strg+F springt in die Positionen.
 
