@@ -53,7 +53,7 @@ On export, with *Plugins › GoBD: 1. Beleg festschreiben* or with the button in
 
 1. **Number:** without a final number (empty, `ENTWURF…`, `DRAFT…`) the plugin assigns the next number in the number format of the document type (*Control panel › Formats*); if none is set there, `RE-YYYY-NNNNN` (credit notes `ST-YYYY-NNNNN`). The year is the one of the invoice date.
 2. **Status** finished; the end date is set if empty.
-3. **Mandatory data (§ 14 (4) UStG):** number, issue date, delivery date, contact with street and city, amounts, at least one position. If something is missing, nothing is finalized.
+3. **Mandatory data (§ 14 (4) UStG):** number, issue date, delivery date, contact with street and city, amounts, at least one position. If something is missing, nothing is finalized. Exception **small-amount invoice** (up to 250 EUR gross, § 33 UStDV): contact and address are not mandatory, e.g. for a cash sale.
 4. **Archive:** the file just created (ZUGFeRD PDF or XRechnung XML) is copied read only to `<archive folder>/<year>/`; without a file the plugin writes an XML with the data of the document.
 5. **Hash chain** and snapshots are stored in `gobd_document_lock`, the action is logged as `FINALIZED`, and the open document is shown locked at once.
 

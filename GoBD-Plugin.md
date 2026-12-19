@@ -53,7 +53,7 @@ Automatisch beim Export, über *Plugins › GoBD: 1. Beleg festschreiben* oder d
 
 1. **Nummer:** Ohne endgültige Nummer (leer, `ENTWURF…`, `DRAFT…`) vergibt das Plugin die nächste Nummer im Nummernformat der Belegart (*Systemsteuerung › Formate*); ist dort keines festgelegt, `RE-JJJJ-NNNNN` (Gutschriften `ST-JJJJ-NNNNN`). Das Jahr ist das des Rechnungsdatums.
 2. **Status** wird auf *erledigt* gesetzt, das Enddatum gesetzt, falls leer.
-3. **Pflichtangaben (§ 14 Abs. 4 UStG):** Nummer, Ausstellungsdatum, Leistungsdatum, Kontakt mit Straße und Ort, Beträge, mindestens eine Position. Fehlt etwas, wird nicht festgeschrieben.
+3. **Pflichtangaben (§ 14 Abs. 4 UStG):** Nummer, Ausstellungsdatum, Leistungsdatum, Kontakt mit Straße und Ort, Beträge, mindestens eine Position. Fehlt etwas, wird nicht festgeschrieben. Ausnahme **Kleinbetragsrechnung** (bis 250 € brutto, § 33 UStDV): Kontakt und Anschrift sind keine Pflicht, z.B. beim Barverkauf.
 4. **Archiv:** Die zuletzt erzeugte Datei (ZUGFeRD-PDF oder XRechnung-XML) wird schreibgeschützt nach `<Archivordner>/<Jahr>/` kopiert; ohne Datei schreibt das Plugin ein XML mit den Belegdaten.
 5. **Hash-Kette** und Snapshots werden in `gobd_document_lock` gespeichert, der Vorgang als `FINALIZED` protokolliert, der geöffnete Beleg sofort gesperrt angezeigt.
 
