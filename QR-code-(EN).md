@@ -23,7 +23,7 @@ Invoice RE-00042
 
 | Field | Taken from |
 |---|---|
-| Recipient | Company info: business name (otherwise first name and name) |
+| Recipient | Company info: field **Account holder** (empty: business name, otherwise first name and name); for further accounts their account holder. Banks check the recipient name against the account (Verification of Payee), so enter it as registered at the bank |
 | IBAN, BIC | The bank account assigned to the contact; otherwise the account of the company info |
 | Amount | Gross amount of the invoice, in EUR |
 | Reference | Type and number of the document, e.g. `Invoice RE-00042` |

@@ -22,6 +22,7 @@ YaBS erstellt aus unbezahlten Rechnungen eine **SEPA-Lastschriftdatei** (XML, Fo
 | Feld | Pflicht | Hinweis |
 |---|---|---|
 | Firma (oder Vorname und Name) | ja | Ihr Name als Zahlungsempfänger |
+| Kontoinhaber | nein | Falls der Kontoinhaber nicht der Firmenname ist; sonst wird die Firma (bzw. Vor- und Nachname) verwendet |
 | IBAN | ja | Konto, auf dem die Beträge eingehen |
 | BIC | nein | Kann leer bleiben |
 | Gläubiger-ID (SEPA) | ja | Wird beim Tippen geprüft |
@@ -32,6 +33,7 @@ YaBS erstellt aus unbezahlten Rechnungen eine **SEPA-Lastschriftdatei** (XML, Fo
 |---|---|---|
 | IBAN | ja | Konto des Kunden. Rechnungen von Kunden ohne gültige IBAN werden übersprungen und angezeigt. |
 | BIC | nein | Kann leer bleiben |
+| Kontoinhaber | nein | Name des Zahlungspflichtigen, falls er vom Kontakt abweicht; leer: Vor- und Nachname, sonst die Firma |
 | Kundennummer | ja | Ist die **Mandatsreferenz** in der Datei |
 
 ### Lastschriftmandat

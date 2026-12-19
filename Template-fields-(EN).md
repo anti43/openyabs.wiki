@@ -65,6 +65,7 @@ Fields without `f` are plain numbers (e.g. `1,226.30`); fields ending in `f` inc
 | `item.paymentbic` | Target bank BIC |
 | `item.paymentbank` | Target bank name |
 | `item.paymentaccountname` | Target account label |
+| `item.paymentaccountholder` | Account holder of the target account (empty: business name, otherwise first name and name) |
 | `item.skontopercent` | Cash discount (Skonto) percentage (empty if none) |
 | `item.skontodays` | Skonto period in days |
 | `item.skontodate` | Skonto cutoff date (issue date + Skonto days) |
@@ -180,6 +181,7 @@ Use prefix `contact.*` in **contact sheets**, `item.contact.*` in **documents**,
 | `bankaccount` | IBAN / account number |
 | `bankid` | BIC / bank code |
 | `bankname` | Bank name |
+| `bankowner` | Account holder (empty: first name and name, otherwise the company) |
 | `bankcountry` | Bank country |
 | `bankcurrency` | Contact currency (ISO 4217, e.g. `EUR`, `CHF`) |
 | `payterm` | Customer payment term (days) |
@@ -221,6 +223,7 @@ Values come from *Tools › Settings › Company Info* (available in every templ
 | `companyinfo.account` | IBAN |
 | `companyinfo.banknumber` | BIC |
 | `companyinfo.bankname` | Bank name |
+| `companyinfo.bankowner` | Account holder (empty: business name, otherwise first name and name) |
 | `companyinfo.vatid` (alias `companyinfo.account1`) | Seller VAT ID |
 | `companyinfo.taxnumber` | Domestic tax number |
 | `companyinfo.taxauthority` | Tax office |

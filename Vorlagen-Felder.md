@@ -65,6 +65,7 @@ Felder ohne `f` sind reine Zahlen (z. B. `1.226,30`), Felder mit `f` enthalten d
 | `item.paymentbic` | BIC des Zielkontos |
 | `item.paymentbank` | Bankname des Zielkontos |
 | `item.paymentaccountname` | Bezeichnung des Zielkontos |
+| `item.paymentaccountholder` | Kontoinhaber des Zielkontos (leer: Firmenname, sonst Vor- und Nachname) |
 | `item.skontopercent` | Skontosatz in % (leer ohne Skonto) |
 | `item.skontodays` | Skontofrist in Tagen |
 | `item.skontodate` | Skonto-Stichtag (Belegdatum + Skontotage) |
@@ -180,6 +181,7 @@ Im **Kontaktdatenblatt** lautet das Präfix `contact.*`, in **Belegen** `item.co
 | `bankaccount` | IBAN / Kontonummer |
 | `bankid` | BIC / Bankleitzahl |
 | `bankname` | Bankname |
+| `bankowner` | Kontoinhaber (leer: Vor- und Nachname, sonst die Firma) |
 | `bankcountry` | Land der Bank |
 | `bankcurrency` | Währung des Kontakts (ISO 4217, z. B. `EUR`, `CHF`) |
 | `payterm` | Zahlungsziel des Kontakts (Tage) |
@@ -221,6 +223,7 @@ Die Werte stammen aus *Werkzeuge › Einstellungen › Firmeninformation* (verf�
 | `companyinfo.account` | IBAN |
 | `companyinfo.banknumber` | BIC |
 | `companyinfo.bankname` | Bankname |
+| `companyinfo.bankowner` | Kontoinhaber (leer: Firmenname, sonst Vor- und Nachname) |
 | `companyinfo.vatid` (auch `companyinfo.account1`) | USt-IdNr. der eigenen Firma |
 | `companyinfo.taxnumber` | Steuernummer |
 | `companyinfo.taxauthority` | Finanzamt |
